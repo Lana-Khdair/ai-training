@@ -210,8 +210,7 @@ def _finish(r: dict, dropped: list[str]) -> dict:
 # search_always: runs the steps in order and returns at the FIRST step that finds hits.
 #
 #   1. strict      all filters exactly as asked
-#   2. no score threshold          (only if a score_threshold was passed)
-#   3. margins     price/calorie limits widened 10% -> 25% -> 50%
+#   2. margins     price/calorie limits widened 10% -> 25% -> 50%
 #   4. nearest     numeric limits removed, candidates ranked by distance to the limits
 #   5-7. drop soft filters one by one: popular -> ingredients -> category
 #      (dropped words move into semantic_text; after each drop, steps 1, 3 and 4 run again)

@@ -2,6 +2,6 @@
 .idea/
 __pycache__/
 *.pyc
-.env.py
+.env
 data/
 evaluation/eval_report.json
