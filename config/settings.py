@@ -45,5 +45,11 @@ QDRANT_URL = os.getenv("QDRANT_URL")
 QDRANT_API_KEY = os.getenv("QDRANT_API_KEY")
 
 # ---------- LLM ----------
+# ---------- LLM ----------
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+
+# Query parsing model
 GROQ_MODEL = os.getenv("GROQ_MODEL")
+
+# Answer generation model
+GROQ_GENERATION_MODEL = os.getenv("GROQ_GENERATION_MODEL")
