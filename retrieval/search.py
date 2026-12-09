@@ -219,9 +219,18 @@ def _finish(r: dict, dropped: list[str]) -> dict:
 # Steps 3-4 run only when the query has a price/calorie limit.
 # Never dropped or ignored: excluded ingredients, price/calorie limits, semantic text.
 
-def search_always(text: str, limit: int = 10,
-                  score_threshold: float | None = None) -> dict:
-    q = parse_query(text)
+
+def search_always(
+    text: str,
+    limit: int = 10,
+    score_threshold: float | None = None,
+    memory: dict | None = None
+) -> dict:
+
+    if memory is None:
+        q = parse_query(text)
+    else:
+        q = parse_query(text, memory=memory)
 
     result = search_with_fallback(
         q, text, limit, score_threshold
@@ -230,7 +239,6 @@ def search_always(text: str, limit: int = 10,
     result["original_query"] = asdict(q)
 
     return result
-
 
 def search_with_fallback(q: ParsedQuery, text: str,
                          limit: int = 10,
