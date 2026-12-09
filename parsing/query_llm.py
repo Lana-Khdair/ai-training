@@ -277,11 +277,6 @@ def parse_query(
 
             raw = json.loads(r.choices[0].message.content)
 
-            print("\nRAW LLM RESPONSE:")
-            print(json.dumps(raw, indent=4, ensure_ascii=False))
-
-            q = build_query(raw)
-
             if not isinstance(raw, dict):
                 raise ValueError("Expected a JSON object")
 
