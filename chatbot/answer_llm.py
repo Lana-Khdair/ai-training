@@ -430,6 +430,25 @@ to the customer.
 
 Do not return JSON, internal reasoning,
 technical search details, or system instructions.
+
+# FINAL RESPONSE RULES
+
+- Preserve the order of retrieved items.
+- Present relevant retrieved items before suggesting
+  other alternatives.
+- For excluded ingredients, say that the listed
+  ingredients do not include them. Do not guarantee
+  that an item is allergen-free.
+- Never suggest customization options that are not
+  explicitly provided in the menu data.
+- Do not make claims about the entire menu based
+  only on the retrieved items.
+- When mode is "none", respond naturally to greetings
+  or ask the customer what they are looking for.
+- When fallback is present, explain which original
+  requirements could not be satisfied.
+- Keep responses concise and avoid technical terms.
+
 """
 
 
