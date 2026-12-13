@@ -27,6 +27,7 @@ class ParsedQuery:
     popular_only: bool = False
     order_by: str | None = None
     order_dir: str = "asc"
+    critical_constraints: list[str] = field(default_factory=list)
 
 
 # read from your DB
@@ -238,6 +239,51 @@ Examples:
 Never infer a general family exclusion from
 a specific ingredient exclusion.
 
+# PERSISTENT DIETARY RESTRICTIONS
+
+Use critical_constraints to identify explicitly stated
+persistent dietary restrictions in the current message.
+
+Use only allowed ingredients or allowed food families.
+
+Examples:
+
+"I'm allergic to dairy"
+-> critical_constraints: ["dairy"]
+-> exclude_families: ["dairy"]
+
+"I have a nut allergy"
+-> critical_constraints: ["nuts"]
+-> exclude_families: ["nuts"]
+
+"عندي حساسية من الحليب"
+-> critical_constraints: ["milk"]
+-> exclude_ingredients: ["milk"]
+
+"I never eat seafood"
+-> critical_constraints: ["seafood"]
+-> exclude_families: ["seafood"]
+
+"Pizza without mozzarella"
+-> critical_constraints: []
+-> exclude_ingredients: ["mozzarella"]
+
+"Burger without onions"
+-> critical_constraints: []
+-> exclude_ingredients: ["onion"]
+
+Do not classify temporary dish-specific exclusions
+as persistent restrictions.
+
+Extract new critical constraints only from the current
+customer message, not from assistant recommendations.
+
+Previously stored critical constraints remain active
+across category changes.
+
+Return an empty critical_constraints list when no new
+persistent restriction is explicitly stated.
+
 # POPULARITY
 
 Set popular_only to true only for explicit requests
@@ -448,6 +494,13 @@ def build_schema() -> dict:
                     "enum": list(INGREDIENT_FAMILIES.keys())
                 }
             },
+            "critical_constraints": {
+                "type": "array",
+                "items": {
+                    "type": "string",
+                    "enum": sorted(set(ings) | set(INGREDIENT_FAMILIES))
+                }
+            },
         },
         "required": ["semantic_text"],
     }
@@ -509,6 +562,18 @@ def build_query(raw: dict) -> ParsedQuery:
     allowed_ings = set(ings)
 
     exclude = expand_exclusions(raw, allowed_ings)
+    critical = set()
+
+    for value in raw.get("critical_constraints") or []:
+        if value in INGREDIENT_FAMILIES:
+            critical.update(INGREDIENT_FAMILIES[value])
+        elif value in allowed_ings:
+            critical.add(value)
+
+    critical = sorted(critical & allowed_ings)
+
+    # Apply newly declared persistent restrictions immediately
+    exclude = sorted(set(exclude) | set(critical))
 
     include = [
         i for i in dict.fromkeys(
@@ -539,7 +604,7 @@ def build_query(raw: dict) -> ParsedQuery:
 
         include_ingredients=include,
         exclude_ingredients=exclude,
-
+        critical_constraints=critical,
         popular_only=raw.get("popular_only") is True,
 
         order_by=(
@@ -572,7 +637,8 @@ def _system_prompt() -> str:
           "semantic_text (string), category (string or null), "
           "price_min, price_max, calories_min, calories_max (number or null), "
           "include_ingredients (list), exclude_ingredients (list), "
-"exclude_families (list), popular_only (true/false), "
+"exclude_families (list), critical_constraints (list), "
+"popular_only (true/false), "
           'order_by ("price", "calories" or null), order_dir ("asc" or "desc").'
     )
 

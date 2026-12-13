@@ -232,6 +232,43 @@ def search_always(
     else:
         q = parse_query(text, memory=memory)
 
+    # Load previously stored persistent restrictions
+    stored_constraints = (
+        memory.get("critical_constraints", [])
+        if memory is not None else []
+    )
+
+    # Combine previous and newly declared restrictions
+    critical = sorted(
+        set(stored_constraints) | set(q.critical_constraints)
+    )
+
+    # Enforce persistent restrictions before menu retrieval
+    if critical:
+        has_search_intent = (
+            q.semantic_text
+            or build_qdrant_filter(q) is not None
+            or q.order_by is not None
+        )
+
+        excluded = sorted(
+            set(q.exclude_ingredients) | set(critical)
+        )
+
+        included = [
+            ing for ing in q.include_ingredients
+            if ing not in excluded
+        ]
+
+        q = replace(
+            q,
+            critical_constraints=critical,
+            exclude_ingredients=(
+                excluded if has_search_intent else []
+            ),
+            include_ingredients=included
+        )
+
     result = search_with_fallback(
         q, text, limit, score_threshold
     )

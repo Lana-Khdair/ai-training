@@ -249,7 +249,8 @@ def evaluate_conversations(conversation_number=None):
 
                 result = ask_waiter_with_memory(
                     query,
-                    session_id=session_id
+                    session_id=session_id,
+                    debug=True
                 )
 
                 elapsed = time.perf_counter() - start
@@ -279,6 +280,7 @@ def evaluate_conversations(conversation_number=None):
                     "session_consistent": session_consistent,
                     "response_time_seconds": round(elapsed, 2),
                     "execution_status": "success",
+                    "debug": result["debug"],
                     "quality_score": None,
                     "evaluation_notes": ""
                 }
@@ -287,6 +289,29 @@ def evaluate_conversations(conversation_number=None):
                 print("\nSummary:", memory["summary"])
                 print(f"Response time: {elapsed:.2f}s")
                 print("Session consistent:", session_consistent)
+                print("\nParsed query:")
+                print(json.dumps(
+                    result["debug"]["parsed_query"],
+                    indent=2,
+                    ensure_ascii=False
+                ))
+
+                print("\nRetrieval mode:", result["debug"]["mode"])
+                print("Fallback:", result["debug"]["fallback"])
+
+                print("\nRetrieved items:")
+
+                for hit in result["debug"]["retrieved_items"]:
+                    item = hit["payload"]
+
+                    print(
+                        "-",
+                        item.get("name"),
+                        "| Price:", item.get("price"),
+                        "| Calories:", item.get("calories")
+                    )
+
+                print("\nTiming:", result["debug"]["timing"])
 
             except Exception as e:
 

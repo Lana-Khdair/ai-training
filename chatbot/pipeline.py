@@ -1,7 +1,7 @@
 
 from retrieval.search import search_always
 from chatbot.answer_llm import generate_answer
-
+import time
 from chatbot.memory import (
     init_db,
     get_or_create_session,
@@ -29,7 +29,8 @@ def ask_waiter(user_query: str) -> str:
 # New conversation-aware pipeline
 def ask_waiter_with_memory(
     user_query: str,
-    session_id: str | None = None
+    session_id: str | None = None,
+    debug: bool = False
 ) -> dict:
 
     # 1. Initialize memory database
@@ -42,32 +43,80 @@ def ask_waiter_with_memory(
     memory = load_memory(session_id)
 
     # 4. Parse and retrieve using memory
+    search_start = time.perf_counter()
+
     search_result = search_always(
         user_query,
         limit=10,
         memory=memory
     )
 
+    search_time = time.perf_counter() - search_start
+
+    # Get the combined persistent restrictions
+    critical_constraints = search_result["original_query"][
+        "critical_constraints"
+    ]
+
+    # Make updated restrictions available to answer generation
+    generation_memory = {
+        **memory,
+        "critical_constraints": critical_constraints
+    }
+
     # 5. Generate answer and updated summary
+    generation_start = time.perf_counter()
+
     result = generate_answer(
         user_query,
         search_result,
-        memory=memory
+        memory=generation_memory
     )
 
+    generation_time = time.perf_counter() - generation_start
+
     answer = result["answer"]
-    updated_summary = result["updated_summary"]
+    updated_summary = result["updated_summary"].strip()
+
+    # Preserve previous memory if summary is empty
+    if not updated_summary:
+        updated_summary = memory["summary"]
 
     # 6. Save the conversation
     save_turn(
         session_id=session_id,
         user_message=user_query,
         assistant_message=answer,
-        updated_summary=updated_summary
+        updated_summary=updated_summary,
+        critical_constraints=critical_constraints
     )
 
-    # 7. Return answer and session ID
-    return {
+    # 7. Prepare response
+    response = {
         "session_id": session_id,
         "answer": answer
     }
+
+    # Include diagnostics only when requested
+    if debug:
+        response["debug"] = {
+            "memory_before": memory,
+            "parsed_query": search_result["original_query"],
+            "search_query": search_result["query"],
+            "mode": search_result["mode"],
+            "fallback": search_result["fallback"],
+            "dropped": search_result["dropped"],
+            "margin": search_result["margin"],
+            "retrieved_items": search_result["hits"],
+            "generated_summary": result["updated_summary"],
+            "timing": {
+                "parsing_and_retrieval_seconds": round(
+                    search_time, 2
+                ),
+                "generation_seconds": round(
+                    generation_time, 2
+                )
+            }
+        }
+
+    return response
