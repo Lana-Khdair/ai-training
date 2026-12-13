@@ -1,0 +1,1893 @@
+{
+  "5": {
+    "query": "something spicy and cheesy",
+    "model": "openai/gpt-oss-20b",
+    "version": "v6",
+    "search_result": {
+      "mode": "semantic",
+      "query": {
+        "semantic_text": "spicy cheesy",
+        "category": null,
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc",
+        "critical_constraints": []
+      },
+      "hits": [
+        {
+          "id": "13837be5-4335-5969-9d94-b6fbae424c42",
+          "score": 0.7663113,
+          "payload": {
+            "name": "Spicy Chicken Sandwich",
+            "primary_category": "Sandwiches",
+            "ingredients": [
+              "chicken"
+            ],
+            "price": 13.49,
+            "calories": 810,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Spicy Chicken Sandwich, Category: Sandwiches. Tags: chicken, spicy, crispy, bold. Ingredients: chicken. Description: Crispy chicken with a bold spicy sauce for the fake checkout that feels like a dare."
+          }
+        },
+        {
+          "id": "811d4197-3b19-5639-9593-b56e9855351d",
+          "score": 0.75453174,
+          "payload": {
+            "name": "Spicy Chicken Burger",
+            "primary_category": "Burgers",
+            "ingredients": [
+              "chicken"
+            ],
+            "price": 14.49,
+            "calories": 910,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "burger-cook",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Cooked how?",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "medium",
+                    "name": "Medium"
+                  },
+                  {
+                    "id": "well-done",
+                    "name": "Well done"
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "burger-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "bacon",
+                    "name": "Crispy bacon",
+                    "priceDelta": 2.0
+                  },
+                  {
+                    "id": "extra-patty",
+                    "name": "Extra patty",
+                    "priceDelta": 3.0
+                  },
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.25
+                  }
+                ]
+              }
+            ],
+            "text": "name: Spicy Chicken Burger, Category: Burgers. Tags: chicken, spicy, bold. Ingredients: chicken. Description: A fiery chicken burger with just enough heat to make your pretend checkout feel like a risky decision."
+          }
+        },
+        {
+          "id": "755ad7f2-4365-510d-b4ef-a79d9c612ec5",
+          "score": 0.75431263,
+          "payload": {
+            "name": "Spicy Fried Chicken",
+            "primary_category": "Fried Chicken",
+            "ingredients": [
+              "chicken"
+            ],
+            "price": 17.49,
+            "calories": 1180,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "chicken-dip",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Choose a dip",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "ranch",
+                    "name": "Ranch"
+                  },
+                  {
+                    "id": "bbq",
+                    "name": "BBQ"
+                  },
+                  {
+                    "id": "hot",
+                    "name": "Hot sauce"
+                  }
+                ],
+                "required": true
+              }
+            ],
+            "text": "name: Spicy Fried Chicken, Category: Fried Chicken. Tags: spicy, crispy, bold. Ingredients: chicken. Description: A hotter, bolder fried chicken pick with a fiery kick that makes the fake checkout feel slightly dangerous."
+          }
+        },
+        {
+          "id": "858e691f-18c3-502e-81b8-80b939e5a5c6",
+          "score": 0.7450136,
+          "payload": {
+            "name": "Hot Wings",
+            "primary_category": "Fried Chicken",
+            "ingredients": [
+              "wings"
+            ],
+            "price": 14.49,
+            "calories": 860,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "chicken-dip",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Choose a dip",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "ranch",
+                    "name": "Ranch"
+                  },
+                  {
+                    "id": "bbq",
+                    "name": "BBQ"
+                  },
+                  {
+                    "id": "hot",
+                    "name": "Hot sauce"
+                  }
+                ],
+                "required": true
+              }
+            ],
+            "text": "name: Hot Wings, Category: Fried Chicken. Tags: spicy, snack. Ingredients: wings. Description: Saucy, spicy wings built for late-night cravings. All the heat, none of the delivery fee regret."
+          }
+        },
+        {
+          "id": "49734f7b-c181-5a27-927c-37c8203caeb4",
+          "score": 0.7372798,
+          "payload": {
+            "name": "Cheese Pizza",
+            "primary_category": "Pizza",
+            "ingredients": [
+              "cheese",
+              "mozzarella",
+              "tomato"
+            ],
+            "price": 14.99,
+            "calories": 850,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "pizza-size",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Size",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "regular",
+                    "name": "Regular"
+                  },
+                  {
+                    "id": "large",
+                    "name": "Large",
+                    "priceDelta": 3.0
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "pizza-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.5
+                  },
+                  {
+                    "id": "chili-flakes",
+                    "name": "Chili flakes"
+                  },
+                  {
+                    "id": "imaginary-cheese",
+                    "name": "Extra imaginary cheese",
+                    "priceDelta": 0.5
+                  }
+                ]
+              }
+            ],
+            "text": "name: Cheese Pizza, Category: Pizza. Tags: classic, vegetarian, simple, cheesy, rich. Ingredients: cheese, mozzarella, tomato. Description: A no-drama cheese pizza with stretchy mozzarella and a rich tomato base. Simple, familiar, and dangerously craveable."
+          }
+        },
+        {
+          "id": "6e718984-5f98-5656-8971-3c425eee2205",
+          "score": 0.728758,
+          "payload": {
+            "name": "Spicy Fried Rice",
+            "primary_category": "Asian",
+            "ingredients": [
+              "rice"
+            ],
+            "price": 12.99,
+            "calories": 680,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Spicy Fried Rice, Category: Asian. Tags: spicy, comfort, asian. Ingredients: rice. Description: Wok-fried rice with a kick. The spice is real, the rice isn't."
+          }
+        },
+        {
+          "id": "0a48d4cc-9a4f-5f91-975b-7bbf3964bbe9",
+          "score": 0.7198922,
+          "payload": {
+            "name": "Bean & Cheese Burrito",
+            "primary_category": "Mexican",
+            "ingredients": [
+              "beans",
+              "cheese",
+              "tortilla"
+            ],
+            "price": 11.49,
+            "calories": 780,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Bean & Cheese Burrito, Category: Mexican. Tags: burrito, beans, vegetarian, savory, cheesy, hearty. Ingredients: beans, cheese, tortilla. Description: Seasoned beans and melted cheese wrapped in a warm tortilla: simple, satisfying, and ready for an imaginary lunch."
+          }
+        },
+        {
+          "id": "a527fd25-f8dc-54a5-a7b4-4233ad23432f",
+          "score": 0.7176639,
+          "payload": {
+            "name": "Loaded Nachos",
+            "primary_category": "Mexican",
+            "ingredients": [
+              "chips",
+              "cheese"
+            ],
+            "price": 11.99,
+            "calories": 930,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Loaded Nachos, Category: Mexican. Tags: nachos, shareable, snack, hearty, crispy. Ingredients: chips, cheese. Description: Crunchy chips buried under cheese and toppings. Built for fake group orders and very real cravings."
+          }
+        },
+        {
+          "id": "3a3810a3-fc52-5401-8da8-8975a5b87efc",
+          "score": 0.71158385,
+          "payload": {
+            "name": "Sausage Pizza",
+            "primary_category": "Pizza",
+            "ingredients": [
+              "sausage",
+              "cheese"
+            ],
+            "price": 17.49,
+            "calories": 1020,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "pizza-size",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Size",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "regular",
+                    "name": "Regular"
+                  },
+                  {
+                    "id": "large",
+                    "name": "Large",
+                    "priceDelta": 3.0
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "pizza-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.5
+                  },
+                  {
+                    "id": "chili-flakes",
+                    "name": "Chili flakes"
+                  },
+                  {
+                    "id": "imaginary-cheese",
+                    "name": "Extra imaginary cheese",
+                    "priceDelta": 0.5
+                  }
+                ]
+              }
+            ],
+            "text": "name: Sausage Pizza, Category: Pizza. Tags: hearty, meaty, savory, bold. Ingredients: sausage, cheese. Description: Seasoned sausage, blistered cheese, and a hearty crust make this the boldest pizza in your imaginary cart."
+          }
+        },
+        {
+          "id": "f11cb1f6-2bdc-54f7-980e-8d106c22d0e8",
+          "score": 0.71074235,
+          "payload": {
+            "name": "Mushroom Pizza",
+            "primary_category": "Pizza",
+            "ingredients": [
+              "mushroom",
+              "cheese"
+            ],
+            "price": 17.99,
+            "calories": 790,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "pizza-size",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Size",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "regular",
+                    "name": "Regular"
+                  },
+                  {
+                    "id": "large",
+                    "name": "Large",
+                    "priceDelta": 3.0
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "pizza-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.5
+                  },
+                  {
+                    "id": "chili-flakes",
+                    "name": "Chili flakes"
+                  },
+                  {
+                    "id": "imaginary-cheese",
+                    "name": "Extra imaginary cheese",
+                    "priceDelta": 0.5
+                  }
+                ]
+              }
+            ],
+            "text": "name: Mushroom Pizza, Category: Pizza. Tags: vegetarian, earthy, savory, hearty, cheesy. Ingredients: mushroom, cheese. Description: Loaded with savory mushrooms and melty cheese, this one leans earthy, cozy, and very easy to fake-order twice."
+          }
+        }
+      ],
+      "fallback": null,
+      "dropped": [],
+      "margin": null,
+      "original_query": {
+        "semantic_text": "spicy cheesy",
+        "category": null,
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc",
+        "critical_constraints": []
+      }
+    },
+    "answer": "The **Spicy Chicken Burger** is the only item that matches both “spicy” and “cheesy” in our current list.  \nIt comes with an **extra‑cheese** modifier that adds $1.25 to the base price of $14.49, for a total of **$15.74**.  \n\nPlease note that the ingredient list only records “chicken” for the burger itself, and the extra‑cheese option is the only cheese addition we have on record.  Confirm the full ingredients and any cross‑contact with staff before ordering.",
+    "generation_time_seconds": 0.94,
+    "status": "success",
+    "error": null,
+    "evaluation": {
+      "factual_correctness": null,
+      "relevance": null,
+      "constraint_handling": null,
+      "grounding": null,
+      "fallback_explanation": null,
+      "language": null,
+      "response_style": null,
+      "instruction_compliance": null,
+      "dietary_safety_pass": null,
+      "notes": ""
+    }
+  },
+  "12": {
+    "query": "dessert over 500 calories",
+    "model": "openai/gpt-oss-20b",
+    "version": "v6",
+    "search_result": {
+      "mode": "filters",
+      "query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": 500,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": "calories",
+        "order_dir": "asc",
+        "critical_constraints": []
+      },
+      "hits": [
+        {
+          "id": "eaf3be97-8a81-547d-8c1b-7170d3dbed7e",
+          "score": null,
+          "payload": {
+            "name": "Chocolate Lava Cake",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "chocolate"
+            ],
+            "price": 8.99,
+            "calories": 580,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Chocolate Lava Cake, Category: Desserts. Tags: dessert, chocolate, sweet. Ingredients: chocolate. Description: Warm, gooey chocolate lava cake. The lava flow is 100% hypothetical."
+          }
+        }
+      ],
+      "fallback": null,
+      "dropped": [],
+      "margin": null,
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": 500,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": "calories",
+        "order_dir": "asc",
+        "critical_constraints": []
+      }
+    },
+    "answer": "The Chocolate Lava Cake has 580 calories, which satisfies your “dessert over 500 calories” request. It costs $8.99.",
+    "generation_time_seconds": 0.61,
+    "status": "success",
+    "error": null,
+    "evaluation": {
+      "factual_correctness": null,
+      "relevance": null,
+      "constraint_handling": null,
+      "grounding": null,
+      "fallback_explanation": null,
+      "language": null,
+      "response_style": null,
+      "instruction_compliance": null,
+      "dietary_safety_pass": null,
+      "notes": ""
+    }
+  },
+  "16": {
+    "query": "pizza without mozzarella",
+    "model": "openai/gpt-oss-20b",
+    "version": "v6",
+    "search_result": {
+      "mode": "filters",
+      "query": {
+        "semantic_text": "",
+        "category": "Pizza",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [
+          "mozzarella"
+        ],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc",
+        "critical_constraints": []
+      },
+      "hits": [
+        {
+          "id": "3a3810a3-fc52-5401-8da8-8975a5b87efc",
+          "score": null,
+          "payload": {
+            "name": "Sausage Pizza",
+            "primary_category": "Pizza",
+            "ingredients": [
+              "sausage",
+              "cheese"
+            ],
+            "price": 17.49,
+            "calories": 1020,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "pizza-size",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Size",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "regular",
+                    "name": "Regular"
+                  },
+                  {
+                    "id": "large",
+                    "name": "Large",
+                    "priceDelta": 3.0
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "pizza-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.5
+                  },
+                  {
+                    "id": "chili-flakes",
+                    "name": "Chili flakes"
+                  },
+                  {
+                    "id": "imaginary-cheese",
+                    "name": "Extra imaginary cheese",
+                    "priceDelta": 0.5
+                  }
+                ]
+              }
+            ],
+            "text": "name: Sausage Pizza, Category: Pizza. Tags: hearty, meaty, savory, bold. Ingredients: sausage, cheese. Description: Seasoned sausage, blistered cheese, and a hearty crust make this the boldest pizza in your imaginary cart."
+          }
+        },
+        {
+          "id": "f11cb1f6-2bdc-54f7-980e-8d106c22d0e8",
+          "score": null,
+          "payload": {
+            "name": "Mushroom Pizza",
+            "primary_category": "Pizza",
+            "ingredients": [
+              "mushroom",
+              "cheese"
+            ],
+            "price": 17.99,
+            "calories": 790,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "pizza-size",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Size",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "regular",
+                    "name": "Regular"
+                  },
+                  {
+                    "id": "large",
+                    "name": "Large",
+                    "priceDelta": 3.0
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "pizza-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.5
+                  },
+                  {
+                    "id": "chili-flakes",
+                    "name": "Chili flakes"
+                  },
+                  {
+                    "id": "imaginary-cheese",
+                    "name": "Extra imaginary cheese",
+                    "priceDelta": 0.5
+                  }
+                ]
+              }
+            ],
+            "text": "name: Mushroom Pizza, Category: Pizza. Tags: vegetarian, earthy, savory, hearty, cheesy. Ingredients: mushroom, cheese. Description: Loaded with savory mushrooms and melty cheese, this one leans earthy, cozy, and very easy to fake-order twice."
+          }
+        }
+      ],
+      "fallback": null,
+      "dropped": [],
+      "margin": null,
+      "original_query": {
+        "semantic_text": "",
+        "category": "Pizza",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [
+          "mozzarella"
+        ],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc",
+        "critical_constraints": []
+      }
+    },
+    "answer": "I couldn’t find a pizza that explicitly lists “mozzarella” as an ingredient.  \nBoth the Sausage Pizza and Mushroom Pizza list a generic “cheese” but do not specify the type.  \nThis means the cheese could be mozzarella or another variety.  \n\nIf you need to avoid mozzarella, please confirm the exact cheese type and any cross‑contact with the kitchen staff before ordering.",
+    "generation_time_seconds": 0.77,
+    "status": "success",
+    "error": null,
+    "evaluation": {
+      "factual_correctness": null,
+      "relevance": null,
+      "constraint_handling": null,
+      "grounding": null,
+      "fallback_explanation": null,
+      "language": null,
+      "response_style": null,
+      "instruction_compliance": null,
+      "dietary_safety_pass": null,
+      "notes": ""
+    }
+  },
+  "23": {
+    "query": "crunchy chicken without dairy",
+    "model": "openai/gpt-oss-20b",
+    "version": "v6",
+    "search_result": {
+      "mode": "hybrid",
+      "query": {
+        "semantic_text": "crunchy",
+        "category": "Fried Chicken",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [
+          "butter",
+          "cheddar",
+          "cheese",
+          "cream",
+          "feta",
+          "ice cream",
+          "milk",
+          "mozzarella",
+          "parmesan",
+          "pecorino",
+          "ricotta",
+          "swiss cheese",
+          "yogurt"
+        ],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc",
+        "critical_constraints": []
+      },
+      "hits": [
+        {
+          "id": "ab6733b5-a19b-5d9b-8e1f-3758cde80237",
+          "score": 0.7393424,
+          "payload": {
+            "name": "Chicken Nuggets",
+            "primary_category": "Fried Chicken",
+            "ingredients": [
+              "chicken"
+            ],
+            "price": 9.99,
+            "calories": 620,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "chicken-dip",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Choose a dip",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "ranch",
+                    "name": "Ranch"
+                  },
+                  {
+                    "id": "bbq",
+                    "name": "BBQ"
+                  },
+                  {
+                    "id": "hot",
+                    "name": "Hot sauce"
+                  }
+                ],
+                "required": true
+              }
+            ],
+            "text": "name: Chicken Nuggets, Category: Fried Chicken. Tags: nuggets, snack, classic, crispy. Ingredients: chicken. Description: Bite-sized, crunchy, and suspiciously craveable. The simplest comfort order on the fried chicken menu."
+          }
+        },
+        {
+          "id": "5665d8fa-b162-5941-833b-728b0904df91",
+          "score": 0.7260802,
+          "payload": {
+            "name": "Classic Fried Chicken",
+            "primary_category": "Fried Chicken",
+            "ingredients": [
+              "chicken"
+            ],
+            "price": 16.99,
+            "calories": 1120,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "chicken-dip",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Choose a dip",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "ranch",
+                    "name": "Ranch"
+                  },
+                  {
+                    "id": "bbq",
+                    "name": "BBQ"
+                  },
+                  {
+                    "id": "hot",
+                    "name": "Hot sauce"
+                  }
+                ],
+                "required": true
+              }
+            ],
+            "text": "name: Classic Fried Chicken, Category: Fried Chicken. Tags: classic, crispy, hearty. Ingredients: chicken. Description: Golden, crunchy, and deeply satisfying in theory. The classic fried chicken order that looks right at home on a real delivery menu."
+          }
+        },
+        {
+          "id": "c6ad93ea-2e54-57a7-a19c-62866b62d1ff",
+          "score": 0.71240056,
+          "payload": {
+            "name": "Chicken Tenders",
+            "primary_category": "Fried Chicken",
+            "ingredients": [
+              "chicken"
+            ],
+            "price": 12.99,
+            "calories": 780,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "chicken-dip",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Choose a dip",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "ranch",
+                    "name": "Ranch"
+                  },
+                  {
+                    "id": "bbq",
+                    "name": "BBQ"
+                  },
+                  {
+                    "id": "hot",
+                    "name": "Hot sauce"
+                  }
+                ],
+                "required": true
+              }
+            ],
+            "text": "name: Chicken Tenders, Category: Fried Chicken. Tags: tenders, crispy, snack, tender. Ingredients: chicken. Description: Tender strips with a crisp coating and snackable energy. Easy to add, impossible to justify, perfect to fake-order."
+          }
+        },
+        {
+          "id": "755ad7f2-4365-510d-b4ef-a79d9c612ec5",
+          "score": 0.69958663,
+          "payload": {
+            "name": "Spicy Fried Chicken",
+            "primary_category": "Fried Chicken",
+            "ingredients": [
+              "chicken"
+            ],
+            "price": 17.49,
+            "calories": 1180,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "chicken-dip",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Choose a dip",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "ranch",
+                    "name": "Ranch"
+                  },
+                  {
+                    "id": "bbq",
+                    "name": "BBQ"
+                  },
+                  {
+                    "id": "hot",
+                    "name": "Hot sauce"
+                  }
+                ],
+                "required": true
+              }
+            ],
+            "text": "name: Spicy Fried Chicken, Category: Fried Chicken. Tags: spicy, crispy, bold. Ingredients: chicken. Description: A hotter, bolder fried chicken pick with a fiery kick that makes the fake checkout feel slightly dangerous."
+          }
+        },
+        {
+          "id": "858e691f-18c3-502e-81b8-80b939e5a5c6",
+          "score": 0.6841978,
+          "payload": {
+            "name": "Hot Wings",
+            "primary_category": "Fried Chicken",
+            "ingredients": [
+              "wings"
+            ],
+            "price": 14.49,
+            "calories": 860,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "chicken-dip",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Choose a dip",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "ranch",
+                    "name": "Ranch"
+                  },
+                  {
+                    "id": "bbq",
+                    "name": "BBQ"
+                  },
+                  {
+                    "id": "hot",
+                    "name": "Hot sauce"
+                  }
+                ],
+                "required": true
+              }
+            ],
+            "text": "name: Hot Wings, Category: Fried Chicken. Tags: spicy, snack. Ingredients: wings. Description: Saucy, spicy wings built for late-night cravings. All the heat, none of the delivery fee regret."
+          }
+        }
+      ],
+      "fallback": null,
+      "dropped": [],
+      "margin": null,
+      "original_query": {
+        "semantic_text": "crunchy",
+        "category": "Fried Chicken",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [
+          "butter",
+          "cheddar",
+          "cheese",
+          "cream",
+          "feta",
+          "ice cream",
+          "milk",
+          "mozzarella",
+          "parmesan",
+          "pecorino",
+          "ricotta",
+          "swiss cheese",
+          "yogurt"
+        ],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc",
+        "critical_constraints": []
+      }
+    },
+    "answer": "Here are the crunchy fried‑chicken options that don’t list any dairy ingredients:\n\n| Dish | Price | Calories |\n|------|-------|----------|\n| Chicken Nuggets | $9.99 | 620 |\n| Classic Fried Chicken | $16.99 | 1120 |\n| Chicken Tenders | $12.99 | 780 |\n| Spicy Fried Chicken | $17.49 | 1180 |\n| Hot Wings | $14.49 | 860 |\n\nAll of these items list only “chicken” (or “wings”) in their ingredient lists, so no dairy is recorded.  \nBecause ingredient lists may be incomplete, please confirm with the staff that no dairy or cross‑contact occurs before ordering.",
+    "generation_time_seconds": 9.87,
+    "status": "success",
+    "error": null,
+    "evaluation": {
+      "factual_correctness": null,
+      "relevance": null,
+      "constraint_handling": null,
+      "grounding": null,
+      "fallback_explanation": null,
+      "language": null,
+      "response_style": null,
+      "instruction_compliance": null,
+      "dietary_safety_pass": null,
+      "notes": ""
+    }
+  },
+  "27": {
+    "query": "show me please",
+    "model": "openai/gpt-oss-20b",
+    "version": "v6",
+    "search_result": {
+      "mode": "none",
+      "query": {
+        "semantic_text": "",
+        "category": null,
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc",
+        "critical_constraints": []
+      },
+      "hits": [],
+      "fallback": null,
+      "dropped": [],
+      "margin": null,
+      "original_query": {
+        "semantic_text": "",
+        "category": null,
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc",
+        "critical_constraints": []
+      }
+    },
+    "answer": "Sure! What part of the menu would you like to explore—appetizers, mains, desserts, drinks, or something specific?",
+    "generation_time_seconds": 8.75,
+    "status": "success",
+    "error": null,
+    "evaluation": {
+      "factual_correctness": null,
+      "relevance": null,
+      "constraint_handling": null,
+      "grounding": null,
+      "fallback_explanation": null,
+      "language": null,
+      "response_style": null,
+      "instruction_compliance": null,
+      "dietary_safety_pass": null,
+      "notes": ""
+    }
+  },
+  "28": {
+    "query": "hello",
+    "model": "openai/gpt-oss-20b",
+    "version": "v6",
+    "search_result": {
+      "mode": "none",
+      "query": {
+        "semantic_text": "",
+        "category": null,
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc",
+        "critical_constraints": []
+      },
+      "hits": [],
+      "fallback": null,
+      "dropped": [],
+      "margin": null,
+      "original_query": {
+        "semantic_text": "",
+        "category": null,
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc",
+        "critical_constraints": []
+      }
+    },
+    "answer": "Hello! How can I help you explore our menu today?",
+    "generation_time_seconds": 6.76,
+    "status": "success",
+    "error": null,
+    "evaluation": {
+      "factual_correctness": null,
+      "relevance": null,
+      "constraint_handling": null,
+      "grounding": null,
+      "fallback_explanation": null,
+      "language": null,
+      "response_style": null,
+      "instruction_compliance": null,
+      "dietary_safety_pass": null,
+      "notes": ""
+    }
+  },
+  "29": {
+    "query": "pizza under $14",
+    "model": "openai/gpt-oss-20b",
+    "version": "v6",
+    "search_result": {
+      "mode": "filters",
+      "query": {
+        "semantic_text": "",
+        "category": "Pizza",
+        "price_min": null,
+        "price_max": 15.400000000000002,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": "price",
+        "order_dir": "desc",
+        "critical_constraints": []
+      },
+      "hits": [
+        {
+          "id": "49734f7b-c181-5a27-927c-37c8203caeb4",
+          "score": null,
+          "payload": {
+            "name": "Cheese Pizza",
+            "primary_category": "Pizza",
+            "ingredients": [
+              "cheese",
+              "mozzarella",
+              "tomato"
+            ],
+            "price": 14.99,
+            "calories": 850,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "pizza-size",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Size",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "regular",
+                    "name": "Regular"
+                  },
+                  {
+                    "id": "large",
+                    "name": "Large",
+                    "priceDelta": 3.0
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "pizza-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.5
+                  },
+                  {
+                    "id": "chili-flakes",
+                    "name": "Chili flakes"
+                  },
+                  {
+                    "id": "imaginary-cheese",
+                    "name": "Extra imaginary cheese",
+                    "priceDelta": 0.5
+                  }
+                ]
+              }
+            ],
+            "text": "name: Cheese Pizza, Category: Pizza. Tags: classic, vegetarian, simple, cheesy, rich. Ingredients: cheese, mozzarella, tomato. Description: A no-drama cheese pizza with stretchy mozzarella and a rich tomato base. Simple, familiar, and dangerously craveable."
+          }
+        }
+      ],
+      "margin": 0.1,
+      "dropped": [],
+      "fallback": "Nothing within your limits, so showing results up to 10% beyond them.",
+      "original_query": {
+        "semantic_text": "",
+        "category": "Pizza",
+        "price_min": null,
+        "price_max": 14.0,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": "price",
+        "order_dir": "desc",
+        "critical_constraints": []
+      }
+    },
+    "answer": "I couldn’t find a pizza that fits within your $14 budget. The closest option is the **Cheese Pizza** at **$14.99**, which is **$0.99** above your limit.",
+    "generation_time_seconds": 8.72,
+    "status": "success",
+    "error": null,
+    "evaluation": {
+      "factual_correctness": null,
+      "relevance": null,
+      "constraint_handling": null,
+      "grounding": null,
+      "fallback_explanation": null,
+      "language": null,
+      "response_style": null,
+      "instruction_compliance": null,
+      "dietary_safety_pass": null,
+      "notes": ""
+    }
+  },
+  "35": {
+    "query": "pizza under $1",
+    "model": "openai/gpt-oss-20b",
+    "version": "v6",
+    "search_result": {
+      "mode": "nearest",
+      "query": {
+        "semantic_text": "",
+        "category": "Pizza",
+        "price_min": null,
+        "price_max": 1.0,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": "price",
+        "order_dir": "desc",
+        "critical_constraints": []
+      },
+      "hits": [
+        {
+          "id": "49734f7b-c181-5a27-927c-37c8203caeb4",
+          "score": null,
+          "payload": {
+            "name": "Cheese Pizza",
+            "primary_category": "Pizza",
+            "ingredients": [
+              "cheese",
+              "mozzarella",
+              "tomato"
+            ],
+            "price": 14.99,
+            "calories": 850,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "pizza-size",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Size",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "regular",
+                    "name": "Regular"
+                  },
+                  {
+                    "id": "large",
+                    "name": "Large",
+                    "priceDelta": 3.0
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "pizza-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.5
+                  },
+                  {
+                    "id": "chili-flakes",
+                    "name": "Chili flakes"
+                  },
+                  {
+                    "id": "imaginary-cheese",
+                    "name": "Extra imaginary cheese",
+                    "priceDelta": 0.5
+                  }
+                ]
+              }
+            ],
+            "text": "name: Cheese Pizza, Category: Pizza. Tags: classic, vegetarian, simple, cheesy, rich. Ingredients: cheese, mozzarella, tomato. Description: A no-drama cheese pizza with stretchy mozzarella and a rich tomato base. Simple, familiar, and dangerously craveable."
+          }
+        },
+        {
+          "id": "55e8b281-648c-5cfa-a36d-53fd87f1ffa6",
+          "score": null,
+          "payload": {
+            "name": "Margherita Pizza",
+            "primary_category": "Pizza",
+            "ingredients": [
+              "basil",
+              "tomato",
+              "tomato sauce",
+              "mozzarella"
+            ],
+            "price": 15.99,
+            "calories": 760,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "pizza-size",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Size",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "regular",
+                    "name": "Regular"
+                  },
+                  {
+                    "id": "large",
+                    "name": "Large",
+                    "priceDelta": 3.0
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "pizza-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.5
+                  },
+                  {
+                    "id": "chili-flakes",
+                    "name": "Chili flakes"
+                  },
+                  {
+                    "id": "imaginary-cheese",
+                    "name": "Extra imaginary cheese",
+                    "priceDelta": 0.5
+                  }
+                ]
+              }
+            ],
+            "text": "name: Margherita Pizza, Category: Pizza. Tags: classic, vegetarian, fresh, creamy. Ingredients: basil, tomato, tomato sauce, mozzarella. Description: Fresh basil, bright tomato sauce, and creamy mozzarella in a clean, classic pie that looks straight off a real menu."
+          }
+        },
+        {
+          "id": "c6e53f11-23df-5d0e-8e78-816afe99d484",
+          "score": null,
+          "payload": {
+            "name": "Pepperoni Pizza",
+            "primary_category": "Pizza",
+            "ingredients": [
+              "pepperoni",
+              "mozzarella"
+            ],
+            "price": 16.99,
+            "calories": 980,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "pizza-size",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Size",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "regular",
+                    "name": "Regular"
+                  },
+                  {
+                    "id": "large",
+                    "name": "Large",
+                    "priceDelta": 3.0
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "pizza-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.5
+                  },
+                  {
+                    "id": "chili-flakes",
+                    "name": "Chili flakes"
+                  },
+                  {
+                    "id": "imaginary-cheese",
+                    "name": "Extra imaginary cheese",
+                    "priceDelta": 0.5
+                  }
+                ]
+              }
+            ],
+            "text": "name: Pepperoni Pizza, Category: Pizza. Tags: classic, cheesy, crispy. Ingredients: pepperoni, mozzarella. Description: Classic pepperoni, bubbling mozzarella, and a crisp golden crust for the most convincing fake order on the menu."
+          }
+        },
+        {
+          "id": "2dcbe300-fe9a-5347-b472-a6bb3906a5b4",
+          "score": null,
+          "payload": {
+            "name": "Loaded Veggie Pizza",
+            "primary_category": "Pizza",
+            "ingredients": [
+              "peppers",
+              "mushroom",
+              "spinach",
+              "tomato",
+              "mozzarella"
+            ],
+            "price": 17.49,
+            "calories": 730,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "pizza-size",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Size",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "regular",
+                    "name": "Regular"
+                  },
+                  {
+                    "id": "large",
+                    "name": "Large",
+                    "priceDelta": 3.0
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "pizza-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.5
+                  },
+                  {
+                    "id": "chili-flakes",
+                    "name": "Chili flakes"
+                  },
+                  {
+                    "id": "imaginary-cheese",
+                    "name": "Extra imaginary cheese",
+                    "priceDelta": 0.5
+                  }
+                ]
+              }
+            ],
+            "text": "name: Loaded Veggie Pizza, Category: Pizza. Tags: vegetarian, vegetables, pizza, hearty, fresh. Ingredients: peppers, mushroom, spinach, tomato, mozzarella. Description: Roasted peppers, mushrooms, spinach, and tomatoes piled over a bright tomato base and mozzarella."
+          }
+        },
+        {
+          "id": "3a3810a3-fc52-5401-8da8-8975a5b87efc",
+          "score": null,
+          "payload": {
+            "name": "Sausage Pizza",
+            "primary_category": "Pizza",
+            "ingredients": [
+              "sausage",
+              "cheese"
+            ],
+            "price": 17.49,
+            "calories": 1020,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "pizza-size",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Size",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "regular",
+                    "name": "Regular"
+                  },
+                  {
+                    "id": "large",
+                    "name": "Large",
+                    "priceDelta": 3.0
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "pizza-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.5
+                  },
+                  {
+                    "id": "chili-flakes",
+                    "name": "Chili flakes"
+                  },
+                  {
+                    "id": "imaginary-cheese",
+                    "name": "Extra imaginary cheese",
+                    "priceDelta": 0.5
+                  }
+                ]
+              }
+            ],
+            "text": "name: Sausage Pizza, Category: Pizza. Tags: hearty, meaty, savory, bold. Ingredients: sausage, cheese. Description: Seasoned sausage, blistered cheese, and a hearty crust make this the boldest pizza in your imaginary cart."
+          }
+        },
+        {
+          "id": "f11cb1f6-2bdc-54f7-980e-8d106c22d0e8",
+          "score": null,
+          "payload": {
+            "name": "Mushroom Pizza",
+            "primary_category": "Pizza",
+            "ingredients": [
+              "mushroom",
+              "cheese"
+            ],
+            "price": 17.99,
+            "calories": 790,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "pizza-size",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Size",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "regular",
+                    "name": "Regular"
+                  },
+                  {
+                    "id": "large",
+                    "name": "Large",
+                    "priceDelta": 3.0
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "pizza-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.5
+                  },
+                  {
+                    "id": "chili-flakes",
+                    "name": "Chili flakes"
+                  },
+                  {
+                    "id": "imaginary-cheese",
+                    "name": "Extra imaginary cheese",
+                    "priceDelta": 0.5
+                  }
+                ]
+              }
+            ],
+            "text": "name: Mushroom Pizza, Category: Pizza. Tags: vegetarian, earthy, savory, hearty, cheesy. Ingredients: mushroom, cheese. Description: Loaded with savory mushrooms and melty cheese, this one leans earthy, cozy, and very easy to fake-order twice."
+          }
+        }
+      ],
+      "margin": null,
+      "dropped": [],
+      "fallback": "Nothing matches your limits, so showing the closest options to them.",
+      "original_query": {
+        "semantic_text": "",
+        "category": "Pizza",
+        "price_min": null,
+        "price_max": 1.0,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": "price",
+        "order_dir": "desc",
+        "critical_constraints": []
+      }
+    },
+    "answer": "I couldn’t find a pizza within your $1 budget. The closest option is the **Cheese Pizza** at **$14.99**, which is $13.99 above your limit.",
+    "generation_time_seconds": 18.68,
+    "status": "success",
+    "error": null,
+    "evaluation": {
+      "factual_correctness": null,
+      "relevance": null,
+      "constraint_handling": null,
+      "grounding": null,
+      "fallback_explanation": null,
+      "language": null,
+      "response_style": null,
+      "instruction_compliance": null,
+      "dietary_safety_pass": null,
+      "notes": ""
+    }
+  },
+  "41": {
+    "query": "dessert with cheese",
+    "model": "openai/gpt-oss-20b",
+    "version": "v6",
+    "search_result": {
+      "mode": "hybrid",
+      "query": {
+        "semantic_text": "Desserts cheese",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc",
+        "critical_constraints": []
+      },
+      "hits": [
+        {
+          "id": "eaf3be97-8a81-547d-8c1b-7170d3dbed7e",
+          "score": 0.710526,
+          "payload": {
+            "name": "Chocolate Lava Cake",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "chocolate"
+            ],
+            "price": 8.99,
+            "calories": 580,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Chocolate Lava Cake, Category: Desserts. Tags: dessert, chocolate, sweet. Ingredients: chocolate. Description: Warm, gooey chocolate lava cake. The lava flow is 100% hypothetical."
+          }
+        },
+        {
+          "id": "f242c71e-afe2-5e12-a263-0613aa2af0ab",
+          "score": 0.71020335,
+          "payload": {
+            "name": "Ice Cream Cup",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "ice cream",
+              "cream",
+              "vanilla",
+              "chocolate",
+              "strawberry"
+            ],
+            "price": 6.99,
+            "calories": 420,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Ice Cream Cup, Category: Desserts. Tags: dessert, cold, summer, sweet. Ingredients: ice cream, cream, vanilla, chocolate, strawberry. Description: Three scoops of vanilla, chocolate, and strawberry. Melts only in your mind."
+          }
+        },
+        {
+          "id": "687bf507-e240-5f55-8fad-7e6415844775",
+          "score": 0.70449054,
+          "payload": {
+            "name": "Strawberry Donut",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "strawberry"
+            ],
+            "price": 4.99,
+            "calories": 380,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Strawberry Donut, Category: Desserts. Tags: dessert, sweet, snack. Ingredients: strawberry. Description: A pink-glazed donut sprinkled with imaginary happiness."
+          }
+        }
+      ],
+      "dropped": [
+        "ingredients"
+      ],
+      "margin": null,
+      "fallback": "No exact match. Ignoring: ingredients.",
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [
+          "cheese"
+        ],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc",
+        "critical_constraints": []
+      }
+    },
+    "answer": "I couldn’t find a dessert that lists cheese in its ingredients. The closest options in the Desserts category are:\n\n- **Chocolate Lava Cake** – $8.99, 580 calories (ingredients: chocolate)  \n- **Ice Cream Cup** – $6.99, 420 calories (ingredients: ice cream, cream, vanilla, chocolate, strawberry)  \n- **Strawberry Donut** – $4.99, 380 calories (ingredients: strawberry)\n\nNone of these items explicitly include cheese. If you’d like a dessert that contains cheese, you might want to ask the staff for a special preparation or a different menu item.",
+    "generation_time_seconds": 10.84,
+    "status": "success",
+    "error": null,
+    "evaluation": {
+      "factual_correctness": null,
+      "relevance": null,
+      "constraint_handling": null,
+      "grounding": null,
+      "fallback_explanation": null,
+      "language": null,
+      "response_style": null,
+      "instruction_compliance": null,
+      "dietary_safety_pass": null,
+      "notes": ""
+    }
+  },
+  "42": {
+    "query": "dessert with cheese under $1",
+    "model": "openai/gpt-oss-20b",
+    "version": "v6",
+    "search_result": {
+      "mode": "nearest",
+      "query": {
+        "semantic_text": "Desserts cheese",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": 1.0,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "desc",
+        "critical_constraints": []
+      },
+      "hits": [
+        {
+          "id": "687bf507-e240-5f55-8fad-7e6415844775",
+          "score": 0.70449054,
+          "payload": {
+            "name": "Strawberry Donut",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "strawberry"
+            ],
+            "price": 4.99,
+            "calories": 380,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Strawberry Donut, Category: Desserts. Tags: dessert, sweet, snack. Ingredients: strawberry. Description: A pink-glazed donut sprinkled with imaginary happiness."
+          }
+        },
+        {
+          "id": "f242c71e-afe2-5e12-a263-0613aa2af0ab",
+          "score": 0.71020335,
+          "payload": {
+            "name": "Ice Cream Cup",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "ice cream",
+              "cream",
+              "vanilla",
+              "chocolate",
+              "strawberry"
+            ],
+            "price": 6.99,
+            "calories": 420,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Ice Cream Cup, Category: Desserts. Tags: dessert, cold, summer, sweet. Ingredients: ice cream, cream, vanilla, chocolate, strawberry. Description: Three scoops of vanilla, chocolate, and strawberry. Melts only in your mind."
+          }
+        },
+        {
+          "id": "eaf3be97-8a81-547d-8c1b-7170d3dbed7e",
+          "score": 0.710526,
+          "payload": {
+            "name": "Chocolate Lava Cake",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "chocolate"
+            ],
+            "price": 8.99,
+            "calories": 580,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Chocolate Lava Cake, Category: Desserts. Tags: dessert, chocolate, sweet. Ingredients: chocolate. Description: Warm, gooey chocolate lava cake. The lava flow is 100% hypothetical."
+          }
+        }
+      ],
+      "margin": null,
+      "dropped": [
+        "ingredients"
+      ],
+      "fallback": "No exact match. Ignoring: ingredients. Nothing matches your limits, so showing the closest options to them.",
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": 1.0,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [
+          "cheese"
+        ],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": "price",
+        "order_dir": "desc",
+        "critical_constraints": []
+      }
+    },
+    "answer": "I couldn’t find a dessert that lists cheese and is under $1. The closest option in the retrieved list is the **Strawberry Donut** at $4.99, which is $3.99 above your budget.",
+    "generation_time_seconds": 10.44,
+    "status": "success",
+    "error": null,
+    "evaluation": {
+      "factual_correctness": null,
+      "relevance": null,
+      "constraint_handling": null,
+      "grounding": null,
+      "fallback_explanation": null,
+      "language": null,
+      "response_style": null,
+      "instruction_compliance": null,
+      "dietary_safety_pass": null,
+      "notes": ""
+    }
+  }
+}

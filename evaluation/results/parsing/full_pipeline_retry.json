@@ -1,0 +1,1596 @@
+[
+  {
+    "query": "something spicy",
+    "expected_parsing": {
+      "semantic_text": "spicy",
+      "category": null,
+      "price_min": null,
+      "price_max": null,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [],
+      "exclude_ingredients": [],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc",
+      "critical_constraints": []
+    },
+    "actual_parsing": {
+      "semantic_text": "spicy",
+      "category": null,
+      "price_min": null,
+      "price_max": null,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [],
+      "exclude_ingredients": [],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc",
+      "critical_constraints": []
+    },
+    "parsing_differences": {},
+    "search_result": {
+      "mode": "semantic",
+      "query": {
+        "semantic_text": "spicy",
+        "category": null,
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc",
+        "critical_constraints": []
+      },
+      "hits": [
+        {
+          "id": "755ad7f2-4365-510d-b4ef-a79d9c612ec5",
+          "score": 0.79263234,
+          "payload": {
+            "name": "Spicy Fried Chicken",
+            "primary_category": "Fried Chicken",
+            "ingredients": [
+              "chicken"
+            ],
+            "price": 17.49,
+            "calories": 1180,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "chicken-dip",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Choose a dip",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "ranch",
+                    "name": "Ranch"
+                  },
+                  {
+                    "id": "bbq",
+                    "name": "BBQ"
+                  },
+                  {
+                    "id": "hot",
+                    "name": "Hot sauce"
+                  }
+                ],
+                "required": true
+              }
+            ],
+            "text": "name: Spicy Fried Chicken, Category: Fried Chicken. Tags: spicy, crispy, bold. Ingredients: chicken. Description: A hotter, bolder fried chicken pick with a fiery kick that makes the fake checkout feel slightly dangerous."
+          }
+        },
+        {
+          "id": "13837be5-4335-5969-9d94-b6fbae424c42",
+          "score": 0.7913479,
+          "payload": {
+            "name": "Spicy Chicken Sandwich",
+            "primary_category": "Sandwiches",
+            "ingredients": [
+              "chicken"
+            ],
+            "price": 13.49,
+            "calories": 810,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Spicy Chicken Sandwich, Category: Sandwiches. Tags: chicken, spicy, crispy, bold. Ingredients: chicken. Description: Crispy chicken with a bold spicy sauce for the fake checkout that feels like a dare."
+          }
+        },
+        {
+          "id": "858e691f-18c3-502e-81b8-80b939e5a5c6",
+          "score": 0.78420013,
+          "payload": {
+            "name": "Hot Wings",
+            "primary_category": "Fried Chicken",
+            "ingredients": [
+              "wings"
+            ],
+            "price": 14.49,
+            "calories": 860,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "chicken-dip",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Choose a dip",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "ranch",
+                    "name": "Ranch"
+                  },
+                  {
+                    "id": "bbq",
+                    "name": "BBQ"
+                  },
+                  {
+                    "id": "hot",
+                    "name": "Hot sauce"
+                  }
+                ],
+                "required": true
+              }
+            ],
+            "text": "name: Hot Wings, Category: Fried Chicken. Tags: spicy, snack. Ingredients: wings. Description: Saucy, spicy wings built for late-night cravings. All the heat, none of the delivery fee regret."
+          }
+        },
+        {
+          "id": "6e718984-5f98-5656-8971-3c425eee2205",
+          "score": 0.781824,
+          "payload": {
+            "name": "Spicy Fried Rice",
+            "primary_category": "Asian",
+            "ingredients": [
+              "rice"
+            ],
+            "price": 12.99,
+            "calories": 680,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Spicy Fried Rice, Category: Asian. Tags: spicy, comfort, asian. Ingredients: rice. Description: Wok-fried rice with a kick. The spice is real, the rice isn't."
+          }
+        },
+        {
+          "id": "811d4197-3b19-5639-9593-b56e9855351d",
+          "score": 0.78022945,
+          "payload": {
+            "name": "Spicy Chicken Burger",
+            "primary_category": "Burgers",
+            "ingredients": [
+              "chicken"
+            ],
+            "price": 14.49,
+            "calories": 910,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "burger-cook",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Cooked how?",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "medium",
+                    "name": "Medium"
+                  },
+                  {
+                    "id": "well-done",
+                    "name": "Well done"
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "burger-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "bacon",
+                    "name": "Crispy bacon",
+                    "priceDelta": 2.0
+                  },
+                  {
+                    "id": "extra-patty",
+                    "name": "Extra patty",
+                    "priceDelta": 3.0
+                  },
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.25
+                  }
+                ]
+              }
+            ],
+            "text": "name: Spicy Chicken Burger, Category: Burgers. Tags: chicken, spicy, bold. Ingredients: chicken. Description: A fiery chicken burger with just enough heat to make your pretend checkout feel like a risky decision."
+          }
+        }
+      ],
+      "fallback": null,
+      "dropped": [],
+      "margin": null,
+      "original_query": {
+        "semantic_text": "spicy",
+        "category": null,
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc",
+        "critical_constraints": []
+      }
+    },
+    "answer": "Here are a few spicy options from our menu:\n\n| Dish | Category | Price | Calories |\n|------|----------|-------|----------|\n| **Spicy Fried Chicken** | Fried Chicken | $17.49 | 1,180 |\n| **Spicy Chicken Sandwich** | Sandwiches | $13.49 | 810 |\n| **Hot Wings** | Fried Chicken | $14.49 | 860 |\n| **Spicy Fried Rice** | Asian | $12.99 | 680 |\n| **Spicy Chicken Burger** | Burgers | $14.49 | 910 |\n\nAll of these items list “spicy” in their tags or description. Let me know if you’d like more details on any of them or if you have other preferences!",
+    "time": 7.471398099994985,
+    "success": true
+  },
+  {
+    "query": "sushi",
+    "expected_parsing": {
+      "semantic_text": "sushi",
+      "category": null,
+      "price_min": null,
+      "price_max": null,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [],
+      "exclude_ingredients": [],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc",
+      "critical_constraints": []
+    },
+    "actual_parsing": {
+      "semantic_text": "sushi",
+      "category": null,
+      "price_min": null,
+      "price_max": null,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [],
+      "exclude_ingredients": [],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc",
+      "critical_constraints": []
+    },
+    "parsing_differences": {},
+    "search_result": {
+      "mode": "semantic",
+      "query": {
+        "semantic_text": "sushi",
+        "category": null,
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc",
+        "critical_constraints": []
+      },
+      "hits": [
+        {
+          "id": "e5aedf4d-f291-5734-9c8e-a10f4c256130",
+          "score": 0.7707584,
+          "payload": {
+            "name": "Sushi Combo",
+            "primary_category": "Asian",
+            "ingredients": [
+              "sushi",
+              "wasabi"
+            ],
+            "price": 22.99,
+            "calories": 520,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Sushi Combo, Category: Asian. Tags: healthy, premium, fresh. Ingredients: sushi, wasabi. Description: 12 pieces of premium sushi that will never arrive. Fresh wasabi not included."
+          }
+        }
+      ],
+      "fallback": null,
+      "dropped": [],
+      "margin": null,
+      "original_query": {
+        "semantic_text": "sushi",
+        "category": null,
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc",
+        "critical_constraints": []
+      }
+    },
+    "answer": "Here’s what we have on the menu for sushi:\n\n| Item | Category | Price | Calories | Notes |\n|------|----------|-------|----------|-------|\n| **Sushi Combo** | Asian | $22.99 | 520 | 12 pieces of premium sushi with wasabi. It’s marked as healthy, premium, and fresh. |\n\nIf you’d like to explore other sushi options or have any specific preferences (e.g., price range, dietary needs), just let me know!",
+    "time": 2.137385499998345,
+    "success": true
+  },
+  {
+    "query": "ramen",
+    "expected_parsing": {
+      "semantic_text": "ramen",
+      "category": null,
+      "price_min": null,
+      "price_max": null,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [],
+      "exclude_ingredients": [],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc",
+      "critical_constraints": []
+    },
+    "actual_parsing": {
+      "semantic_text": "ramen",
+      "category": null,
+      "price_min": null,
+      "price_max": null,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [],
+      "exclude_ingredients": [],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc",
+      "critical_constraints": []
+    },
+    "parsing_differences": {},
+    "search_result": {
+      "mode": "semantic",
+      "query": {
+        "semantic_text": "ramen",
+        "category": null,
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc",
+        "critical_constraints": []
+      },
+      "hits": [
+        {
+          "id": "a2d8aa4b-2457-554a-8174-11a9d66c89b3",
+          "score": 0.77195734,
+          "payload": {
+            "name": "Midnight Ramen",
+            "primary_category": "Asian",
+            "ingredients": [
+              "noodles"
+            ],
+            "price": 13.99,
+            "calories": 780,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Midnight Ramen, Category: Asian. Tags: late-night, comfort. Ingredients: noodles. Description: A warm bowl of imaginary noodles for late-night cravings. No sodium, just satisfaction."
+          }
+        }
+      ],
+      "fallback": null,
+      "dropped": [],
+      "margin": null,
+      "original_query": {
+        "semantic_text": "ramen",
+        "category": null,
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc",
+        "critical_constraints": []
+      }
+    },
+    "answer": "Here’s what we have on ramen:\n\n| Dish | Category | Price | Calories | Notes |\n|------|----------|-------|----------|-------|\n| **Midnight Ramen** | Asian | $13.99 | 780 cal | Contains noodles. No other listed ingredients. |\n\nIf you’d like to customize it (e.g., add toppings or adjust portion size), let me know and I’ll check what options are available.",
+    "time": 2.503120900000795,
+    "success": true
+  },
+  {
+    "query": "tacos",
+    "expected_parsing": {
+      "semantic_text": "tacos",
+      "category": null,
+      "price_min": null,
+      "price_max": null,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [],
+      "exclude_ingredients": [],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc",
+      "critical_constraints": []
+    },
+    "actual_parsing": {
+      "semantic_text": "tacos",
+      "category": null,
+      "price_min": null,
+      "price_max": null,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [],
+      "exclude_ingredients": [],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc",
+      "critical_constraints": []
+    },
+    "parsing_differences": {},
+    "search_result": {
+      "mode": "semantic",
+      "query": {
+        "semantic_text": "tacos",
+        "category": null,
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc",
+        "critical_constraints": []
+      },
+      "hits": [
+        {
+          "id": "3e4a4ada-0d3b-507c-ae6f-fcc363c80346",
+          "score": 0.7902942,
+          "payload": {
+            "name": "Beef Tacos",
+            "primary_category": "Mexican",
+            "ingredients": [
+              "beef",
+              "taco shell"
+            ],
+            "price": 12.99,
+            "calories": 760,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Beef Tacos, Category: Mexican. Tags: tacos, beef, classic, savory. Ingredients: beef, taco shell. Description: Seasoned beef tucked into warm taco shells with all the delivery-app energy of a very good bad decision."
+          }
+        },
+        {
+          "id": "8e11c545-74b3-59c0-9bcc-dffd00fdb1ad",
+          "score": 0.7689537,
+          "payload": {
+            "name": "Chicken Tacos",
+            "primary_category": "Mexican",
+            "ingredients": [
+              "chicken"
+            ],
+            "price": 12.49,
+            "calories": 690,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Chicken Tacos, Category: Mexican. Tags: tacos, chicken, fresh, light, rich. Ingredients: chicken. Description: Juicy chicken, bright toppings, and a lighter taco pick that still feels satisfyingly indulgent."
+          }
+        },
+        {
+          "id": "a9f7df9c-2a4c-5006-9f54-a1009e738561",
+          "score": 0.76493025,
+          "payload": {
+            "name": "Shrimp Tacos",
+            "primary_category": "Mexican",
+            "ingredients": [
+              "shrimp",
+              "avocado",
+              "salsa"
+            ],
+            "price": 14.49,
+            "calories": 610,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Shrimp Tacos, Category: Mexican. Tags: tacos, shrimp, fresh. Ingredients: shrimp, avocado, salsa. Description: Juicy shrimp, avocado, and citrusy salsa wrapped up for a fresh-but-still-fun fake order."
+          }
+        },
+        {
+          "id": "389b1794-05d3-5f1c-9d4e-8a52e547e0dd",
+          "score": 0.76292086,
+          "payload": {
+            "name": "Fish Tacos",
+            "primary_category": "Mexican",
+            "ingredients": [
+              "fish",
+              "cabbage",
+              "lime",
+              "crema"
+            ],
+            "price": 13.49,
+            "calories": 640,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Fish Tacos, Category: Mexican. Tags: tacos, fish, crispy, fresh, creamy. Ingredients: fish, cabbage, lime, crema. Description: Crispy fish, crunchy cabbage, and bright lime crema make this taco feel like a tiny beach holiday."
+          }
+        },
+        {
+          "id": "8021039b-06d8-5470-8039-130e38bff580",
+          "score": 0.75888294,
+          "payload": {
+            "name": "Vegetarian Tacos",
+            "primary_category": "Mexican",
+            "ingredients": [
+              "vegetables",
+              "black beans",
+              "beans",
+              "avocado"
+            ],
+            "price": 12.49,
+            "calories": 570,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Vegetarian Tacos, Category: Mexican. Tags: tacos, vegetarian, beans. Ingredients: vegetables, black beans, beans, avocado. Description: Roasted vegetables, black beans, and avocado prove the vegetarian choice can still be the exciting one."
+          }
+        }
+      ],
+      "fallback": null,
+      "dropped": [],
+      "margin": null,
+      "original_query": {
+        "semantic_text": "tacos",
+        "category": null,
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc",
+        "critical_constraints": []
+      }
+    },
+    "answer": "Here are the taco options we have on the menu:\n\n| Dish | Price | Calories | Notes |\n|------|-------|----------|-------|\n| Beef Tacos | $12.99 | 760 | Classic beef in taco shells |\n| Chicken Tacos | $12.49 | 690 | Light, juicy chicken |\n| Shrimp Tacos | $14.49 | 610 | Shrimp, avocado, salsa |\n| Fish Tacos | $13.49 | 640 | Crispy fish, cabbage, lime crema |\n| Vegetarian Tacos | $12.49 | 570 | Veggies, black beans, avocado |\n\nAll prices and calorie counts are taken directly from the menu data. Let me know if you’d like more details on any of these or if you have any dietary preferences!",
+    "time": 2.6042287000018405,
+    "success": true
+  },
+  {
+    "query": "something spicy and cheesy",
+    "expected_parsing": {
+      "semantic_text": "spicy cheesy",
+      "category": null,
+      "price_min": null,
+      "price_max": null,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [],
+      "exclude_ingredients": [],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc",
+      "critical_constraints": []
+    },
+    "actual_parsing": {
+      "semantic_text": "spicy cheesy",
+      "category": null,
+      "price_min": null,
+      "price_max": null,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [],
+      "exclude_ingredients": [],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc",
+      "critical_constraints": []
+    },
+    "parsing_differences": {},
+    "search_result": {
+      "mode": "semantic",
+      "query": {
+        "semantic_text": "spicy cheesy",
+        "category": null,
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc",
+        "critical_constraints": []
+      },
+      "hits": [
+        {
+          "id": "13837be5-4335-5969-9d94-b6fbae424c42",
+          "score": 0.7663113,
+          "payload": {
+            "name": "Spicy Chicken Sandwich",
+            "primary_category": "Sandwiches",
+            "ingredients": [
+              "chicken"
+            ],
+            "price": 13.49,
+            "calories": 810,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Spicy Chicken Sandwich, Category: Sandwiches. Tags: chicken, spicy, crispy, bold. Ingredients: chicken. Description: Crispy chicken with a bold spicy sauce for the fake checkout that feels like a dare."
+          }
+        },
+        {
+          "id": "811d4197-3b19-5639-9593-b56e9855351d",
+          "score": 0.75453174,
+          "payload": {
+            "name": "Spicy Chicken Burger",
+            "primary_category": "Burgers",
+            "ingredients": [
+              "chicken"
+            ],
+            "price": 14.49,
+            "calories": 910,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "burger-cook",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Cooked how?",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "medium",
+                    "name": "Medium"
+                  },
+                  {
+                    "id": "well-done",
+                    "name": "Well done"
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "burger-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "bacon",
+                    "name": "Crispy bacon",
+                    "priceDelta": 2.0
+                  },
+                  {
+                    "id": "extra-patty",
+                    "name": "Extra patty",
+                    "priceDelta": 3.0
+                  },
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.25
+                  }
+                ]
+              }
+            ],
+            "text": "name: Spicy Chicken Burger, Category: Burgers. Tags: chicken, spicy, bold. Ingredients: chicken. Description: A fiery chicken burger with just enough heat to make your pretend checkout feel like a risky decision."
+          }
+        },
+        {
+          "id": "755ad7f2-4365-510d-b4ef-a79d9c612ec5",
+          "score": 0.75431263,
+          "payload": {
+            "name": "Spicy Fried Chicken",
+            "primary_category": "Fried Chicken",
+            "ingredients": [
+              "chicken"
+            ],
+            "price": 17.49,
+            "calories": 1180,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "chicken-dip",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Choose a dip",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "ranch",
+                    "name": "Ranch"
+                  },
+                  {
+                    "id": "bbq",
+                    "name": "BBQ"
+                  },
+                  {
+                    "id": "hot",
+                    "name": "Hot sauce"
+                  }
+                ],
+                "required": true
+              }
+            ],
+            "text": "name: Spicy Fried Chicken, Category: Fried Chicken. Tags: spicy, crispy, bold. Ingredients: chicken. Description: A hotter, bolder fried chicken pick with a fiery kick that makes the fake checkout feel slightly dangerous."
+          }
+        },
+        {
+          "id": "858e691f-18c3-502e-81b8-80b939e5a5c6",
+          "score": 0.7450136,
+          "payload": {
+            "name": "Hot Wings",
+            "primary_category": "Fried Chicken",
+            "ingredients": [
+              "wings"
+            ],
+            "price": 14.49,
+            "calories": 860,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "chicken-dip",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Choose a dip",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "ranch",
+                    "name": "Ranch"
+                  },
+                  {
+                    "id": "bbq",
+                    "name": "BBQ"
+                  },
+                  {
+                    "id": "hot",
+                    "name": "Hot sauce"
+                  }
+                ],
+                "required": true
+              }
+            ],
+            "text": "name: Hot Wings, Category: Fried Chicken. Tags: spicy, snack. Ingredients: wings. Description: Saucy, spicy wings built for late-night cravings. All the heat, none of the delivery fee regret."
+          }
+        },
+        {
+          "id": "49734f7b-c181-5a27-927c-37c8203caeb4",
+          "score": 0.7372798,
+          "payload": {
+            "name": "Cheese Pizza",
+            "primary_category": "Pizza",
+            "ingredients": [
+              "cheese",
+              "mozzarella",
+              "tomato"
+            ],
+            "price": 14.99,
+            "calories": 850,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "pizza-size",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Size",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "regular",
+                    "name": "Regular"
+                  },
+                  {
+                    "id": "large",
+                    "name": "Large",
+                    "priceDelta": 3.0
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "pizza-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.5
+                  },
+                  {
+                    "id": "chili-flakes",
+                    "name": "Chili flakes"
+                  },
+                  {
+                    "id": "imaginary-cheese",
+                    "name": "Extra imaginary cheese",
+                    "priceDelta": 0.5
+                  }
+                ]
+              }
+            ],
+            "text": "name: Cheese Pizza, Category: Pizza. Tags: classic, vegetarian, simple, cheesy, rich. Ingredients: cheese, mozzarella, tomato. Description: A no-drama cheese pizza with stretchy mozzarella and a rich tomato base. Simple, familiar, and dangerously craveable."
+          }
+        }
+      ],
+      "fallback": null,
+      "dropped": [],
+      "margin": null,
+      "original_query": {
+        "semantic_text": "spicy cheesy",
+        "category": null,
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc",
+        "critical_constraints": []
+      }
+    },
+    "answer": "I couldn’t find an item that is listed as both spicy and cheesy in the current menu data.  \n\n- **Spicy Chicken Sandwich** – spicy, but no cheese listed.  \n- **Spicy Chicken Burger** – spicy, and it has an “extra cheese” option, but cheese isn’t part of the base ingredients.  \n- **Cheese Pizza** – contains cheese, but it isn’t marked spicy.  \n\nIf you’d like a spicy option that can be made cheesy, the Spicy Chicken Burger could be customized with the “extra cheese” option. Let me know if you’d like to explore that or if you have another preference!",
+    "time": 2.487136299998383,
+    "success": true
+  },
+  {
+    "query": "pizza",
+    "expected_parsing": {
+      "semantic_text": "",
+      "category": "Pizza",
+      "price_min": null,
+      "price_max": null,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [],
+      "exclude_ingredients": [],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc",
+      "critical_constraints": []
+    },
+    "actual_parsing": {
+      "semantic_text": "",
+      "category": "Pizza",
+      "price_min": null,
+      "price_max": null,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [],
+      "exclude_ingredients": [],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc",
+      "critical_constraints": []
+    },
+    "parsing_differences": {},
+    "search_result": {
+      "mode": "filters",
+      "query": {
+        "semantic_text": "",
+        "category": "Pizza",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc",
+        "critical_constraints": []
+      },
+      "hits": [
+        {
+          "id": "2dcbe300-fe9a-5347-b472-a6bb3906a5b4",
+          "score": null,
+          "payload": {
+            "name": "Loaded Veggie Pizza",
+            "primary_category": "Pizza",
+            "ingredients": [
+              "peppers",
+              "mushroom",
+              "spinach",
+              "tomato",
+              "mozzarella"
+            ],
+            "price": 17.49,
+            "calories": 730,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "pizza-size",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Size",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "regular",
+                    "name": "Regular"
+                  },
+                  {
+                    "id": "large",
+                    "name": "Large",
+                    "priceDelta": 3.0
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "pizza-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.5
+                  },
+                  {
+                    "id": "chili-flakes",
+                    "name": "Chili flakes"
+                  },
+                  {
+                    "id": "imaginary-cheese",
+                    "name": "Extra imaginary cheese",
+                    "priceDelta": 0.5
+                  }
+                ]
+              }
+            ],
+            "text": "name: Loaded Veggie Pizza, Category: Pizza. Tags: vegetarian, vegetables, pizza, hearty, fresh. Ingredients: peppers, mushroom, spinach, tomato, mozzarella. Description: Roasted peppers, mushrooms, spinach, and tomatoes piled over a bright tomato base and mozzarella."
+          }
+        },
+        {
+          "id": "3a3810a3-fc52-5401-8da8-8975a5b87efc",
+          "score": null,
+          "payload": {
+            "name": "Sausage Pizza",
+            "primary_category": "Pizza",
+            "ingredients": [
+              "sausage",
+              "cheese"
+            ],
+            "price": 17.49,
+            "calories": 1020,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "pizza-size",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Size",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "regular",
+                    "name": "Regular"
+                  },
+                  {
+                    "id": "large",
+                    "name": "Large",
+                    "priceDelta": 3.0
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "pizza-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.5
+                  },
+                  {
+                    "id": "chili-flakes",
+                    "name": "Chili flakes"
+                  },
+                  {
+                    "id": "imaginary-cheese",
+                    "name": "Extra imaginary cheese",
+                    "priceDelta": 0.5
+                  }
+                ]
+              }
+            ],
+            "text": "name: Sausage Pizza, Category: Pizza. Tags: hearty, meaty, savory, bold. Ingredients: sausage, cheese. Description: Seasoned sausage, blistered cheese, and a hearty crust make this the boldest pizza in your imaginary cart."
+          }
+        },
+        {
+          "id": "49734f7b-c181-5a27-927c-37c8203caeb4",
+          "score": null,
+          "payload": {
+            "name": "Cheese Pizza",
+            "primary_category": "Pizza",
+            "ingredients": [
+              "cheese",
+              "mozzarella",
+              "tomato"
+            ],
+            "price": 14.99,
+            "calories": 850,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "pizza-size",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Size",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "regular",
+                    "name": "Regular"
+                  },
+                  {
+                    "id": "large",
+                    "name": "Large",
+                    "priceDelta": 3.0
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "pizza-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.5
+                  },
+                  {
+                    "id": "chili-flakes",
+                    "name": "Chili flakes"
+                  },
+                  {
+                    "id": "imaginary-cheese",
+                    "name": "Extra imaginary cheese",
+                    "priceDelta": 0.5
+                  }
+                ]
+              }
+            ],
+            "text": "name: Cheese Pizza, Category: Pizza. Tags: classic, vegetarian, simple, cheesy, rich. Ingredients: cheese, mozzarella, tomato. Description: A no-drama cheese pizza with stretchy mozzarella and a rich tomato base. Simple, familiar, and dangerously craveable."
+          }
+        },
+        {
+          "id": "55e8b281-648c-5cfa-a36d-53fd87f1ffa6",
+          "score": null,
+          "payload": {
+            "name": "Margherita Pizza",
+            "primary_category": "Pizza",
+            "ingredients": [
+              "basil",
+              "tomato",
+              "tomato sauce",
+              "mozzarella"
+            ],
+            "price": 15.99,
+            "calories": 760,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "pizza-size",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Size",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "regular",
+                    "name": "Regular"
+                  },
+                  {
+                    "id": "large",
+                    "name": "Large",
+                    "priceDelta": 3.0
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "pizza-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.5
+                  },
+                  {
+                    "id": "chili-flakes",
+                    "name": "Chili flakes"
+                  },
+                  {
+                    "id": "imaginary-cheese",
+                    "name": "Extra imaginary cheese",
+                    "priceDelta": 0.5
+                  }
+                ]
+              }
+            ],
+            "text": "name: Margherita Pizza, Category: Pizza. Tags: classic, vegetarian, fresh, creamy. Ingredients: basil, tomato, tomato sauce, mozzarella. Description: Fresh basil, bright tomato sauce, and creamy mozzarella in a clean, classic pie that looks straight off a real menu."
+          }
+        },
+        {
+          "id": "c6e53f11-23df-5d0e-8e78-816afe99d484",
+          "score": null,
+          "payload": {
+            "name": "Pepperoni Pizza",
+            "primary_category": "Pizza",
+            "ingredients": [
+              "pepperoni",
+              "mozzarella"
+            ],
+            "price": 16.99,
+            "calories": 980,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "pizza-size",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Size",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "regular",
+                    "name": "Regular"
+                  },
+                  {
+                    "id": "large",
+                    "name": "Large",
+                    "priceDelta": 3.0
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "pizza-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.5
+                  },
+                  {
+                    "id": "chili-flakes",
+                    "name": "Chili flakes"
+                  },
+                  {
+                    "id": "imaginary-cheese",
+                    "name": "Extra imaginary cheese",
+                    "priceDelta": 0.5
+                  }
+                ]
+              }
+            ],
+            "text": "name: Pepperoni Pizza, Category: Pizza. Tags: classic, cheesy, crispy. Ingredients: pepperoni, mozzarella. Description: Classic pepperoni, bubbling mozzarella, and a crisp golden crust for the most convincing fake order on the menu."
+          }
+        }
+      ],
+      "fallback": null,
+      "dropped": [],
+      "margin": null,
+      "original_query": {
+        "semantic_text": "",
+        "category": "Pizza",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc",
+        "critical_constraints": []
+      }
+    },
+    "answer": "Here are the pizzas we have on the menu:\n\n| Pizza | Price | Calories | Key ingredients |\n|-------|-------|----------|-----------------|\n| **Loaded Veggie Pizza** | $17.49 | 730 | peppers, mushroom, spinach, tomato, mozzarella |\n| **Sausage Pizza** | $17.49 | 1,020 | sausage, cheese |\n| **Cheese Pizza** | $14.99 | 850 | cheese, mozzarella, tomato |\n| **Margherita Pizza** | $15.99 | 760 | basil, tomato, tomato sauce, mozzarella |\n| **Pepperoni Pizza** | $16.99 | 980 | pepperoni, mozzarella |\n\nAll pizzas come in Regular or Large size (Large adds $3.00). You can also add extras such as extra cheese ($1.50) or chili flakes. Let me know if you’d like more details or want to place an order!",
+    "time": 1.918703800001822,
+    "success": true
+  },
+  {
+    "query": "under $15",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196804, Requested 4239. Please try again in 7m30.576s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "over $20",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196772, Requested 3722. Please try again in 3m33.408s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "between 8 and 14 dollars",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196738, Requested 3828. Please try again in 4m4.512s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "under 300 calories",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196705, Requested 3719. Please try again in 3m3.168s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "more than 500 calories",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196673, Requested 3952. Please try again in 4m30s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "dessert over 500 calories",
+    "expected_parsing": {
+      "semantic_text": "",
+      "category": "Desserts",
+      "price_min": null,
+      "price_max": null,
+      "calories_min": 500,
+      "calories_max": null,
+      "include_ingredients": [],
+      "exclude_ingredients": [],
+      "popular_only": false,
+      "order_by": "calories",
+      "order_dir": "asc",
+      "critical_constraints": []
+    },
+    "actual_parsing": {
+      "semantic_text": "",
+      "category": "Desserts",
+      "price_min": null,
+      "price_max": null,
+      "calories_min": 500,
+      "calories_max": null,
+      "include_ingredients": [],
+      "exclude_ingredients": [],
+      "popular_only": false,
+      "order_by": "calories",
+      "order_dir": "asc",
+      "critical_constraints": []
+    },
+    "parsing_differences": {},
+    "search_result": {
+      "mode": "filters",
+      "query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": 500,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": "calories",
+        "order_dir": "asc",
+        "critical_constraints": []
+      },
+      "hits": [
+        {
+          "id": "eaf3be97-8a81-547d-8c1b-7170d3dbed7e",
+          "score": null,
+          "payload": {
+            "name": "Chocolate Lava Cake",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "chocolate"
+            ],
+            "price": 8.99,
+            "calories": 580,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Chocolate Lava Cake, Category: Desserts. Tags: dessert, chocolate, sweet. Ingredients: chocolate. Description: Warm, gooey chocolate lava cake. The lava flow is 100% hypothetical."
+          }
+        }
+      ],
+      "fallback": null,
+      "dropped": [],
+      "margin": null,
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": 500,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": "calories",
+        "order_dir": "asc",
+        "critical_constraints": []
+      }
+    },
+    "answer": "The Chocolate Lava Cake has 580 calories, so it meets your “dessert over 500 calories” request.  \nIt contains only chocolate (no listed allergens), but the ingredient list may be incomplete. If you have any dietary concerns or allergies, please confirm the full ingredients and possible cross‑contact with our staff before ordering.",
+    "time": 1.800803600002837,
+    "success": true
+  },
+  {
+    "query": "popular",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197149, Requested 4211. Please try again in 9m47.52s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "pizza with mozzarella",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197117, Requested 4414. Please try again in 11m1.392s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "pizza with mozzarella and pepperoni",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197085, Requested 3402. Please try again in 3m30.384s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "pizza without mozzarella",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197053, Requested 3713. Please try again in 5m30.912s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "pizza without mozzarella and pepperoni",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197021, Requested 3811. Please try again in 5m59.424s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "cheapest",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196989, Requested 3751. Please try again in 5m19.68s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "most expensive",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196957, Requested 3836. Please try again in 5m42.575999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "low calorie",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196925, Requested 3634. Please try again in 4m1.488s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "spicy burger under $15",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196892, Requested 3399. Please try again in 2m5.711999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "chocolate dessert",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196859, Requested 3378. Please try again in 1m42.384s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "crunchy chicken without dairy",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196826, Requested 4342. Please try again in 8m24.575999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "spicy burger with cheese, no bacon, 5-20 dollars, under 1000 calories, cheapest first",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196793, Requested 3878. Please try again in 4m49.872s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "cheapest spicy burger",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196760, Requested 3507. Please try again in 1m55.344s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "most expensive spicy burger",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196728, Requested 3422. Please try again in 1m4.8s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "show me please",
+    "expected_parsing": {
+      "semantic_text": "",
+      "category": null,
+      "price_min": null,
+      "price_max": null,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [],
+      "exclude_ingredients": [],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc",
+      "critical_constraints": []
+    },
+    "actual_parsing": {
+      "semantic_text": "",
+      "category": null,
+      "price_min": null,
+      "price_max": null,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [],
+      "exclude_ingredients": [],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc",
+      "critical_constraints": []
+    },
+    "parsing_differences": {},
+    "search_result": {
+      "mode": "none",
+      "query": {
+        "semantic_text": "",
+        "category": null,
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc",
+        "critical_constraints": []
+      },
+      "hits": [],
+      "fallback": null,
+      "dropped": [],
+      "margin": null,
+      "original_query": {
+        "semantic_text": "",
+        "category": null,
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc",
+        "critical_constraints": []
+      }
+    },
+    "answer": "I’m sorry, but I couldn’t find any menu items that match your request. If you have any specific preferences—such as a particular category, price range, or ingredient—please let me know and I’ll try again.",
+    "time": 1.353066100004071,
+    "success": true
+  },
+  {
+    "query": "hello",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199603, Requested 3203. Please try again in 20m12.192s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "pizza under $14",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199571, Requested 3333. Please try again in 20m54.528s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "pizza under $13",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199538, Requested 3836. Please try again in 24m17.568s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "pizza under $10",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199505, Requested 3445. Please try again in 21m14.399999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "pizza under 700 calories",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199472, Requested 3852. Please try again in 23m55.967999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "dessert over 600 calories",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199440, Requested 3347. Please try again in 20m3.984s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "popular pizza under $15",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199407, Requested 3540. Please try again in 21m13.104s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "pizza under $1",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199373, Requested 4552. Please try again in 28m15.6s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "dessert over 5000 calories",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199338, Requested 3501. Please try again in 20m26.447999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "pizza under 100 calories",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199304, Requested 4553. Please try again in 27m46.224s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "dessert under $3 and under 100 calories",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199269, Requested 3461. Please try again in 19m39.36s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "pizza under $1 without mozzarella",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199235, Requested 3691. Please try again in 21m4.032s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "spicy burger under $3",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199200, Requested 3439. Please try again in 19m0.048s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "dessert with cheese",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199167, Requested 3451. Please try again in 18m50.976s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+    "query": "dessert with cheese under $1",
+    "success": false,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8p8q1vzef7ran2dadaccvcg` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199128, Requested 3518. Please try again in 19m3.072s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  }
+]

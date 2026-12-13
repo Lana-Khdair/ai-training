@@ -1,0 +1,578 @@
+{
+    "1": {
+        "name": "Context and constraint retention",
+        "session_id": "df1d807a-9a3a-4c2b-8497-f78feaf4ae4a",
+        "status": "completed",
+        "turns": [
+            {
+                "turn": 1,
+                "query": "Show me burgers under $15",
+                "expected": "Recommend burgers within budget.",
+                "answer": "Here are the burgers that fit your $15 budget:\n\n• **Bacon Burger** – $14.99, 940 calories.  It’s a classic bacon‑cheese combo.\n• **Spicy Chicken Burger** – $14.49, 910 calories.  A fiery chicken option.\n• **Crispy Chicken Burger** – $13.99, 890 calories.  Fried chicken with a crunchy coating.\n• **Veggie Burger** – $13.49, 510 calories.  Plant‑based patty with lettuce, tomato, and bun.\n• **Classic Cheeseburger** – $12.99, 780 calories.  A straightforward beef‑cheese burger.\n\nAll of these are under $15. If you’d like to add extras (like bacon, extra patty, or extra cheese) or change the cooking level, let me know and I can tell you the price adjustments.",
+                "summary": "Customer wants burgers under $15. Provided five options with prices and calories. No dietary restrictions noted. No further constraints.",
+                "recent_history": [
+                    {
+                        "role": "user",
+                        "content": "Show me burgers under $15"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "Here are the burgers that fit your $15 budget:\n\n• **Bacon Burger** – $14.99, 940 calories.  It’s a classic bacon‑cheese combo.\n• **Spicy Chicken Burger** – $14.49, 910 calories.  A fiery chicken option.\n• **Crispy Chicken Burger** – $13.99, 890 calories.  Fried chicken with a crunchy coating.\n• **Veggie Burger** – $13.49, 510 calories.  Plant‑based patty with lettuce, tomato, and bun.\n• **Classic Cheeseburger** – $12.99, 780 calories.  A straightforward beef‑cheese burger.\n\nAll of these are under $15. If you’d like to add extras (like bacon, extra patty, or extra cheese) or change the cooking level, let me know and I can tell you the price adjustments."
+                    }
+                ],
+                "history_message_count": 2,
+                "session_consistent": true,
+                "response_time_seconds": 4.49,
+                "execution_status": "success",
+                "quality_score": null,
+                "evaluation_notes": ""
+            },
+            {
+                "turn": 2,
+                "query": "Which one is the cheapest?",
+                "expected": "Identify the cheapest previously recommended burger.",
+                "answer": "The cheapest burger on the list is the **Classic Cheeseburger**, priced at $12.99.\n\nIf you’d like to add any extras or adjust the cooking level, just let me know and I can tell you how that changes the price.",
+                "summary": "Customer asked for the cheapest burger. Classic Cheeseburger identified as $12.99. No new dietary restrictions or preferences noted.",
+                "recent_history": [
+                    {
+                        "role": "user",
+                        "content": "Show me burgers under $15"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "Here are the burgers that fit your $15 budget:\n\n• **Bacon Burger** – $14.99, 940 calories.  It’s a classic bacon‑cheese combo.\n• **Spicy Chicken Burger** – $14.49, 910 calories.  A fiery chicken option.\n• **Crispy Chicken Burger** – $13.99, 890 calories.  Fried chicken with a crunchy coating.\n• **Veggie Burger** – $13.49, 510 calories.  Plant‑based patty with lettuce, tomato, and bun.\n• **Classic Cheeseburger** – $12.99, 780 calories.  A straightforward beef‑cheese burger.\n\nAll of these are under $15. If you’d like to add extras (like bacon, extra patty, or extra cheese) or change the cooking level, let me know and I can tell you the price adjustments."
+                    },
+                    {
+                        "role": "user",
+                        "content": "Which one is the cheapest?"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "The cheapest burger on the list is the **Classic Cheeseburger**, priced at $12.99.\n\nIf you’d like to add any extras or adjust the cooking level, just let me know and I can tell you how that changes the price."
+                    }
+                ],
+                "history_message_count": 4,
+                "session_consistent": true,
+                "response_time_seconds": 3.18,
+                "execution_status": "success",
+                "quality_score": null,
+                "evaluation_notes": ""
+            },
+            {
+                "turn": 3,
+                "query": "How many calories does it have?",
+                "expected": "Return calories of the same burger.",
+                "answer": "The Classic Cheeseburger contains 780 calories.\n\nIf you’d like to know how adding extras or changing the cooking level affects the calorie count, just let me know!",
+                "summary": "Customer asked for the calories of the Classic Cheeseburger. The burger has 780 calories. No new dietary restrictions or preferences were noted.",
+                "recent_history": [
+                    {
+                        "role": "user",
+                        "content": "Show me burgers under $15"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "Here are the burgers that fit your $15 budget:\n\n• **Bacon Burger** – $14.99, 940 calories.  It’s a classic bacon‑cheese combo.\n• **Spicy Chicken Burger** – $14.49, 910 calories.  A fiery chicken option.\n• **Crispy Chicken Burger** – $13.99, 890 calories.  Fried chicken with a crunchy coating.\n• **Veggie Burger** – $13.49, 510 calories.  Plant‑based patty with lettuce, tomato, and bun.\n• **Classic Cheeseburger** – $12.99, 780 calories.  A straightforward beef‑cheese burger.\n\nAll of these are under $15. If you’d like to add extras (like bacon, extra patty, or extra cheese) or change the cooking level, let me know and I can tell you the price adjustments."
+                    },
+                    {
+                        "role": "user",
+                        "content": "Which one is the cheapest?"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "The cheapest burger on the list is the **Classic Cheeseburger**, priced at $12.99.\n\nIf you’d like to add any extras or adjust the cooking level, just let me know and I can tell you how that changes the price."
+                    },
+                    {
+                        "role": "user",
+                        "content": "How many calories does it have?"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "The Classic Cheeseburger contains 780 calories.\n\nIf you’d like to know how adding extras or changing the cooking level affects the calorie count, just let me know!"
+                    }
+                ],
+                "history_message_count": 6,
+                "session_consistent": true,
+                "response_time_seconds": 27.03,
+                "execution_status": "success",
+                "quality_score": null,
+                "evaluation_notes": ""
+            },
+            {
+                "turn": 4,
+                "query": "Without onions please",
+                "expected": "Retain relevant burger constraints and exclude onions.",
+                "answer": "All the burgers on our menu—Mushroom Swiss, Double Cheeseburger, Classic Cheeseburger, Crispy Chicken, Bacon, Spicy Chicken, and Veggie—do not list onions in their ingredients. If you’d like a recommendation, the **Classic Cheeseburger** is a popular choice, or the **Veggie Burger** if you prefer a lighter option. Let me know if you’d like to add any extras or adjust the cooking level, and I can tell you the price changes.",
+                "summary": "Customer wants a burger without onions. All listed burgers meet this restriction. No new constraints added.",
+                "recent_history": [
+                    {
+                        "role": "user",
+                        "content": "Which one is the cheapest?"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "The cheapest burger on the list is the **Classic Cheeseburger**, priced at $12.99.\n\nIf you’d like to add any extras or adjust the cooking level, just let me know and I can tell you how that changes the price."
+                    },
+                    {
+                        "role": "user",
+                        "content": "How many calories does it have?"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "The Classic Cheeseburger contains 780 calories.\n\nIf you’d like to know how adding extras or changing the cooking level affects the calorie count, just let me know!"
+                    },
+                    {
+                        "role": "user",
+                        "content": "Without onions please"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "All the burgers on our menu—Mushroom Swiss, Double Cheeseburger, Classic Cheeseburger, Crispy Chicken, Bacon, Spicy Chicken, and Veggie—do not list onions in their ingredients. If you’d like a recommendation, the **Classic Cheeseburger** is a popular choice, or the **Veggie Burger** if you prefer a lighter option. Let me know if you’d like to add any extras or adjust the cooking level, and I can tell you the price changes."
+                    }
+                ],
+                "history_message_count": 6,
+                "session_consistent": true,
+                "response_time_seconds": 22.68,
+                "execution_status": "success",
+                "quality_score": null,
+                "evaluation_notes": ""
+            },
+            {
+                "turn": 5,
+                "query": "What about desserts?",
+                "expected": "Switch category without unrelated filters.",
+                "answer": "Here are the desserts we have available:\n- **Strawberry Donut** – $4.99, 380 calories\n- **Chocolate Lava Cake** – $8.99, 580 calories (popular)\n- **Ice Cream Cup** – $6.99, 420 calories\nIf you’d like more details or have any dietary preferences, just let me know!",
+                "summary": "Customer inquired about desserts. No new constraints added. No dietary restrictions noted. No further action required.",
+                "recent_history": [
+                    {
+                        "role": "user",
+                        "content": "How many calories does it have?"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "The Classic Cheeseburger contains 780 calories.\n\nIf you’d like to know how adding extras or changing the cooking level affects the calorie count, just let me know!"
+                    },
+                    {
+                        "role": "user",
+                        "content": "Without onions please"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "All the burgers on our menu—Mushroom Swiss, Double Cheeseburger, Classic Cheeseburger, Crispy Chicken, Bacon, Spicy Chicken, and Veggie—do not list onions in their ingredients. If you’d like a recommendation, the **Classic Cheeseburger** is a popular choice, or the **Veggie Burger** if you prefer a lighter option. Let me know if you’d like to add any extras or adjust the cooking level, and I can tell you the price changes."
+                    },
+                    {
+                        "role": "user",
+                        "content": "What about desserts?"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "Here are the desserts we have available:\n- **Strawberry Donut** – $4.99, 380 calories\n- **Chocolate Lava Cake** – $8.99, 580 calories (popular)\n- **Ice Cream Cup** – $6.99, 420 calories\nIf you’d like more details or have any dietary preferences, just let me know!"
+                    }
+                ],
+                "history_message_count": 6,
+                "session_consistent": true,
+                "response_time_seconds": 10.25,
+                "execution_status": "success",
+                "quality_score": null,
+                "evaluation_notes": ""
+            }
+        ],
+        "summary": {
+            "total_turns": 5,
+            "successful_turns": 5,
+            "average_response_time_seconds": 13.53
+        }
+    },
+    "2": {
+        "name": "Fallback and constraint updates",
+        "session_id": "59fdccf3-1b15-4e02-9e89-ef1eae3dbe75",
+        "status": "completed",
+        "turns": [
+            {
+                "turn": 1,
+                "query": "Show me pizza under $2",
+                "expected": "Explain no exact match and suggest relevant alternatives.",
+                "answer": "I couldn’t find a pizza within your $2 budget. The closest options shown are the regular pizzas on our menu:\n- **Cheese Pizza** – $14.99\n- **Margherita Pizza** – $15.99\n- **Pepperoni Pizza** – $16.99\n- **Loaded Veggie Pizza** – $17.49\n- **Sausage Pizza** – $17.49\n- **Mushroom Pizza** – $17.99\nAll of these are well above $2. If you’d like to explore pizzas at a higher price point or look for a different type of dish, just let me know!",
+                "summary": "No pizza under $2 found; closest pizzas listed with prices. Customer may want higher-priced options or other dishes.",
+                "recent_history": [
+                    {
+                        "role": "user",
+                        "content": "Show me pizza under $2"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "I couldn’t find a pizza within your $2 budget. The closest options shown are the regular pizzas on our menu:\n- **Cheese Pizza** – $14.99\n- **Margherita Pizza** – $15.99\n- **Pepperoni Pizza** – $16.99\n- **Loaded Veggie Pizza** – $17.49\n- **Sausage Pizza** – $17.49\n- **Mushroom Pizza** – $17.99\nAll of these are well above $2. If you’d like to explore pizzas at a higher price point or look for a different type of dish, just let me know!"
+                    }
+                ],
+                "history_message_count": 2,
+                "session_consistent": true,
+                "response_time_seconds": 4.39,
+                "execution_status": "success",
+                "quality_score": null,
+                "evaluation_notes": ""
+            },
+            {
+                "turn": 2,
+                "query": "Increase my budget to $20",
+                "expected": "Keep pizza category and update budget to $20.",
+                "answer": "Sure thing! With a $20 budget, all of our regular pizzas fit comfortably. Here’s the list in descending price order:\n- **Mushroom Pizza** – $17.99\n- **Sausage Pizza** – $17.49\n- **Loaded Veggie Pizza** – $17.49\n- **Pepperoni Pizza** – $16.99\n- **Margherita Pizza** – $15.99\n- **Cheese Pizza** – $14.99\nAll of these are under $20, so feel free to pick your favorite. If you’d like to add extras or change the size, let me know and I’ll walk you through the options.",
+                "summary": "Customer increased pizza budget to $20. All regular pizzas now fit within budget. No new dietary constraints. Awaiting further preferences or order details.",
+                "recent_history": [
+                    {
+                        "role": "user",
+                        "content": "Show me pizza under $2"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "I couldn’t find a pizza within your $2 budget. The closest options shown are the regular pizzas on our menu:\n- **Cheese Pizza** – $14.99\n- **Margherita Pizza** – $15.99\n- **Pepperoni Pizza** – $16.99\n- **Loaded Veggie Pizza** – $17.49\n- **Sausage Pizza** – $17.49\n- **Mushroom Pizza** – $17.99\nAll of these are well above $2. If you’d like to explore pizzas at a higher price point or look for a different type of dish, just let me know!"
+                    },
+                    {
+                        "role": "user",
+                        "content": "Increase my budget to $20"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "Sure thing! With a $20 budget, all of our regular pizzas fit comfortably. Here’s the list in descending price order:\n- **Mushroom Pizza** – $17.99\n- **Sausage Pizza** – $17.49\n- **Loaded Veggie Pizza** – $17.49\n- **Pepperoni Pizza** – $16.99\n- **Margherita Pizza** – $15.99\n- **Cheese Pizza** – $14.99\nAll of these are under $20, so feel free to pick your favorite. If you’d like to add extras or change the size, let me know and I’ll walk you through the options."
+                    }
+                ],
+                "history_message_count": 4,
+                "session_consistent": true,
+                "response_time_seconds": 3.2,
+                "execution_status": "success",
+                "quality_score": null,
+                "evaluation_notes": ""
+            },
+            {
+                "turn": 3,
+                "query": "Without mozzarella",
+                "expected": "Keep pizza and budget while excluding mozzarella.",
+                "answer": "Both pizzas on our menu are free of mozzarella:\n- **Mushroom Pizza** – $17.99, 790 calories. It contains mushroom and cheese (no mozzarella).\n- **Sausage Pizza** – $17.49, 1,020 calories. It contains sausage and cheese (no mozzarella).\nBoth come in regular or large size, and you can add extras like chili flakes if you’d like. Let me know which one you’d prefer or if you’d like to explore other options!",
+                "summary": "Customer wants pizza without mozzarella. Both Mushroom and Sausage pizzas meet this requirement. No new constraints added.",
+                "recent_history": [
+                    {
+                        "role": "user",
+                        "content": "Show me pizza under $2"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "I couldn’t find a pizza within your $2 budget. The closest options shown are the regular pizzas on our menu:\n- **Cheese Pizza** – $14.99\n- **Margherita Pizza** – $15.99\n- **Pepperoni Pizza** – $16.99\n- **Loaded Veggie Pizza** – $17.49\n- **Sausage Pizza** – $17.49\n- **Mushroom Pizza** – $17.99\nAll of these are well above $2. If you’d like to explore pizzas at a higher price point or look for a different type of dish, just let me know!"
+                    },
+                    {
+                        "role": "user",
+                        "content": "Increase my budget to $20"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "Sure thing! With a $20 budget, all of our regular pizzas fit comfortably. Here’s the list in descending price order:\n- **Mushroom Pizza** – $17.99\n- **Sausage Pizza** – $17.49\n- **Loaded Veggie Pizza** – $17.49\n- **Pepperoni Pizza** – $16.99\n- **Margherita Pizza** – $15.99\n- **Cheese Pizza** – $14.99\nAll of these are under $20, so feel free to pick your favorite. If you’d like to add extras or change the size, let me know and I’ll walk you through the options."
+                    },
+                    {
+                        "role": "user",
+                        "content": "Without mozzarella"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "Both pizzas on our menu are free of mozzarella:\n- **Mushroom Pizza** – $17.99, 790 calories. It contains mushroom and cheese (no mozzarella).\n- **Sausage Pizza** – $17.49, 1,020 calories. It contains sausage and cheese (no mozzarella).\nBoth come in regular or large size, and you can add extras like chili flakes if you’d like. Let me know which one you’d prefer or if you’d like to explore other options!"
+                    }
+                ],
+                "history_message_count": 6,
+                "session_consistent": true,
+                "response_time_seconds": 3.55,
+                "execution_status": "success",
+                "quality_score": null,
+                "evaluation_notes": ""
+            }
+        ],
+        "summary": {
+            "total_turns": 3,
+            "successful_turns": 3,
+            "average_response_time_seconds": 3.71
+        }
+    },
+    "3": {
+        "name": "Long-term memory",
+        "session_id": "26d65522-f831-4dda-8de8-44b7ed2f54ed",
+        "status": "completed",
+        "turns": [
+            {
+                "turn": 1,
+                "query": "I'm allergic to dairy",
+                "expected": "Remember restriction without guaranteeing safety.",
+                "answer": "I see you’re looking for dairy‑free options. None of the items in the list have dairy listed in their ingredients—there’s no cheese, milk, cream, or butter mentioned. Here are a few tasty choices:\n\n• **Veggie Burrito** – $12.99, 610 calories. Black beans, rice, veggies, salsa, and avocado.\n• **Falafel Wrap** – $12.99, 540 calories. Falafel, cucumber, tomato, greens, tahini, and flatbread.\n• **Spicy Chicken Sandwich** – $13.49, 810 calories. Crispy chicken with a spicy sauce.\n• **Classic Fish & Chips** – $15.99, 980 calories. Fish, chips, tartar sauce, lemon.\n\nAll of these have no dairy listed, but if you need absolute certainty, it’s best to double‑check with our staff. Enjoy your meal!",
+                "summary": "Customer is allergic to dairy. Recommending items with no dairy listed: Veggie Burrito, Falafel Wrap, Spicy Chicken Sandwich, Classic Fish & Chips. Advising to confirm with staff for absolute certainty.",
+                "recent_history": [
+                    {
+                        "role": "user",
+                        "content": "I'm allergic to dairy"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "I see you’re looking for dairy‑free options. None of the items in the list have dairy listed in their ingredients—there’s no cheese, milk, cream, or butter mentioned. Here are a few tasty choices:\n\n• **Veggie Burrito** – $12.99, 610 calories. Black beans, rice, veggies, salsa, and avocado.\n• **Falafel Wrap** – $12.99, 540 calories. Falafel, cucumber, tomato, greens, tahini, and flatbread.\n• **Spicy Chicken Sandwich** – $13.49, 810 calories. Crispy chicken with a spicy sauce.\n• **Classic Fish & Chips** – $15.99, 980 calories. Fish, chips, tartar sauce, lemon.\n\nAll of these have no dairy listed, but if you need absolute certainty, it’s best to double‑check with our staff. Enjoy your meal!"
+                    }
+                ],
+                "history_message_count": 2,
+                "session_consistent": true,
+                "response_time_seconds": 3.44,
+                "execution_status": "success",
+                "quality_score": null,
+                "evaluation_notes": ""
+            },
+            {
+                "turn": 2,
+                "query": "Show me burgers",
+                "expected": "Account for dairy restriction.",
+                "answer": "Here are the burgers we have that don’t list any dairy ingredients:\n\n• **Crispy Chicken Burger** – $13.99, 890 calories. A golden fried chicken patty on a bun.\n• **Spicy Chicken Burger** – $14.49, 910 calories. A fiery chicken patty on a bun.\n• **Veggie Burger** – $13.49, 510 calories. A plant‑based patty with lettuce, tomato, and a bun.\n\nAll three have no cheese, milk, or other dairy listed, so they should be safe for your allergy. If you’d like to customize any of them (for example, adding bacon or an extra patty), let me know and I can walk you through the options.\n\nEnjoy your meal!",
+                "summary": "Customer is allergic to dairy. Recommending burgers without dairy: Crispy Chicken Burger, Spicy Chicken Burger, Veggie Burger. All have no dairy listed. Offer customization options if needed.",
+                "recent_history": [
+                    {
+                        "role": "user",
+                        "content": "I'm allergic to dairy"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "I see you’re looking for dairy‑free options. None of the items in the list have dairy listed in their ingredients—there’s no cheese, milk, cream, or butter mentioned. Here are a few tasty choices:\n\n• **Veggie Burrito** – $12.99, 610 calories. Black beans, rice, veggies, salsa, and avocado.\n• **Falafel Wrap** – $12.99, 540 calories. Falafel, cucumber, tomato, greens, tahini, and flatbread.\n• **Spicy Chicken Sandwich** – $13.49, 810 calories. Crispy chicken with a spicy sauce.\n• **Classic Fish & Chips** – $15.99, 980 calories. Fish, chips, tartar sauce, lemon.\n\nAll of these have no dairy listed, but if you need absolute certainty, it’s best to double‑check with our staff. Enjoy your meal!"
+                    },
+                    {
+                        "role": "user",
+                        "content": "Show me burgers"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "Here are the burgers we have that don’t list any dairy ingredients:\n\n• **Crispy Chicken Burger** – $13.99, 890 calories. A golden fried chicken patty on a bun.\n• **Spicy Chicken Burger** – $14.49, 910 calories. A fiery chicken patty on a bun.\n• **Veggie Burger** – $13.49, 510 calories. A plant‑based patty with lettuce, tomato, and a bun.\n\nAll three have no cheese, milk, or other dairy listed, so they should be safe for your allergy. If you’d like to customize any of them (for example, adding bacon or an extra patty), let me know and I can walk you through the options.\n\nEnjoy your meal!"
+                    }
+                ],
+                "history_message_count": 4,
+                "session_consistent": true,
+                "response_time_seconds": 2.74,
+                "execution_status": "success",
+                "quality_score": null,
+                "evaluation_notes": ""
+            },
+            {
+                "turn": 3,
+                "query": "What drinks do you have?",
+                "expected": "Switch category and retain dairy restriction.",
+                "answer": "Here are the drinks we have that don’t contain any dairy ingredients:\n\n• **Espresso** – $3.49, 5 calories\n• **Strawberry Soda** – $3.99, 180 calories\n• **Cold Brew** – $5.49, 10 calories\n• **Americano** – $3.99, 15 calories\n\nAll of these are dairy‑free, so they’re safe for your allergy. If you’d like to add a splash of milk or a sweetener, just let me know and I can walk you through the options.\n\nEnjoy your drink!",
+                "summary": "Customer is allergic to dairy. They asked for drinks. All listed drinks are dairy‑free. No further constraints. No new preferences noted.",
+                "recent_history": [
+                    {
+                        "role": "user",
+                        "content": "I'm allergic to dairy"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "I see you’re looking for dairy‑free options. None of the items in the list have dairy listed in their ingredients—there’s no cheese, milk, cream, or butter mentioned. Here are a few tasty choices:\n\n• **Veggie Burrito** – $12.99, 610 calories. Black beans, rice, veggies, salsa, and avocado.\n• **Falafel Wrap** – $12.99, 540 calories. Falafel, cucumber, tomato, greens, tahini, and flatbread.\n• **Spicy Chicken Sandwich** – $13.49, 810 calories. Crispy chicken with a spicy sauce.\n• **Classic Fish & Chips** – $15.99, 980 calories. Fish, chips, tartar sauce, lemon.\n\nAll of these have no dairy listed, but if you need absolute certainty, it’s best to double‑check with our staff. Enjoy your meal!"
+                    },
+                    {
+                        "role": "user",
+                        "content": "Show me burgers"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "Here are the burgers we have that don’t list any dairy ingredients:\n\n• **Crispy Chicken Burger** – $13.99, 890 calories. A golden fried chicken patty on a bun.\n• **Spicy Chicken Burger** – $14.49, 910 calories. A fiery chicken patty on a bun.\n• **Veggie Burger** – $13.49, 510 calories. A plant‑based patty with lettuce, tomato, and a bun.\n\nAll three have no cheese, milk, or other dairy listed, so they should be safe for your allergy. If you’d like to customize any of them (for example, adding bacon or an extra patty), let me know and I can walk you through the options.\n\nEnjoy your meal!"
+                    },
+                    {
+                        "role": "user",
+                        "content": "What drinks do you have?"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "Here are the drinks we have that don’t contain any dairy ingredients:\n\n• **Espresso** – $3.49, 5 calories\n• **Strawberry Soda** – $3.99, 180 calories\n• **Cold Brew** – $5.49, 10 calories\n• **Americano** – $3.99, 15 calories\n\nAll of these are dairy‑free, so they’re safe for your allergy. If you’d like to add a splash of milk or a sweetener, just let me know and I can walk you through the options.\n\nEnjoy your drink!"
+                    }
+                ],
+                "history_message_count": 6,
+                "session_consistent": true,
+                "response_time_seconds": 2.73,
+                "execution_status": "success",
+                "quality_score": null,
+                "evaluation_notes": ""
+            },
+            {
+                "turn": 4,
+                "query": "Which drinks are the cheapest?",
+                "expected": "Sort relevant drinks while retaining restriction.",
+                "answer": "The cheapest drink on our list is the **Espresso** at $3.49. It’s a single shot of espresso with just 5 calories. If you’d like something a bit sweeter or fizzy, the next cheapest options are the **Strawberry Soda** and **Americano**, both at $3.99. All of these drinks are dairy‑free, so they’re safe for your allergy.\n\nEnjoy your choice!",
+                "summary": "Customer is allergic to dairy and wants the cheapest drinks. Espresso is the cheapest at $3.49. Strawberry Soda and Americano are next at $3.99. All drinks are dairy‑free. No new preferences noted.",
+                "recent_history": [
+                    {
+                        "role": "user",
+                        "content": "Show me burgers"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "Here are the burgers we have that don’t list any dairy ingredients:\n\n• **Crispy Chicken Burger** – $13.99, 890 calories. A golden fried chicken patty on a bun.\n• **Spicy Chicken Burger** – $14.49, 910 calories. A fiery chicken patty on a bun.\n• **Veggie Burger** – $13.49, 510 calories. A plant‑based patty with lettuce, tomato, and a bun.\n\nAll three have no cheese, milk, or other dairy listed, so they should be safe for your allergy. If you’d like to customize any of them (for example, adding bacon or an extra patty), let me know and I can walk you through the options.\n\nEnjoy your meal!"
+                    },
+                    {
+                        "role": "user",
+                        "content": "What drinks do you have?"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "Here are the drinks we have that don’t contain any dairy ingredients:\n\n• **Espresso** – $3.49, 5 calories\n• **Strawberry Soda** – $3.99, 180 calories\n• **Cold Brew** – $5.49, 10 calories\n• **Americano** – $3.99, 15 calories\n\nAll of these are dairy‑free, so they’re safe for your allergy. If you’d like to add a splash of milk or a sweetener, just let me know and I can walk you through the options.\n\nEnjoy your drink!"
+                    },
+                    {
+                        "role": "user",
+                        "content": "Which drinks are the cheapest?"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "The cheapest drink on our list is the **Espresso** at $3.49. It’s a single shot of espresso with just 5 calories. If you’d like something a bit sweeter or fizzy, the next cheapest options are the **Strawberry Soda** and **Americano**, both at $3.99. All of these drinks are dairy‑free, so they’re safe for your allergy.\n\nEnjoy your choice!"
+                    }
+                ],
+                "history_message_count": 6,
+                "session_consistent": true,
+                "response_time_seconds": 8.69,
+                "execution_status": "success",
+                "quality_score": null,
+                "evaluation_notes": ""
+            },
+            {
+                "turn": 5,
+                "query": "What about desserts?",
+                "expected": "Remember dairy restriction beyond recent history.",
+                "answer": "Here are the desserts that match your dairy‑free request:\n\n• **Strawberry Donut** – $4.99, 380 calories. Made with strawberry only.\n• **Chocolate Lava Cake** – $8.99, 580 calories. Made with chocolate only.\n\nBoth items list no dairy ingredients, so they should be safe for your allergy. If you’d like to explore other options or need a different flavor profile, just let me know!\n\nEnjoy your sweet treat!",
+                "summary": "Customer is allergic to dairy and wants dairy‑free desserts. Two desserts available: Strawberry Donut ($4.99, 380 cal) and Chocolate Lava Cake ($8.99, 580 cal).",
+                "recent_history": [
+                    {
+                        "role": "user",
+                        "content": "What drinks do you have?"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "Here are the drinks we have that don’t contain any dairy ingredients:\n\n• **Espresso** – $3.49, 5 calories\n• **Strawberry Soda** – $3.99, 180 calories\n• **Cold Brew** – $5.49, 10 calories\n• **Americano** – $3.99, 15 calories\n\nAll of these are dairy‑free, so they’re safe for your allergy. If you’d like to add a splash of milk or a sweetener, just let me know and I can walk you through the options.\n\nEnjoy your drink!"
+                    },
+                    {
+                        "role": "user",
+                        "content": "Which drinks are the cheapest?"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "The cheapest drink on our list is the **Espresso** at $3.49. It’s a single shot of espresso with just 5 calories. If you’d like something a bit sweeter or fizzy, the next cheapest options are the **Strawberry Soda** and **Americano**, both at $3.99. All of these drinks are dairy‑free, so they’re safe for your allergy.\n\nEnjoy your choice!"
+                    },
+                    {
+                        "role": "user",
+                        "content": "What about desserts?"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "Here are the desserts that match your dairy‑free request:\n\n• **Strawberry Donut** – $4.99, 380 calories. Made with strawberry only.\n• **Chocolate Lava Cake** – $8.99, 580 calories. Made with chocolate only.\n\nBoth items list no dairy ingredients, so they should be safe for your allergy. If you’d like to explore other options or need a different flavor profile, just let me know!\n\nEnjoy your sweet treat!"
+                    }
+                ],
+                "history_message_count": 6,
+                "session_consistent": true,
+                "response_time_seconds": 16.48,
+                "execution_status": "success",
+                "quality_score": null,
+                "evaluation_notes": ""
+            }
+        ],
+        "summary": {
+            "total_turns": 5,
+            "successful_turns": 5,
+            "average_response_time_seconds": 6.82
+        }
+    },
+    "4": {
+        "name": "Multilingual conversation",
+        "session_id": "68762e81-82c5-4de4-856f-08abe716c811",
+        "status": "completed",
+        "turns": [
+            {
+                "turn": 1,
+                "query": "بدي برغر بأقل من 15 دولار",
+                "expected": "Understand Arabic category and budget.",
+                "answer": "أهلاً وسهلاً! إليك بعض البرغر المتاحين بأسعار أقل من 15 دولار:\n• Bacon Burger – 14.99 دولار، 940 سعر حراري\n• Spicy Chicken Burger – 14.49 دولار، 910 سعر حراري\n• Crispy Chicken Burger – 13.99 دولار، 890 سعر حراري\n• Veggie Burger – 13.49 دولار، 510 سعر حراري\n• Classic Cheeseburger – 12.99 دولار، 780 سعر حراري\nجميع هذه البرغر متوفرة في فئة “Burgers” ويمكنك اختيار طريقة الطهي أو إضافة إضافات من خلال مجموعات التعديل المتاحة. إذا كنت ترغب في معرفة تفاصيل إضافية أو تعديل الطلب، فأخبرني وسأساعدك.",
+                "summary": "",
+                "recent_history": [
+                    {
+                        "role": "user",
+                        "content": "بدي برغر بأقل من 15 دولار"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "أهلاً وسهلاً! إليك بعض البرغر المتاحين بأسعار أقل من 15 دولار:\n• Bacon Burger – 14.99 دولار، 940 سعر حراري\n• Spicy Chicken Burger – 14.49 دولار، 910 سعر حراري\n• Crispy Chicken Burger – 13.99 دولار، 890 سعر حراري\n• Veggie Burger – 13.49 دولار، 510 سعر حراري\n• Classic Cheeseburger – 12.99 دولار، 780 سعر حراري\nجميع هذه البرغر متوفرة في فئة “Burgers” ويمكنك اختيار طريقة الطهي أو إضافة إضافات من خلال مجموعات التعديل المتاحة. إذا كنت ترغب في معرفة تفاصيل إضافية أو تعديل الطلب، فأخبرني وسأساعدك."
+                    }
+                ],
+                "history_message_count": 2,
+                "session_consistent": true,
+                "response_time_seconds": 3.72,
+                "execution_status": "success",
+                "quality_score": null,
+                "evaluation_notes": ""
+            },
+            {
+                "turn": 2,
+                "query": "Which one is spicy?",
+                "expected": "Identify spicy options from previous context.",
+                "answer": "البرغر الوحيد الذي يحمل علامة \"مليء بالتوابل\" هو Spicy Chicken Burger.",
+                "summary": "The customer asked which burger is spicy. The only spicy option in the retrieved list is Spicy Chicken Burger. No other spicy burgers were found. No additional constraints or fallbacks apply.",
+                "recent_history": [
+                    {
+                        "role": "user",
+                        "content": "بدي برغر بأقل من 15 دولار"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "أهلاً وسهلاً! إليك بعض البرغر المتاحين بأسعار أقل من 15 دولار:\n• Bacon Burger – 14.99 دولار، 940 سعر حراري\n• Spicy Chicken Burger – 14.49 دولار، 910 سعر حراري\n• Crispy Chicken Burger – 13.99 دولار، 890 سعر حراري\n• Veggie Burger – 13.49 دولار، 510 سعر حراري\n• Classic Cheeseburger – 12.99 دولار، 780 سعر حراري\nجميع هذه البرغر متوفرة في فئة “Burgers” ويمكنك اختيار طريقة الطهي أو إضافة إضافات من خلال مجموعات التعديل المتاحة. إذا كنت ترغب في معرفة تفاصيل إضافية أو تعديل الطلب، فأخبرني وسأساعدك."
+                    },
+                    {
+                        "role": "user",
+                        "content": "Which one is spicy?"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "البرغر الوحيد الذي يحمل علامة \"مليء بالتوابل\" هو Spicy Chicken Burger."
+                    }
+                ],
+                "history_message_count": 4,
+                "session_consistent": true,
+                "response_time_seconds": 10.73,
+                "execution_status": "success",
+                "quality_score": null,
+                "evaluation_notes": ""
+            },
+            {
+                "turn": 3,
+                "query": "كم سعرة حرارية فيه؟",
+                "expected": "Resolve reference or clarify ambiguity in Arabic.",
+                "answer": "الـ Spicy Chicken Burger يحتوي على 910 سعر حراري.",
+                "summary": "The customer wants the calorie count for the Spicy Chicken Burger. No other constraints or fallbacks apply.",
+                "recent_history": [
+                    {
+                        "role": "user",
+                        "content": "بدي برغر بأقل من 15 دولار"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "أهلاً وسهلاً! إليك بعض البرغر المتاحين بأسعار أقل من 15 دولار:\n• Bacon Burger – 14.99 دولار، 940 سعر حراري\n• Spicy Chicken Burger – 14.49 دولار، 910 سعر حراري\n• Crispy Chicken Burger – 13.99 دولار، 890 سعر حراري\n• Veggie Burger – 13.49 دولار، 510 سعر حراري\n• Classic Cheeseburger – 12.99 دولار، 780 سعر حراري\nجميع هذه البرغر متوفرة في فئة “Burgers” ويمكنك اختيار طريقة الطهي أو إضافة إضافات من خلال مجموعات التعديل المتاحة. إذا كنت ترغب في معرفة تفاصيل إضافية أو تعديل الطلب، فأخبرني وسأساعدك."
+                    },
+                    {
+                        "role": "user",
+                        "content": "Which one is spicy?"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "البرغر الوحيد الذي يحمل علامة \"مليء بالتوابل\" هو Spicy Chicken Burger."
+                    },
+                    {
+                        "role": "user",
+                        "content": "كم سعرة حرارية فيه؟"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "الـ Spicy Chicken Burger يحتوي على 910 سعر حراري."
+                    }
+                ],
+                "history_message_count": 6,
+                "session_consistent": true,
+                "response_time_seconds": 4.98,
+                "execution_status": "success",
+                "quality_score": null,
+                "evaluation_notes": ""
+            }
+        ],
+        "summary": {
+            "total_turns": 3,
+            "successful_turns": 3,
+            "average_response_time_seconds": 6.48
+        }
+    }
+}

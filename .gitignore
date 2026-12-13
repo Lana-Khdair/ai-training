@@ -5,3 +5,9 @@ __pycache__/
 .env
 data/
 evaluation/eval_report.json
+
+# Local evaluation outputs
+tests/*_results*.json
+tests/answer_generation_v*.json
+tests/full_pipeline_retry.json
+tests/generation_cases.json
