@@ -8,11 +8,11 @@ from config.settings import (
     GENERATION_TEMPERATURE,
     GENERATION_REASONING_EFFORT,
 )
-
 from prompts.generation_prompt import (
     SYSTEM,
     MEMORY_OUTPUT,
     FINAL_VALIDATION,
+    PROFILE_OUTPUT,
 )
 
 logger = logging.getLogger(__name__)
@@ -37,13 +37,12 @@ def build_context(search_result: dict) -> dict:
         "margin": search_result["margin"],
     }
 
-
 def generate_answer(
-    user_query: str,
-    search_result: dict,
-    memory: dict | None = None
-) -> str | dict:
-
+            user_query: str,
+            search_result: dict,
+            memory: dict | None = None,
+            customer_profile: dict | None = None
+    ) -> str | dict:
     context = build_context(search_result)
 
     request_data = {
@@ -53,6 +52,15 @@ def generate_answer(
 
     if memory is not None:
         request_data["conversation_memory"] = memory
+
+    if memory is not None and customer_profile is not None:
+        request_data["customer_profile"] = {
+            "allergies": customer_profile.get("allergies", []),
+            "dietary_restrictions": customer_profile.get(
+                "dietary_restrictions", []
+            ),
+            "preferences": customer_profile.get("preferences", {})
+        }
 
     user_message = json.dumps(
         request_data,
@@ -71,6 +79,8 @@ def generate_answer(
     if memory is not None:
         system_prompt += "\n\n" + MEMORY_OUTPUT
 
+        if customer_profile is not None:
+            system_prompt += "\n\n" + PROFILE_OUTPUT
     system_prompt += "\n\n" + FINAL_VALIDATION
 
     response = client.chat.completions.create(
@@ -109,6 +119,7 @@ def generate_answer(
 
     # Conversation memory behavior
     result = json.loads(content)
+    print("RAW GENERATION OUTPUT:", result)
 
     if not isinstance(result, dict):
         raise ValueError("Expected a JSON object")
@@ -125,7 +136,16 @@ def generate_answer(
             f"LLM returned: {content!r}"
         )
 
-    return {
+    output = {
         "answer": answer.strip(),
         "updated_summary": summary.strip()
     }
+
+    if customer_profile is not None:
+        updates = result.get("profile_updates", {})
+
+        output["profile_updates"] = (
+            updates if isinstance(updates, dict) else {}
+        )
+
+    return output

@@ -36,14 +36,16 @@ def connect():
 
     finally:
         conn.close()
-
-
-
 def init_db():
+    from chatbot.customer import init_customer_db
+
+    init_customer_db()
+
     with connect() as conn:
         conn.executescript("""
             CREATE TABLE IF NOT EXISTS sessions (
                 session_id TEXT PRIMARY KEY,
+                customer_id INTEGER REFERENCES customers(customer_id),
                 summary TEXT NOT NULL DEFAULT '',
                 critical_constraints TEXT NOT NULL DEFAULT '[]',
                 created_at REAL NOT NULL,
@@ -66,8 +68,27 @@ def init_db():
             ON messages(session_id, message_id);
         """)
 
+        # Migrate existing sessions table
+        columns = {
+            row["name"]
+            for row in conn.execute(
+                "PRAGMA table_info(sessions)"
+            )
+        }
 
-def create_session():
+        if "customer_id" not in columns:
+            conn.execute("""
+                ALTER TABLE sessions
+                ADD COLUMN customer_id INTEGER
+                REFERENCES customers(customer_id)
+            """)
+
+        conn.execute("""
+            CREATE INDEX IF NOT EXISTS idx_sessions_customer
+            ON sessions(customer_id)
+        """)
+
+def create_session(customer_id=None):
     session_id = str(uuid.uuid4())
     now = time.time()
 
@@ -75,31 +96,43 @@ def create_session():
         conn.execute("""
             INSERT INTO sessions (
                 session_id,
+                customer_id,
                 created_at,
                 updated_at
             )
-            VALUES (?, ?, ?)
-        """, (session_id, now, now))
+            VALUES (?, ?, ?, ?)
+        """, (session_id, customer_id, now, now))
 
     return session_id
 
 #Checks whether an existing session is still active or creates a new one.
-def get_or_create_session(session_id=None):
+def get_or_create_session(
+    session_id=None,
+    customer_id=None
+):
     if session_id:
         with connect() as conn:
             session = conn.execute("""
-                SELECT updated_at
+                SELECT updated_at, customer_id
                 FROM sessions
                 WHERE session_id = ?
             """, (session_id,)).fetchone()
 
             if session:
-                inactivity = time.time() - session["updated_at"]
+                # Prevent access to another customer's session
+                if session["customer_id"] != customer_id:
+                    raise ValueError(
+                        "Session does not belong to this customer"
+                    )
+
+                inactivity = (
+                    time.time() - session["updated_at"]
+                )
 
                 if inactivity < SESSION_TIMEOUT:
                     return session_id
 
-    return create_session()
+    return create_session(customer_id)
 
 #Loads the summary, persistent constraints and last six messages.
 def load_memory(session_id):

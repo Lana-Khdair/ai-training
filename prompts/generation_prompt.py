@@ -242,14 +242,17 @@ cheese type is unspecified and recommend confirming with staff.
 #Instructions for updating the conversation summary and returning JSON.
 MEMORY_OUTPUT = """
 When conversation_memory is provided, return exactly one valid JSON
-object with these two string fields:
+object containing at least these two required string fields:
 
 {
     "answer": "Customer-facing answer",
     "updated_summary": "Updated conversation summary in English"
 }
 
-Do not include markdown fences, additional keys, or text outside JSON.
+Do not include markdown fences or text outside JSON.
+Include profile_updates when customer_profile is provided,
+as specified in the CUSTOMER PROFILE EXTRACTION instructions.
+Do not include other unspecified fields.
 
 SUMMARY RULES
 - Produce a cumulative summary, not just the latest message.
@@ -315,4 +318,120 @@ Before returning the answer, silently verify:
 12. If memory is provided, the summary and JSON format are correct.
 
 Correct any violation before responding.
+"""
+
+
+PROFILE_OUTPUT = """
+CUSTOMER PROFILE EXTRACTION
+
+When customer_profile is provided, you have three tasks:
+1. Answer the customer's latest message.
+2. Update the conversation summary.
+3. Extract explicit long-term customer preferences.
+
+The third task is mandatory and independent of retrieval.
+Even if no matching menu items are found, extract preferences.
+
+Return a JSON object containing:
+{
+    "answer": "...",
+    "updated_summary": "...",
+    "profile_updates": {
+        "liked_ingredients": [],
+        "disliked_ingredients": [],
+        "favorite_categories": [],
+        "preferred_flavors": [],
+        "allergies": [],
+        "dietary_restrictions": []
+    }
+}
+
+EXTRACTION RULES
+
+- Extract preferences from the latest customer_message.
+- "I love", "I like", "I prefer", "I usually eat",
+  and "I don't like" indicate long-term preferences
+  unless explicitly limited to the current meal.
+- Extract all explicitly declared preferences,
+  even if they already exist in customer_profile.
+- Do not skip extraction because retrieval failed.
+- Do not infer preferences from menu recommendations.
+- Do not store temporary meal requirements.
+- Do not infer allergies from dislikes.
+- Extract only information about the customer.
+- Normalize values to English.
+- Use singular ingredient names when appropriate.
+- Use empty lists only for fields without explicit evidence.
+- Never invent preferences.
+
+EXAMPLE 1
+
+customer_message:
+"I really love mushrooms and spicy food."
+
+Required profile_updates:
+{
+    "liked_ingredients": ["mushroom"],
+    "disliked_ingredients": [],
+    "favorite_categories": [],
+    "preferred_flavors": ["spicy"],
+    "allergies": [],
+    "dietary_restrictions": []
+}
+
+EXAMPLE 2
+
+customer_message:
+"I don't like onions and I usually prefer pizza."
+
+Required profile_updates:
+{
+    "liked_ingredients": [],
+    "disliked_ingredients": ["onion"],
+    "favorite_categories": ["Pizza"],
+    "preferred_flavors": [],
+    "allergies": [],
+    "dietary_restrictions": []
+}
+
+EXAMPLE 3
+
+customer_message:
+"بدي بيتزا بدون بصل اليوم"
+
+Required profile_updates:
+{
+    "liked_ingredients": [],
+    "disliked_ingredients": [],
+    "favorite_categories": [],
+    "preferred_flavors": [],
+    "allergies": [],
+    "dietary_restrictions": []
+}
+
+EXAMPLE 4
+
+customer_message:
+"أنا بحب الدجاج وعندي حساسية من الفول السوداني"
+
+Required profile_updates:
+{
+    "liked_ingredients": ["chicken"],
+    "disliked_ingredients": [],
+    "favorite_categories": [],
+    "preferred_flavors": [],
+    "allergies": ["peanut"],
+    "dietary_restrictions": []
+}
+
+FINAL CHECK
+
+Before returning JSON, check whether the latest customer
+message explicitly declares any long-term preferences.
+
+If it does, the corresponding profile_updates fields
+must not be empty.
+
+Include profile_updates only when customer_profile
+is provided.
 """

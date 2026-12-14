@@ -8,7 +8,10 @@ from chatbot.memory import (
     load_memory,
     save_turn
 )
-
+from chatbot.customer import (
+    load_customer_profile,
+    merge_profile_updates
+)
 
 # Existing single-turn pipeline
 def ask_waiter(user_query: str) -> str:
@@ -28,20 +31,28 @@ def ask_waiter(user_query: str) -> str:
 
 # New conversation-aware pipeline
 def ask_waiter_with_memory(
-    user_query: str,
-    session_id: str | None = None,
-    debug: bool = False
-) -> dict:
+            user_query: str,
+            session_id: str | None = None,
+            debug: bool = False,
+            customer_id: int | None = None
+    ) -> dict:
 
     # 1. Initialize memory database
     init_db()
 
     # 2. Resume or create a session
-    session_id = get_or_create_session(session_id)
-
+    session_id = get_or_create_session(
+        session_id=session_id,
+        customer_id=customer_id
+    )
     # 3. Load conversation memory
     memory = load_memory(session_id)
-
+    # Load persistent customer profile
+    customer_profile = (
+        load_customer_profile(customer_id)
+        if customer_id is not None
+        else None
+    )
     # 4. Parse and retrieve using memory
     search_start = time.perf_counter()
 
@@ -70,7 +81,8 @@ def ask_waiter_with_memory(
     result = generate_answer(
         user_query,
         search_result,
-        memory=generation_memory
+        memory=generation_memory,
+        customer_profile=customer_profile
     )
 
     generation_time = time.perf_counter() - generation_start
@@ -90,6 +102,14 @@ def ask_waiter_with_memory(
         updated_summary=updated_summary,
         critical_constraints=critical_constraints
     )
+    # Update long-term customer preferences
+    profile_updates = result.get("profile_updates", {})
+
+    if customer_id is not None and profile_updates:
+        merge_profile_updates(
+            customer_id,
+            profile_updates
+        )
 
     # 7. Prepare response
     response = {
@@ -109,6 +129,7 @@ def ask_waiter_with_memory(
             "margin": search_result["margin"],
             "retrieved_items": search_result["hits"],
             "generated_summary": result["updated_summary"],
+            "profile_updates": profile_updates,
             "timing": {
                 "parsing_and_retrieval_seconds": round(
                     search_time, 2
