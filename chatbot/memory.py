@@ -83,7 +83,7 @@ def create_session():
 
     return session_id
 
-
+#Checks whether an existing session is still active or creates a new one.
 def get_or_create_session(session_id=None):
     if session_id:
         with connect() as conn:
@@ -101,7 +101,7 @@ def get_or_create_session(session_id=None):
 
     return create_session()
 
-
+#Loads the summary, persistent constraints and last six messages.
 def load_memory(session_id):
     with connect() as conn:
         session = conn.execute("""
@@ -132,7 +132,7 @@ def load_memory(session_id):
         ]
     }
 
-
+#Loads the summary, persistent constraints and last six messages.
 def save_turn(
     session_id,
     user_message,

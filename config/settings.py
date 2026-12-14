@@ -45,11 +45,15 @@ QDRANT_URL = os.getenv("QDRANT_URL")
 QDRANT_API_KEY = os.getenv("QDRANT_API_KEY")
 
 # ---------- LLM ----------
-# ---------- LLM ----------
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
-# Query parsing model
-GROQ_MODEL = os.getenv("GROQ_MODEL")
 
-# Answer generation model
+# Parsing LLM
+GROQ_MODEL = os.getenv("GROQ_MODEL")
+PARSING_TEMPERATURE = float(os.getenv("PARSING_TEMPERATURE", "0"))
+PARSING_REASONING_EFFORT = os.getenv("PARSING_REASONING_EFFORT", "medium")
+
+# Generation LLM
 GROQ_GENERATION_MODEL = os.getenv("GROQ_GENERATION_MODEL")
+GENERATION_TEMPERATURE = float(os.getenv("GENERATION_TEMPERATURE", "0"))
+GENERATION_REASONING_EFFORT = os.getenv("GENERATION_REASONING_EFFORT", "low")
