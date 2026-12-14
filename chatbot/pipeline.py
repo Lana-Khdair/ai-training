@@ -2,6 +2,7 @@
 from retrieval.search import search_always
 from chatbot.answer_llm import generate_answer
 import time
+from retrieval.personalization import rerank_results
 from chatbot.memory import (
     init_db,
     get_or_create_session,
@@ -59,7 +60,15 @@ def ask_waiter_with_memory(
     search_result = search_always(
         user_query,
         limit=10,
-        memory=memory
+        memory=memory,
+        customer_profile=customer_profile
+    )
+
+    # Existing personalization
+    search_result = rerank_results(
+        search_result,
+        customer_profile,
+        limit=10
     )
 
     search_time = time.perf_counter() - search_start

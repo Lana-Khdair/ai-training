@@ -6,7 +6,13 @@ from qdrant_client.models import (
     FieldCondition, Filter, MatchAny, MatchValue, OrderBy, Range,
 )
 from sentence_transformers import SentenceTransformer
-from parsing.query_llm import ParsedQuery, parse_query
+from parsing.query_llm import (
+    ParsedQuery,
+    parse_query,
+    INGREDIENT_FAMILIES,
+    load_menu_vocab
+)
+
 from config.settings import (
     EMBEDDING_DIM, EMBEDDING_MODEL, QDRANT_API_KEY, QDRANT_COLLECTION, QDRANT_URL,
 )
@@ -220,12 +226,51 @@ def _finish(r: dict, dropped: list[str]) -> dict:
 # Never dropped or ignored: excluded ingredients, price/calorie limits, semantic text.
 
 
+def get_profile_restrictions(customer_profile):
+    if not customer_profile:
+        return []
+
+    restrictions = (
+        customer_profile.get("allergies", [])
+        + customer_profile.get("dietary_restrictions", [])
+    )
+
+    if not restrictions:
+        return []
+
+    _, ingredients = load_menu_vocab()
+
+    vocabulary = {
+        ingredient.lower(): ingredient
+        for ingredient in ingredients
+    }
+
+    excluded = set()
+
+    for restriction in restrictions:
+        value = restriction.strip().lower()
+
+        if value in INGREDIENT_FAMILIES:
+            values = INGREDIENT_FAMILIES[value]
+        else:
+            values = {value}
+
+        for ingredient in values:
+            # Preserve unknown restrictions rather than
+            # silently discarding them.
+            excluded.add(
+                vocabulary.get(ingredient, ingredient)
+            )
+
+    return sorted(excluded)
+
 def search_always(
-    text: str,
-    limit: int = 10,
-    score_threshold: float | None = None,
-    memory: dict | None = None
-) -> dict:
+            text: str,
+            limit: int = 10,
+            score_threshold: float | None = None,
+            memory: dict | None = None,
+            customer_profile: dict | None = None
+    ) -> dict:
 
     if memory is None:
         q = parse_query(text)
@@ -238,9 +283,16 @@ def search_always(
         if memory is not None else []
     )
 
-    # Combine previous and newly declared restrictions
+    # Load persistent customer restrictions
+    profile_constraints = get_profile_restrictions(
+        customer_profile
+    )
+
+    # Combine session, current and customer restrictions
     critical = sorted(
-        set(stored_constraints) | set(q.critical_constraints)
+        set(stored_constraints)
+        | set(q.critical_constraints)
+        | set(profile_constraints)
     )
 
     # Enforce persistent restrictions before menu retrieval
