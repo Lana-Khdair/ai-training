@@ -2,11 +2,11 @@ import json
 import time
 from pathlib import Path
 
-from tests.search_cases import CASES
+from evaluation.datasets.search_cases import CASES
 from retrieval.search import search_always
 
 
-OUTPUT_PATH = Path("tests/generation_cases.json")
+OUTPUT_PATH = Path("evaluation/datasets/generation_cases.json")
 SLEEP = 12
 
 

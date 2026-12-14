@@ -331,7 +331,7 @@ if __name__ == "__main__":
 
         summarize(model, model_results)
 
-    output = ROOT / "tests" / "model_comparison.csv"
+    output = ROOT /"evaluation/results/parsing/model_comparison.csv"
 
     with open(output, "w", newline="", encoding="utf-8-sig") as f:
 

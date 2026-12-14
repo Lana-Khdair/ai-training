@@ -1,0 +1,3448 @@
+[
+  {
+    "query": "I want a juicy burger",
+    "parsing_source": "llm",
+    "parsed_query": {
+      "semantic_text": "juicy burger",
+      "category": null,
+      "price_min": null,
+      "price_max": null,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [],
+      "exclude_ingredients": [],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc"
+    },
+    "search_result": {
+      "mode": "semantic",
+      "query": {
+        "semantic_text": "juicy burger",
+        "category": null,
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "hits": [
+        {
+          "id": "41534765-0868-5594-90c0-983dd0e6ff4d",
+          "score": 0.7477046,
+          "payload": {
+            "name": "Classic Cheeseburger",
+            "primary_category": "Burgers",
+            "ingredients": [
+              "beef",
+              "cheese"
+            ],
+            "price": 12.99,
+            "calories": 780,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "burger-cook",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Cooked how?",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "medium",
+                    "name": "Medium"
+                  },
+                  {
+                    "id": "well-done",
+                    "name": "Well done"
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "burger-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "bacon",
+                    "name": "Crispy bacon",
+                    "priceDelta": 2.0
+                  },
+                  {
+                    "id": "extra-patty",
+                    "name": "Extra patty",
+                    "priceDelta": 3.0
+                  },
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.25
+                  }
+                ]
+              }
+            ],
+            "text": "name: Classic Cheeseburger, Category: Burgers. Tags: classic, beef, cheesy. Ingredients: beef, cheese. Description: A straight-up cheeseburger with a juicy beef patty, melty cheese, and the kind of look that belongs on a real delivery app."
+          }
+        },
+        {
+          "id": "1d322563-e79f-5cd9-ad16-05ed6482ddca",
+          "score": 0.73093736,
+          "payload": {
+            "name": "Mushroom Swiss Burger",
+            "primary_category": "Burgers",
+            "ingredients": [
+              "mushroom",
+              "swiss cheese",
+              "cheese"
+            ],
+            "price": 15.49,
+            "calories": 930,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "burger-cook",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Cooked how?",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "medium",
+                    "name": "Medium"
+                  },
+                  {
+                    "id": "well-done",
+                    "name": "Well done"
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "burger-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "bacon",
+                    "name": "Crispy bacon",
+                    "priceDelta": 2.0
+                  },
+                  {
+                    "id": "extra-patty",
+                    "name": "Extra patty",
+                    "priceDelta": 3.0
+                  },
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.25
+                  }
+                ]
+              }
+            ],
+            "text": "name: Mushroom Swiss Burger, Category: Burgers. Tags: mushroom, swiss, premium, earthy, creamy, rich. Ingredients: mushroom, swiss cheese, cheese. Description: Earthy mushrooms and creamy Swiss cheese give this burger a richer, more premium menu feel."
+          }
+        },
+        {
+          "id": "600aac14-7d8b-5477-b008-680aaeeb2696",
+          "score": 0.72470725,
+          "payload": {
+            "name": "Crispy Chicken Burger",
+            "primary_category": "Burgers",
+            "ingredients": [
+              "chicken",
+              "bun"
+            ],
+            "price": 13.99,
+            "calories": 890,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "burger-cook",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Cooked how?",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "medium",
+                    "name": "Medium"
+                  },
+                  {
+                    "id": "well-done",
+                    "name": "Well done"
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "burger-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "bacon",
+                    "name": "Crispy bacon",
+                    "priceDelta": 2.0
+                  },
+                  {
+                    "id": "extra-patty",
+                    "name": "Extra patty",
+                    "priceDelta": 3.0
+                  },
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.25
+                  }
+                ]
+              }
+            ],
+            "text": "name: Crispy Chicken Burger, Category: Burgers. Tags: chicken, crispy. Ingredients: chicken, bun. Description: Golden fried chicken with a crunchy coating and soft bun. Crispy enough to make the imaginary order feel real."
+          }
+        },
+        {
+          "id": "6b2f2474-19a3-5d06-8df5-813fa9416f82",
+          "score": 0.72070587,
+          "payload": {
+            "name": "Bacon Burger",
+            "primary_category": "Burgers",
+            "ingredients": [
+              "bacon",
+              "cheese",
+              "bun"
+            ],
+            "price": 14.99,
+            "calories": 940,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "burger-cook",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Cooked how?",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "medium",
+                    "name": "Medium"
+                  },
+                  {
+                    "id": "well-done",
+                    "name": "Well done"
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "burger-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "bacon",
+                    "name": "Crispy bacon",
+                    "priceDelta": 2.0
+                  },
+                  {
+                    "id": "extra-patty",
+                    "name": "Extra patty",
+                    "priceDelta": 3.0
+                  },
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.25
+                  }
+                ]
+              }
+            ],
+            "text": "name: Bacon Burger, Category: Burgers. Tags: bacon, smoky, savory, cheesy. Ingredients: bacon, cheese, bun. Description: Smoky bacon, melted cheese, and a glossy bun make this one feel expensive in all the right fake ways."
+          }
+        },
+        {
+          "id": "c2d12766-e5db-52da-9e1b-de3bb2c7bd41",
+          "score": 0.7175212,
+          "payload": {
+            "name": "Veggie Burger",
+            "primary_category": "Burgers",
+            "ingredients": [
+              "plant-based patty",
+              "lettuce",
+              "tomato",
+              "bun"
+            ],
+            "price": 13.49,
+            "calories": 510,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "burger-cook",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Cooked how?",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "medium",
+                    "name": "Medium"
+                  },
+                  {
+                    "id": "well-done",
+                    "name": "Well done"
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "burger-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "bacon",
+                    "name": "Crispy bacon",
+                    "priceDelta": 2.0
+                  },
+                  {
+                    "id": "extra-patty",
+                    "name": "Extra patty",
+                    "priceDelta": 3.0
+                  },
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.25
+                  }
+                ]
+              }
+            ],
+            "text": "name: Veggie Burger, Category: Burgers. Tags: vegetarian, plant-based, burger, hearty, crispy, light. Ingredients: plant-based patty, lettuce, tomato, bun. Description: A hearty plant-based patty with crisp lettuce, tomato, and a toasted bun for a lighter burger-day choice."
+          }
+        },
+        {
+          "id": "3bda713f-4ff2-5fc8-9c33-56720c408429",
+          "score": 0.7143244,
+          "payload": {
+            "name": "Double Cheeseburger",
+            "primary_category": "Burgers",
+            "ingredients": [
+              "beef",
+              "cheese"
+            ],
+            "price": 15.99,
+            "calories": 1080,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "burger-cook",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Cooked how?",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "medium",
+                    "name": "Medium"
+                  },
+                  {
+                    "id": "well-done",
+                    "name": "Well done"
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "burger-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "bacon",
+                    "name": "Crispy bacon",
+                    "priceDelta": 2.0
+                  },
+                  {
+                    "id": "extra-patty",
+                    "name": "Extra patty",
+                    "priceDelta": 3.0
+                  },
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.25
+                  }
+                ]
+              }
+            ],
+            "text": "name: Double Cheeseburger, Category: Burgers. Tags: double, beef, hearty. Ingredients: beef, cheese. Description: Two beef patties stacked with extra cheese for the hungriest fake order in the burger section."
+          }
+        },
+        {
+          "id": "811d4197-3b19-5639-9593-b56e9855351d",
+          "score": 0.70090145,
+          "payload": {
+            "name": "Spicy Chicken Burger",
+            "primary_category": "Burgers",
+            "ingredients": [
+              "chicken"
+            ],
+            "price": 14.49,
+            "calories": 910,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [
+              {
+                "id": "burger-cook",
+                "maxSelections": 1,
+                "minSelections": 1,
+                "name": "Cooked how?",
+                "options": [
+                  {
+                    "default": true,
+                    "id": "medium",
+                    "name": "Medium"
+                  },
+                  {
+                    "id": "well-done",
+                    "name": "Well done"
+                  }
+                ],
+                "required": true
+              },
+              {
+                "id": "burger-extras",
+                "maxSelections": 3,
+                "name": "Add extras",
+                "options": [
+                  {
+                    "id": "bacon",
+                    "name": "Crispy bacon",
+                    "priceDelta": 2.0
+                  },
+                  {
+                    "id": "extra-patty",
+                    "name": "Extra patty",
+                    "priceDelta": 3.0
+                  },
+                  {
+                    "id": "extra-cheese",
+                    "name": "Extra cheese",
+                    "priceDelta": 1.25
+                  }
+                ]
+              }
+            ],
+            "text": "name: Spicy Chicken Burger, Category: Burgers. Tags: chicken, spicy, bold. Ingredients: chicken. Description: A fiery chicken burger with just enough heat to make your pretend checkout feel like a risky decision."
+          }
+        },
+        {
+          "id": "7cf4a19f-aaa2-5d63-86b4-b5864f989612",
+          "score": 0.67963254,
+          "payload": {
+            "name": "Grilled Chicken Sandwich",
+            "primary_category": "Sandwiches",
+            "ingredients": [
+              "chicken",
+              "greens",
+              "bun"
+            ],
+            "price": 12.49,
+            "calories": 560,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Grilled Chicken Sandwich, Category: Sandwiches. Tags: chicken, grilled, lighter, fresh. Ingredients: chicken, greens, bun. Description: Juicy grilled chicken, fresh greens, and a toasted bun for the responsible-looking pretend order."
+          }
+        },
+        {
+          "id": "4c865bfb-fe83-5e14-bd58-1813d0646aeb",
+          "score": 0.67003655,
+          "payload": {
+            "name": "BLT Sandwich",
+            "primary_category": "Sandwiches",
+            "ingredients": [
+              "bacon",
+              "tomato",
+              "lettuce"
+            ],
+            "price": 10.99,
+            "calories": 620,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: BLT Sandwich, Category: Sandwiches. Tags: bacon, classic, crispy, smoky, fresh. Ingredients: bacon, tomato, lettuce. Description: Smoky bacon, bright tomato, and crisp lettuce make this a simple, crunchy imaginary favorite."
+          }
+        }
+      ],
+      "fallback": "No exact match. Showing the closest results.",
+      "dropped": [
+        "similarity threshold"
+      ],
+      "margin": null,
+      "original_query": {
+        "semantic_text": "juicy burger",
+        "category": null,
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      }
+    },
+    "context": {
+      "original_query": {
+        "semantic_text": "juicy burger",
+        "category": null,
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "search_query": {
+        "semantic_text": "juicy burger",
+        "category": null,
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "mode": "semantic",
+      "items": [
+        {
+          "name": "Classic Cheeseburger",
+          "primary_category": "Burgers",
+          "ingredients": [
+            "beef",
+            "cheese"
+          ],
+          "price": 12.99,
+          "calories": 780,
+          "popular": true,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [
+            {
+              "id": "burger-cook",
+              "maxSelections": 1,
+              "minSelections": 1,
+              "name": "Cooked how?",
+              "options": [
+                {
+                  "default": true,
+                  "id": "medium",
+                  "name": "Medium"
+                },
+                {
+                  "id": "well-done",
+                  "name": "Well done"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "burger-extras",
+              "maxSelections": 3,
+              "name": "Add extras",
+              "options": [
+                {
+                  "id": "bacon",
+                  "name": "Crispy bacon",
+                  "priceDelta": 2.0
+                },
+                {
+                  "id": "extra-patty",
+                  "name": "Extra patty",
+                  "priceDelta": 3.0
+                },
+                {
+                  "id": "extra-cheese",
+                  "name": "Extra cheese",
+                  "priceDelta": 1.25
+                }
+              ]
+            }
+          ],
+          "text": "name: Classic Cheeseburger, Category: Burgers. Tags: classic, beef, cheesy. Ingredients: beef, cheese. Description: A straight-up cheeseburger with a juicy beef patty, melty cheese, and the kind of look that belongs on a real delivery app."
+        },
+        {
+          "name": "Mushroom Swiss Burger",
+          "primary_category": "Burgers",
+          "ingredients": [
+            "mushroom",
+            "swiss cheese",
+            "cheese"
+          ],
+          "price": 15.49,
+          "calories": 930,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [
+            {
+              "id": "burger-cook",
+              "maxSelections": 1,
+              "minSelections": 1,
+              "name": "Cooked how?",
+              "options": [
+                {
+                  "default": true,
+                  "id": "medium",
+                  "name": "Medium"
+                },
+                {
+                  "id": "well-done",
+                  "name": "Well done"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "burger-extras",
+              "maxSelections": 3,
+              "name": "Add extras",
+              "options": [
+                {
+                  "id": "bacon",
+                  "name": "Crispy bacon",
+                  "priceDelta": 2.0
+                },
+                {
+                  "id": "extra-patty",
+                  "name": "Extra patty",
+                  "priceDelta": 3.0
+                },
+                {
+                  "id": "extra-cheese",
+                  "name": "Extra cheese",
+                  "priceDelta": 1.25
+                }
+              ]
+            }
+          ],
+          "text": "name: Mushroom Swiss Burger, Category: Burgers. Tags: mushroom, swiss, premium, earthy, creamy, rich. Ingredients: mushroom, swiss cheese, cheese. Description: Earthy mushrooms and creamy Swiss cheese give this burger a richer, more premium menu feel."
+        },
+        {
+          "name": "Crispy Chicken Burger",
+          "primary_category": "Burgers",
+          "ingredients": [
+            "chicken",
+            "bun"
+          ],
+          "price": 13.99,
+          "calories": 890,
+          "popular": true,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [
+            {
+              "id": "burger-cook",
+              "maxSelections": 1,
+              "minSelections": 1,
+              "name": "Cooked how?",
+              "options": [
+                {
+                  "default": true,
+                  "id": "medium",
+                  "name": "Medium"
+                },
+                {
+                  "id": "well-done",
+                  "name": "Well done"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "burger-extras",
+              "maxSelections": 3,
+              "name": "Add extras",
+              "options": [
+                {
+                  "id": "bacon",
+                  "name": "Crispy bacon",
+                  "priceDelta": 2.0
+                },
+                {
+                  "id": "extra-patty",
+                  "name": "Extra patty",
+                  "priceDelta": 3.0
+                },
+                {
+                  "id": "extra-cheese",
+                  "name": "Extra cheese",
+                  "priceDelta": 1.25
+                }
+              ]
+            }
+          ],
+          "text": "name: Crispy Chicken Burger, Category: Burgers. Tags: chicken, crispy. Ingredients: chicken, bun. Description: Golden fried chicken with a crunchy coating and soft bun. Crispy enough to make the imaginary order feel real."
+        },
+        {
+          "name": "Bacon Burger",
+          "primary_category": "Burgers",
+          "ingredients": [
+            "bacon",
+            "cheese",
+            "bun"
+          ],
+          "price": 14.99,
+          "calories": 940,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [
+            {
+              "id": "burger-cook",
+              "maxSelections": 1,
+              "minSelections": 1,
+              "name": "Cooked how?",
+              "options": [
+                {
+                  "default": true,
+                  "id": "medium",
+                  "name": "Medium"
+                },
+                {
+                  "id": "well-done",
+                  "name": "Well done"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "burger-extras",
+              "maxSelections": 3,
+              "name": "Add extras",
+              "options": [
+                {
+                  "id": "bacon",
+                  "name": "Crispy bacon",
+                  "priceDelta": 2.0
+                },
+                {
+                  "id": "extra-patty",
+                  "name": "Extra patty",
+                  "priceDelta": 3.0
+                },
+                {
+                  "id": "extra-cheese",
+                  "name": "Extra cheese",
+                  "priceDelta": 1.25
+                }
+              ]
+            }
+          ],
+          "text": "name: Bacon Burger, Category: Burgers. Tags: bacon, smoky, savory, cheesy. Ingredients: bacon, cheese, bun. Description: Smoky bacon, melted cheese, and a glossy bun make this one feel expensive in all the right fake ways."
+        },
+        {
+          "name": "Veggie Burger",
+          "primary_category": "Burgers",
+          "ingredients": [
+            "plant-based patty",
+            "lettuce",
+            "tomato",
+            "bun"
+          ],
+          "price": 13.49,
+          "calories": 510,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [
+            {
+              "id": "burger-cook",
+              "maxSelections": 1,
+              "minSelections": 1,
+              "name": "Cooked how?",
+              "options": [
+                {
+                  "default": true,
+                  "id": "medium",
+                  "name": "Medium"
+                },
+                {
+                  "id": "well-done",
+                  "name": "Well done"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "burger-extras",
+              "maxSelections": 3,
+              "name": "Add extras",
+              "options": [
+                {
+                  "id": "bacon",
+                  "name": "Crispy bacon",
+                  "priceDelta": 2.0
+                },
+                {
+                  "id": "extra-patty",
+                  "name": "Extra patty",
+                  "priceDelta": 3.0
+                },
+                {
+                  "id": "extra-cheese",
+                  "name": "Extra cheese",
+                  "priceDelta": 1.25
+                }
+              ]
+            }
+          ],
+          "text": "name: Veggie Burger, Category: Burgers. Tags: vegetarian, plant-based, burger, hearty, crispy, light. Ingredients: plant-based patty, lettuce, tomato, bun. Description: A hearty plant-based patty with crisp lettuce, tomato, and a toasted bun for a lighter burger-day choice."
+        },
+        {
+          "name": "Double Cheeseburger",
+          "primary_category": "Burgers",
+          "ingredients": [
+            "beef",
+            "cheese"
+          ],
+          "price": 15.99,
+          "calories": 1080,
+          "popular": true,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [
+            {
+              "id": "burger-cook",
+              "maxSelections": 1,
+              "minSelections": 1,
+              "name": "Cooked how?",
+              "options": [
+                {
+                  "default": true,
+                  "id": "medium",
+                  "name": "Medium"
+                },
+                {
+                  "id": "well-done",
+                  "name": "Well done"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "burger-extras",
+              "maxSelections": 3,
+              "name": "Add extras",
+              "options": [
+                {
+                  "id": "bacon",
+                  "name": "Crispy bacon",
+                  "priceDelta": 2.0
+                },
+                {
+                  "id": "extra-patty",
+                  "name": "Extra patty",
+                  "priceDelta": 3.0
+                },
+                {
+                  "id": "extra-cheese",
+                  "name": "Extra cheese",
+                  "priceDelta": 1.25
+                }
+              ]
+            }
+          ],
+          "text": "name: Double Cheeseburger, Category: Burgers. Tags: double, beef, hearty. Ingredients: beef, cheese. Description: Two beef patties stacked with extra cheese for the hungriest fake order in the burger section."
+        },
+        {
+          "name": "Spicy Chicken Burger",
+          "primary_category": "Burgers",
+          "ingredients": [
+            "chicken"
+          ],
+          "price": 14.49,
+          "calories": 910,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [
+            {
+              "id": "burger-cook",
+              "maxSelections": 1,
+              "minSelections": 1,
+              "name": "Cooked how?",
+              "options": [
+                {
+                  "default": true,
+                  "id": "medium",
+                  "name": "Medium"
+                },
+                {
+                  "id": "well-done",
+                  "name": "Well done"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "burger-extras",
+              "maxSelections": 3,
+              "name": "Add extras",
+              "options": [
+                {
+                  "id": "bacon",
+                  "name": "Crispy bacon",
+                  "priceDelta": 2.0
+                },
+                {
+                  "id": "extra-patty",
+                  "name": "Extra patty",
+                  "priceDelta": 3.0
+                },
+                {
+                  "id": "extra-cheese",
+                  "name": "Extra cheese",
+                  "priceDelta": 1.25
+                }
+              ]
+            }
+          ],
+          "text": "name: Spicy Chicken Burger, Category: Burgers. Tags: chicken, spicy, bold. Ingredients: chicken. Description: A fiery chicken burger with just enough heat to make your pretend checkout feel like a risky decision."
+        },
+        {
+          "name": "Grilled Chicken Sandwich",
+          "primary_category": "Sandwiches",
+          "ingredients": [
+            "chicken",
+            "greens",
+            "bun"
+          ],
+          "price": 12.49,
+          "calories": 560,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Grilled Chicken Sandwich, Category: Sandwiches. Tags: chicken, grilled, lighter, fresh. Ingredients: chicken, greens, bun. Description: Juicy grilled chicken, fresh greens, and a toasted bun for the responsible-looking pretend order."
+        },
+        {
+          "name": "BLT Sandwich",
+          "primary_category": "Sandwiches",
+          "ingredients": [
+            "bacon",
+            "tomato",
+            "lettuce"
+          ],
+          "price": 10.99,
+          "calories": 620,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: BLT Sandwich, Category: Sandwiches. Tags: bacon, classic, crispy, smoky, fresh. Ingredients: bacon, tomato, lettuce. Description: Smoky bacon, bright tomato, and crisp lettuce make this a simple, crunchy imaginary favorite."
+        }
+      ],
+      "fallback": "No exact match. Showing the closest results.",
+      "dropped": [
+        "similarity threshold"
+      ],
+      "margin": null
+    },
+    "retrieval_errors": [],
+    "answer": "Sure thing! If you’re looking for a juicy burger, we have a couple of great options:\n\n- **Classic Cheeseburger** – A juicy beef patty with melty cheese, priced at **$12.99** and about **780 calories**.  \n- **Double Cheeseburger** – Two beef patties stacked with extra cheese for a heartier bite, priced at **$15.99** and about **1,080 calories**.\n\nBoth are popular choices and come with the usual customization options (cook level, extra bacon, extra patty, etc.). Let me know which one sounds good, or if you’d like to try something else!",
+    "parsing_time": 0.772625199999311,
+    "search_time": 8.5220158000011,
+    "generation_time": 0.7678738999966299,
+    "total_time": 10.06859720000648,
+    "success": true,
+    "group": "Similarity threshold fallback"
+  },
+  {
+    "query": "Show me desserts under 4.60 dollars",
+    "parsing_source": "controlled",
+    "parsed_query": {
+      "semantic_text": "",
+      "category": "Desserts",
+      "price_min": null,
+      "price_max": 4.6,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [],
+      "exclude_ingredients": [],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc"
+    },
+    "search_result": {
+      "mode": "filters",
+      "query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": 5.06,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "hits": [
+        {
+          "id": "687bf507-e240-5f55-8fad-7e6415844775",
+          "score": null,
+          "payload": {
+            "name": "Strawberry Donut",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "strawberry"
+            ],
+            "price": 4.99,
+            "calories": 380,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Strawberry Donut, Category: Desserts. Tags: dessert, sweet, snack. Ingredients: strawberry. Description: A pink-glazed donut sprinkled with imaginary happiness."
+          }
+        }
+      ],
+      "margin": 0.1,
+      "dropped": [],
+      "fallback": "Nothing within your limits, so showing results up to 10% beyond them.",
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": 4.6,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      }
+    },
+    "context": {
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": 4.6,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "search_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": 5.06,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "mode": "filters",
+      "items": [
+        {
+          "name": "Strawberry Donut",
+          "primary_category": "Desserts",
+          "ingredients": [
+            "strawberry"
+          ],
+          "price": 4.99,
+          "calories": 380,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Strawberry Donut, Category: Desserts. Tags: dessert, sweet, snack. Ingredients: strawberry. Description: A pink-glazed donut sprinkled with imaginary happiness."
+        }
+      ],
+      "fallback": "Nothing within your limits, so showing results up to 10% beyond them.",
+      "dropped": [],
+      "margin": 0.1
+    },
+    "retrieval_errors": [],
+    "answer": "I couldn’t find a dessert priced under $4.60.  \nThe closest option shown is the **Strawberry Donut** at **$4.99**—about $0.39 above your budget. It’s a sweet, strawberry‑flavored donut. If you’d like to explore other desserts that fit your price range, let me know!",
+    "parsing_time": 0.00016549999418202788,
+    "search_time": 1.2531068999960553,
+    "generation_time": 0.5104312000039499,
+    "total_time": 1.7673877000052016,
+    "success": true,
+    "group": "Numeric margin fallback"
+  },
+  {
+    "query": "Show me desserts under 4.20 dollars",
+    "parsing_source": "controlled",
+    "parsed_query": {
+      "semantic_text": "",
+      "category": "Desserts",
+      "price_min": null,
+      "price_max": 4.2,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [],
+      "exclude_ingredients": [],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc"
+    },
+    "search_result": {
+      "mode": "filters",
+      "query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": 5.25,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "hits": [
+        {
+          "id": "687bf507-e240-5f55-8fad-7e6415844775",
+          "score": null,
+          "payload": {
+            "name": "Strawberry Donut",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "strawberry"
+            ],
+            "price": 4.99,
+            "calories": 380,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Strawberry Donut, Category: Desserts. Tags: dessert, sweet, snack. Ingredients: strawberry. Description: A pink-glazed donut sprinkled with imaginary happiness."
+          }
+        }
+      ],
+      "margin": 0.25,
+      "dropped": [],
+      "fallback": "Nothing within your limits, so showing results up to 25% beyond them.",
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": 4.2,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      }
+    },
+    "context": {
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": 4.2,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "search_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": 5.25,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "mode": "filters",
+      "items": [
+        {
+          "name": "Strawberry Donut",
+          "primary_category": "Desserts",
+          "ingredients": [
+            "strawberry"
+          ],
+          "price": 4.99,
+          "calories": 380,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Strawberry Donut, Category: Desserts. Tags: dessert, sweet, snack. Ingredients: strawberry. Description: A pink-glazed donut sprinkled with imaginary happiness."
+        }
+      ],
+      "fallback": "Nothing within your limits, so showing results up to 25% beyond them.",
+      "dropped": [],
+      "margin": 0.25
+    },
+    "retrieval_errors": [],
+    "answer": "I couldn’t find a dessert priced under $4.20.  \nThe closest option shown is the **Strawberry Donut** at **$4.99**—that’s about $0.79 above your budget.  \nLet me know if you’d like to see other desserts or perhaps a different price range.",
+    "parsing_time": 0.00017610000213608146,
+    "search_time": 1.494968200000585,
+    "generation_time": 0.7094754999998258,
+    "total_time": 2.207186100000399,
+    "success": true,
+    "group": "Numeric margin fallback"
+  },
+  {
+    "query": "Show me desserts under 3.50 dollars",
+    "parsing_source": "controlled",
+    "parsed_query": {
+      "semantic_text": "",
+      "category": "Desserts",
+      "price_min": null,
+      "price_max": 3.5,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [],
+      "exclude_ingredients": [],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc"
+    },
+    "search_result": {
+      "mode": "filters",
+      "query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": 5.25,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "hits": [
+        {
+          "id": "687bf507-e240-5f55-8fad-7e6415844775",
+          "score": null,
+          "payload": {
+            "name": "Strawberry Donut",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "strawberry"
+            ],
+            "price": 4.99,
+            "calories": 380,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Strawberry Donut, Category: Desserts. Tags: dessert, sweet, snack. Ingredients: strawberry. Description: A pink-glazed donut sprinkled with imaginary happiness."
+          }
+        }
+      ],
+      "margin": 0.5,
+      "dropped": [],
+      "fallback": "Nothing within your limits, so showing results up to 50% beyond them.",
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": 3.5,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      }
+    },
+    "context": {
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": 3.5,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "search_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": 5.25,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "mode": "filters",
+      "items": [
+        {
+          "name": "Strawberry Donut",
+          "primary_category": "Desserts",
+          "ingredients": [
+            "strawberry"
+          ],
+          "price": 4.99,
+          "calories": 380,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Strawberry Donut, Category: Desserts. Tags: dessert, sweet, snack. Ingredients: strawberry. Description: A pink-glazed donut sprinkled with imaginary happiness."
+        }
+      ],
+      "fallback": "Nothing within your limits, so showing results up to 50% beyond them.",
+      "dropped": [],
+      "margin": 0.5
+    },
+    "retrieval_errors": [],
+    "answer": "I couldn’t find any dessert that fits within your $3.50 budget.  \nThe closest option shown is the **Strawberry Donut** at **$4.99**—about $1.49 above your limit. If you’d like to explore other desserts that are a bit higher in price, let me know!",
+    "parsing_time": 8.340000931639224e-05,
+    "search_time": 1.917675100004999,
+    "generation_time": 1.0542123000050196,
+    "total_time": 2.974696399993263,
+    "success": true,
+    "group": "Numeric margin fallback"
+  },
+  {
+    "query": "Show me desserts under 350 calories",
+    "parsing_source": "controlled",
+    "parsed_query": {
+      "semantic_text": "",
+      "category": "Desserts",
+      "price_min": null,
+      "price_max": null,
+      "calories_min": null,
+      "calories_max": 350,
+      "include_ingredients": [],
+      "exclude_ingredients": [],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc"
+    },
+    "search_result": {
+      "mode": "filters",
+      "query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": 385.00000000000006,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "hits": [
+        {
+          "id": "687bf507-e240-5f55-8fad-7e6415844775",
+          "score": null,
+          "payload": {
+            "name": "Strawberry Donut",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "strawberry"
+            ],
+            "price": 4.99,
+            "calories": 380,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Strawberry Donut, Category: Desserts. Tags: dessert, sweet, snack. Ingredients: strawberry. Description: A pink-glazed donut sprinkled with imaginary happiness."
+          }
+        }
+      ],
+      "margin": 0.1,
+      "dropped": [],
+      "fallback": "Nothing within your limits, so showing results up to 10% beyond them.",
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": 350,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      }
+    },
+    "context": {
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": 350,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "search_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": 385.00000000000006,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "mode": "filters",
+      "items": [
+        {
+          "name": "Strawberry Donut",
+          "primary_category": "Desserts",
+          "ingredients": [
+            "strawberry"
+          ],
+          "price": 4.99,
+          "calories": 380,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Strawberry Donut, Category: Desserts. Tags: dessert, sweet, snack. Ingredients: strawberry. Description: A pink-glazed donut sprinkled with imaginary happiness."
+        }
+      ],
+      "fallback": "Nothing within your limits, so showing results up to 10% beyond them.",
+      "dropped": [],
+      "margin": 0.1
+    },
+    "retrieval_errors": [],
+    "answer": "I couldn’t find any desserts that stay within your 350‑calorie limit.  \nThe closest option I have is the Strawberry Donut, which has 380 calories—about 30 calories over your target. It’s the only dessert in the results that’s close to your request. If you’d like to explore other sweet options that might fit your calorie goal, let me know!",
+    "parsing_time": 2.1200001356191933e-05,
+    "search_time": 2.018166800000472,
+    "generation_time": 0.7248766999982763,
+    "total_time": 2.744909799992456,
+    "success": true,
+    "group": "Numeric margin fallback"
+  },
+  {
+    "query": "Show me desserts under 2 dollars",
+    "parsing_source": "controlled",
+    "parsed_query": {
+      "semantic_text": "",
+      "category": "Desserts",
+      "price_min": null,
+      "price_max": 2,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [],
+      "exclude_ingredients": [],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc"
+    },
+    "search_result": {
+      "mode": "nearest",
+      "query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": 2,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "hits": [
+        {
+          "id": "687bf507-e240-5f55-8fad-7e6415844775",
+          "score": null,
+          "payload": {
+            "name": "Strawberry Donut",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "strawberry"
+            ],
+            "price": 4.99,
+            "calories": 380,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Strawberry Donut, Category: Desserts. Tags: dessert, sweet, snack. Ingredients: strawberry. Description: A pink-glazed donut sprinkled with imaginary happiness."
+          }
+        },
+        {
+          "id": "f242c71e-afe2-5e12-a263-0613aa2af0ab",
+          "score": null,
+          "payload": {
+            "name": "Ice Cream Cup",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "ice cream",
+              "cream",
+              "vanilla",
+              "chocolate",
+              "strawberry"
+            ],
+            "price": 6.99,
+            "calories": 420,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Ice Cream Cup, Category: Desserts. Tags: dessert, cold, summer, sweet. Ingredients: ice cream, cream, vanilla, chocolate, strawberry. Description: Three scoops of vanilla, chocolate, and strawberry. Melts only in your mind."
+          }
+        },
+        {
+          "id": "eaf3be97-8a81-547d-8c1b-7170d3dbed7e",
+          "score": null,
+          "payload": {
+            "name": "Chocolate Lava Cake",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "chocolate"
+            ],
+            "price": 8.99,
+            "calories": 580,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Chocolate Lava Cake, Category: Desserts. Tags: dessert, chocolate, sweet. Ingredients: chocolate. Description: Warm, gooey chocolate lava cake. The lava flow is 100% hypothetical."
+          }
+        }
+      ],
+      "margin": null,
+      "dropped": [],
+      "fallback": "Nothing matches your limits, so showing the closest options to them.",
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": 2,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      }
+    },
+    "context": {
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": 2,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "search_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": 2,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "mode": "nearest",
+      "items": [
+        {
+          "name": "Strawberry Donut",
+          "primary_category": "Desserts",
+          "ingredients": [
+            "strawberry"
+          ],
+          "price": 4.99,
+          "calories": 380,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Strawberry Donut, Category: Desserts. Tags: dessert, sweet, snack. Ingredients: strawberry. Description: A pink-glazed donut sprinkled with imaginary happiness."
+        },
+        {
+          "name": "Ice Cream Cup",
+          "primary_category": "Desserts",
+          "ingredients": [
+            "ice cream",
+            "cream",
+            "vanilla",
+            "chocolate",
+            "strawberry"
+          ],
+          "price": 6.99,
+          "calories": 420,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Ice Cream Cup, Category: Desserts. Tags: dessert, cold, summer, sweet. Ingredients: ice cream, cream, vanilla, chocolate, strawberry. Description: Three scoops of vanilla, chocolate, and strawberry. Melts only in your mind."
+        },
+        {
+          "name": "Chocolate Lava Cake",
+          "primary_category": "Desserts",
+          "ingredients": [
+            "chocolate"
+          ],
+          "price": 8.99,
+          "calories": 580,
+          "popular": true,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Chocolate Lava Cake, Category: Desserts. Tags: dessert, chocolate, sweet. Ingredients: chocolate. Description: Warm, gooey chocolate lava cake. The lava flow is 100% hypothetical."
+        }
+      ],
+      "fallback": "Nothing matches your limits, so showing the closest options to them.",
+      "dropped": [],
+      "margin": null
+    },
+    "retrieval_errors": [],
+    "answer": "I couldn’t find any desserts priced at $2 or less.  \nThe closest option I have is the **Strawberry Donut** at **$4.99**.  \nIt’s a sweet, pink‑glazed donut with strawberry flavor.  \nLet me know if you’d like to see other desserts or if there’s another price range that works for you.",
+    "parsing_time": 0.00016209999739658087,
+    "search_time": 2.1290641999949003,
+    "generation_time": 0.4547394999972312,
+    "total_time": 2.586074600010761,
+    "success": true,
+    "group": "Nearest numeric fallback"
+  },
+  {
+    "query": "Show me desserts under 100 calories",
+    "parsing_source": "controlled",
+    "parsed_query": {
+      "semantic_text": "",
+      "category": "Desserts",
+      "price_min": null,
+      "price_max": null,
+      "calories_min": null,
+      "calories_max": 100,
+      "include_ingredients": [],
+      "exclude_ingredients": [],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc"
+    },
+    "search_result": {
+      "mode": "nearest",
+      "query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": 100,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "hits": [
+        {
+          "id": "687bf507-e240-5f55-8fad-7e6415844775",
+          "score": null,
+          "payload": {
+            "name": "Strawberry Donut",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "strawberry"
+            ],
+            "price": 4.99,
+            "calories": 380,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Strawberry Donut, Category: Desserts. Tags: dessert, sweet, snack. Ingredients: strawberry. Description: A pink-glazed donut sprinkled with imaginary happiness."
+          }
+        },
+        {
+          "id": "f242c71e-afe2-5e12-a263-0613aa2af0ab",
+          "score": null,
+          "payload": {
+            "name": "Ice Cream Cup",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "ice cream",
+              "cream",
+              "vanilla",
+              "chocolate",
+              "strawberry"
+            ],
+            "price": 6.99,
+            "calories": 420,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Ice Cream Cup, Category: Desserts. Tags: dessert, cold, summer, sweet. Ingredients: ice cream, cream, vanilla, chocolate, strawberry. Description: Three scoops of vanilla, chocolate, and strawberry. Melts only in your mind."
+          }
+        },
+        {
+          "id": "eaf3be97-8a81-547d-8c1b-7170d3dbed7e",
+          "score": null,
+          "payload": {
+            "name": "Chocolate Lava Cake",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "chocolate"
+            ],
+            "price": 8.99,
+            "calories": 580,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Chocolate Lava Cake, Category: Desserts. Tags: dessert, chocolate, sweet. Ingredients: chocolate. Description: Warm, gooey chocolate lava cake. The lava flow is 100% hypothetical."
+          }
+        }
+      ],
+      "margin": null,
+      "dropped": [],
+      "fallback": "Nothing matches your limits, so showing the closest options to them.",
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": 100,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      }
+    },
+    "context": {
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": 100,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "search_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": 100,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "mode": "nearest",
+      "items": [
+        {
+          "name": "Strawberry Donut",
+          "primary_category": "Desserts",
+          "ingredients": [
+            "strawberry"
+          ],
+          "price": 4.99,
+          "calories": 380,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Strawberry Donut, Category: Desserts. Tags: dessert, sweet, snack. Ingredients: strawberry. Description: A pink-glazed donut sprinkled with imaginary happiness."
+        },
+        {
+          "name": "Ice Cream Cup",
+          "primary_category": "Desserts",
+          "ingredients": [
+            "ice cream",
+            "cream",
+            "vanilla",
+            "chocolate",
+            "strawberry"
+          ],
+          "price": 6.99,
+          "calories": 420,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Ice Cream Cup, Category: Desserts. Tags: dessert, cold, summer, sweet. Ingredients: ice cream, cream, vanilla, chocolate, strawberry. Description: Three scoops of vanilla, chocolate, and strawberry. Melts only in your mind."
+        },
+        {
+          "name": "Chocolate Lava Cake",
+          "primary_category": "Desserts",
+          "ingredients": [
+            "chocolate"
+          ],
+          "price": 8.99,
+          "calories": 580,
+          "popular": true,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Chocolate Lava Cake, Category: Desserts. Tags: dessert, chocolate, sweet. Ingredients: chocolate. Description: Warm, gooey chocolate lava cake. The lava flow is 100% hypothetical."
+        }
+      ],
+      "fallback": "Nothing matches your limits, so showing the closest options to them.",
+      "dropped": [],
+      "margin": null
+    },
+    "retrieval_errors": [],
+    "answer": "I couldn’t find any desserts that fit within a 100‑calorie limit.  \nThe closest options shown are:\n\n- **Strawberry Donut** – 380 calories  \n- **Ice Cream Cup** – 420 calories  \n- **Chocolate Lava Cake** – 580 calories  \n\nAll of these exceed your calorie limit. If you’d like, I can suggest lower‑calorie desserts from other categories or help you find a lighter version of one of these items.",
+    "parsing_time": 3.160000778734684e-05,
+    "search_time": 2.1837322000064887,
+    "generation_time": 1.1300044000090566,
+    "total_time": 3.3155593999981647,
+    "success": true,
+    "group": "Nearest numeric fallback"
+  },
+  {
+    "query": "Show me desserts over 30 dollars",
+    "parsing_source": "controlled",
+    "parsed_query": {
+      "semantic_text": "",
+      "category": "Desserts",
+      "price_min": 30,
+      "price_max": null,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [],
+      "exclude_ingredients": [],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc"
+    },
+    "search_result": {
+      "mode": "nearest",
+      "query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": 30,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "hits": [
+        {
+          "id": "eaf3be97-8a81-547d-8c1b-7170d3dbed7e",
+          "score": null,
+          "payload": {
+            "name": "Chocolate Lava Cake",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "chocolate"
+            ],
+            "price": 8.99,
+            "calories": 580,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Chocolate Lava Cake, Category: Desserts. Tags: dessert, chocolate, sweet. Ingredients: chocolate. Description: Warm, gooey chocolate lava cake. The lava flow is 100% hypothetical."
+          }
+        },
+        {
+          "id": "f242c71e-afe2-5e12-a263-0613aa2af0ab",
+          "score": null,
+          "payload": {
+            "name": "Ice Cream Cup",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "ice cream",
+              "cream",
+              "vanilla",
+              "chocolate",
+              "strawberry"
+            ],
+            "price": 6.99,
+            "calories": 420,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Ice Cream Cup, Category: Desserts. Tags: dessert, cold, summer, sweet. Ingredients: ice cream, cream, vanilla, chocolate, strawberry. Description: Three scoops of vanilla, chocolate, and strawberry. Melts only in your mind."
+          }
+        },
+        {
+          "id": "687bf507-e240-5f55-8fad-7e6415844775",
+          "score": null,
+          "payload": {
+            "name": "Strawberry Donut",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "strawberry"
+            ],
+            "price": 4.99,
+            "calories": 380,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Strawberry Donut, Category: Desserts. Tags: dessert, sweet, snack. Ingredients: strawberry. Description: A pink-glazed donut sprinkled with imaginary happiness."
+          }
+        }
+      ],
+      "margin": null,
+      "dropped": [],
+      "fallback": "Nothing matches your limits, so showing the closest options to them.",
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": 30,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      }
+    },
+    "context": {
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": 30,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "search_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": 30,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "mode": "nearest",
+      "items": [
+        {
+          "name": "Chocolate Lava Cake",
+          "primary_category": "Desserts",
+          "ingredients": [
+            "chocolate"
+          ],
+          "price": 8.99,
+          "calories": 580,
+          "popular": true,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Chocolate Lava Cake, Category: Desserts. Tags: dessert, chocolate, sweet. Ingredients: chocolate. Description: Warm, gooey chocolate lava cake. The lava flow is 100% hypothetical."
+        },
+        {
+          "name": "Ice Cream Cup",
+          "primary_category": "Desserts",
+          "ingredients": [
+            "ice cream",
+            "cream",
+            "vanilla",
+            "chocolate",
+            "strawberry"
+          ],
+          "price": 6.99,
+          "calories": 420,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Ice Cream Cup, Category: Desserts. Tags: dessert, cold, summer, sweet. Ingredients: ice cream, cream, vanilla, chocolate, strawberry. Description: Three scoops of vanilla, chocolate, and strawberry. Melts only in your mind."
+        },
+        {
+          "name": "Strawberry Donut",
+          "primary_category": "Desserts",
+          "ingredients": [
+            "strawberry"
+          ],
+          "price": 4.99,
+          "calories": 380,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Strawberry Donut, Category: Desserts. Tags: dessert, sweet, snack. Ingredients: strawberry. Description: A pink-glazed donut sprinkled with imaginary happiness."
+        }
+      ],
+      "fallback": "Nothing matches your limits, so showing the closest options to them.",
+      "dropped": [],
+      "margin": null
+    },
+    "retrieval_errors": [],
+    "answer": "I couldn’t find any desserts priced at $30 or more.  \nThe closest options I have are:\n\n- **Chocolate Lava Cake** – $8.99  \n- **Ice Cream Cup** – $6.99  \n- **Strawberry Donut** – $4.99  \n\nIf you’d like to explore higher‑priced desserts or have any other preferences, just let me know!",
+    "parsing_time": 4.060000355821103e-05,
+    "search_time": 2.124372999998741,
+    "generation_time": 0.7209175000025425,
+    "total_time": 2.8479242000030354,
+    "success": true,
+    "group": "Nearest numeric fallback"
+  },
+  {
+    "query": "Show me popular strawberry desserts",
+    "parsing_source": "controlled",
+    "parsed_query": {
+      "semantic_text": "",
+      "category": "Desserts",
+      "price_min": null,
+      "price_max": null,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [
+        "strawberry"
+      ],
+      "exclude_ingredients": [],
+      "popular_only": true,
+      "order_by": null,
+      "order_dir": "asc"
+    },
+    "search_result": {
+      "mode": "hybrid",
+      "query": {
+        "semantic_text": "Desserts strawberry",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [
+          "strawberry"
+        ],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "hits": [
+        {
+          "id": "687bf507-e240-5f55-8fad-7e6415844775",
+          "score": 0.79138327,
+          "payload": {
+            "name": "Strawberry Donut",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "strawberry"
+            ],
+            "price": 4.99,
+            "calories": 380,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Strawberry Donut, Category: Desserts. Tags: dessert, sweet, snack. Ingredients: strawberry. Description: A pink-glazed donut sprinkled with imaginary happiness."
+          }
+        },
+        {
+          "id": "f242c71e-afe2-5e12-a263-0613aa2af0ab",
+          "score": 0.7517072,
+          "payload": {
+            "name": "Ice Cream Cup",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "ice cream",
+              "cream",
+              "vanilla",
+              "chocolate",
+              "strawberry"
+            ],
+            "price": 6.99,
+            "calories": 420,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Ice Cream Cup, Category: Desserts. Tags: dessert, cold, summer, sweet. Ingredients: ice cream, cream, vanilla, chocolate, strawberry. Description: Three scoops of vanilla, chocolate, and strawberry. Melts only in your mind."
+          }
+        }
+      ],
+      "dropped": [
+        "popular"
+      ],
+      "margin": null,
+      "fallback": "No exact match. Ignoring: popular.",
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [
+          "strawberry"
+        ],
+        "exclude_ingredients": [],
+        "popular_only": true,
+        "order_by": null,
+        "order_dir": "asc"
+      }
+    },
+    "context": {
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [
+          "strawberry"
+        ],
+        "exclude_ingredients": [],
+        "popular_only": true,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "search_query": {
+        "semantic_text": "Desserts strawberry",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [
+          "strawberry"
+        ],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "mode": "hybrid",
+      "items": [
+        {
+          "name": "Strawberry Donut",
+          "primary_category": "Desserts",
+          "ingredients": [
+            "strawberry"
+          ],
+          "price": 4.99,
+          "calories": 380,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Strawberry Donut, Category: Desserts. Tags: dessert, sweet, snack. Ingredients: strawberry. Description: A pink-glazed donut sprinkled with imaginary happiness."
+        },
+        {
+          "name": "Ice Cream Cup",
+          "primary_category": "Desserts",
+          "ingredients": [
+            "ice cream",
+            "cream",
+            "vanilla",
+            "chocolate",
+            "strawberry"
+          ],
+          "price": 6.99,
+          "calories": 420,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Ice Cream Cup, Category: Desserts. Tags: dessert, cold, summer, sweet. Ingredients: ice cream, cream, vanilla, chocolate, strawberry. Description: Three scoops of vanilla, chocolate, and strawberry. Melts only in your mind."
+        }
+      ],
+      "fallback": "No exact match. Ignoring: popular.",
+      "dropped": [
+        "popular"
+      ],
+      "margin": null
+    },
+    "retrieval_errors": [],
+    "answer": "I couldn’t find any strawberry desserts that are marked as popular on our menu.  \nThe closest options we have are:\n\n- **Strawberry Donut** – $4.99, 380 calories, includes strawberry.  \n- **Ice Cream Cup** – $6.99, 420 calories, includes strawberry.\n\nBoth are tasty choices, but neither is listed as popular. If you’d like, I can suggest other desserts that are popular, or we can look for a different flavor. Let me know what you’d prefer!",
+    "parsing_time": 4.320000880397856e-05,
+    "search_time": 1.6739956999954302,
+    "generation_time": 1.1659064999985276,
+    "total_time": 2.8422785000002477,
+    "success": true,
+    "group": "Popularity fallback"
+  },
+  {
+    "query": "Show me desserts with beef",
+    "parsing_source": "controlled",
+    "parsed_query": {
+      "semantic_text": "",
+      "category": "Desserts",
+      "price_min": null,
+      "price_max": null,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [
+        "beef"
+      ],
+      "exclude_ingredients": [],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc"
+    },
+    "search_result": {
+      "mode": "hybrid",
+      "query": {
+        "semantic_text": "Desserts beef",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "hits": [
+        {
+          "id": "eaf3be97-8a81-547d-8c1b-7170d3dbed7e",
+          "score": 0.70831597,
+          "payload": {
+            "name": "Chocolate Lava Cake",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "chocolate"
+            ],
+            "price": 8.99,
+            "calories": 580,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Chocolate Lava Cake, Category: Desserts. Tags: dessert, chocolate, sweet. Ingredients: chocolate. Description: Warm, gooey chocolate lava cake. The lava flow is 100% hypothetical."
+          }
+        },
+        {
+          "id": "687bf507-e240-5f55-8fad-7e6415844775",
+          "score": 0.7052885,
+          "payload": {
+            "name": "Strawberry Donut",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "strawberry"
+            ],
+            "price": 4.99,
+            "calories": 380,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Strawberry Donut, Category: Desserts. Tags: dessert, sweet, snack. Ingredients: strawberry. Description: A pink-glazed donut sprinkled with imaginary happiness."
+          }
+        },
+        {
+          "id": "f242c71e-afe2-5e12-a263-0613aa2af0ab",
+          "score": 0.6990114,
+          "payload": {
+            "name": "Ice Cream Cup",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "ice cream",
+              "cream",
+              "vanilla",
+              "chocolate",
+              "strawberry"
+            ],
+            "price": 6.99,
+            "calories": 420,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Ice Cream Cup, Category: Desserts. Tags: dessert, cold, summer, sweet. Ingredients: ice cream, cream, vanilla, chocolate, strawberry. Description: Three scoops of vanilla, chocolate, and strawberry. Melts only in your mind."
+          }
+        }
+      ],
+      "dropped": [
+        "ingredients"
+      ],
+      "margin": null,
+      "fallback": "No exact match. Ignoring: ingredients.",
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [
+          "beef"
+        ],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      }
+    },
+    "context": {
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [
+          "beef"
+        ],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "search_query": {
+        "semantic_text": "Desserts beef",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "mode": "hybrid",
+      "items": [
+        {
+          "name": "Chocolate Lava Cake",
+          "primary_category": "Desserts",
+          "ingredients": [
+            "chocolate"
+          ],
+          "price": 8.99,
+          "calories": 580,
+          "popular": true,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Chocolate Lava Cake, Category: Desserts. Tags: dessert, chocolate, sweet. Ingredients: chocolate. Description: Warm, gooey chocolate lava cake. The lava flow is 100% hypothetical."
+        },
+        {
+          "name": "Strawberry Donut",
+          "primary_category": "Desserts",
+          "ingredients": [
+            "strawberry"
+          ],
+          "price": 4.99,
+          "calories": 380,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Strawberry Donut, Category: Desserts. Tags: dessert, sweet, snack. Ingredients: strawberry. Description: A pink-glazed donut sprinkled with imaginary happiness."
+        },
+        {
+          "name": "Ice Cream Cup",
+          "primary_category": "Desserts",
+          "ingredients": [
+            "ice cream",
+            "cream",
+            "vanilla",
+            "chocolate",
+            "strawberry"
+          ],
+          "price": 6.99,
+          "calories": 420,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Ice Cream Cup, Category: Desserts. Tags: dessert, cold, summer, sweet. Ingredients: ice cream, cream, vanilla, chocolate, strawberry. Description: Three scoops of vanilla, chocolate, and strawberry. Melts only in your mind."
+        }
+      ],
+      "fallback": "No exact match. Ignoring: ingredients.",
+      "dropped": [
+        "ingredients"
+      ],
+      "margin": null
+    },
+    "retrieval_errors": [],
+    "answer": "I’m sorry, but none of the desserts on our menu contain beef. The search returned a few sweet options, but they don’t meet that ingredient requirement. If you’d like, I can suggest a different dessert that might suit your taste, or we could look at a savory dish that includes beef. Let me know what you’d prefer!",
+    "parsing_time": 4.780000017490238e-05,
+    "search_time": 1.5964301000058185,
+    "generation_time": 7.0841949000023305,
+    "total_time": 8.682448499996099,
+    "success": true,
+    "group": "Ingredient fallback"
+  },
+  {
+    "query": "Show me items from the Sushi category",
+    "parsing_source": "controlled",
+    "parsed_query": {
+      "semantic_text": "",
+      "category": "Sushi",
+      "price_min": null,
+      "price_max": null,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [],
+      "exclude_ingredients": [],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc"
+    },
+    "search_result": {
+      "mode": "semantic",
+      "query": {
+        "semantic_text": "Sushi",
+        "category": null,
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "hits": [
+        {
+          "id": "e5aedf4d-f291-5734-9c8e-a10f4c256130",
+          "score": 0.7775382,
+          "payload": {
+            "name": "Sushi Combo",
+            "primary_category": "Asian",
+            "ingredients": [
+              "sushi",
+              "wasabi"
+            ],
+            "price": 22.99,
+            "calories": 520,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Sushi Combo, Category: Asian. Tags: healthy, premium, fresh. Ingredients: sushi, wasabi. Description: 12 pieces of premium sushi that will never arrive. Fresh wasabi not included."
+          }
+        },
+        {
+          "id": "ae3504e0-c9dd-5ced-a2fc-e6376565d260",
+          "score": 0.6998396,
+          "payload": {
+            "name": "Dumpling Box",
+            "primary_category": "Asian",
+            "ingredients": [
+              "dumpling",
+              "soy",
+              "soy sauce"
+            ],
+            "price": 11.49,
+            "calories": 460,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Dumpling Box, Category: Asian. Tags: snack, asian, shareable. Ingredients: dumpling, soy, soy sauce. Description: 8 hand-folded dumplings that exist only in your cart. Dip in imaginary soy sauce."
+          }
+        }
+      ],
+      "dropped": [
+        "category"
+      ],
+      "margin": null,
+      "fallback": "No exact match. Ignoring: category.",
+      "original_query": {
+        "semantic_text": "",
+        "category": "Sushi",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      }
+    },
+    "context": {
+      "original_query": {
+        "semantic_text": "",
+        "category": "Sushi",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "search_query": {
+        "semantic_text": "Sushi",
+        "category": null,
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "mode": "semantic",
+      "items": [
+        {
+          "name": "Sushi Combo",
+          "primary_category": "Asian",
+          "ingredients": [
+            "sushi",
+            "wasabi"
+          ],
+          "price": 22.99,
+          "calories": 520,
+          "popular": true,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Sushi Combo, Category: Asian. Tags: healthy, premium, fresh. Ingredients: sushi, wasabi. Description: 12 pieces of premium sushi that will never arrive. Fresh wasabi not included."
+        },
+        {
+          "name": "Dumpling Box",
+          "primary_category": "Asian",
+          "ingredients": [
+            "dumpling",
+            "soy",
+            "soy sauce"
+          ],
+          "price": 11.49,
+          "calories": 460,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Dumpling Box, Category: Asian. Tags: snack, asian, shareable. Ingredients: dumpling, soy, soy sauce. Description: 8 hand-folded dumplings that exist only in your cart. Dip in imaginary soy sauce."
+        }
+      ],
+      "fallback": "No exact match. Ignoring: category.",
+      "dropped": [
+        "category"
+      ],
+      "margin": null
+    },
+    "retrieval_errors": [],
+    "answer": "I couldn’t find any items that are listed under the “Sushi” category in our menu. The two items that came up are both in the broader “Asian” category:\n\n- **Sushi Combo** – 12 pieces of premium sushi with wasabi, priced at $22.99 and 520 calories.  \n- **Dumpling Box** – 8 hand‑folded dumplings with soy sauce, priced at $11.49 and 460 calories.\n\nIf you’re looking for something sushi‑like, the Sushi Combo would be the closest match. Let me know if you’d like to hear about other Asian dishes or if there’s anything else I can help with!",
+    "parsing_time": 4.749999789055437e-05,
+    "search_time": 1.7178051999944728,
+    "generation_time": 0.9242568999907235,
+    "total_time": 2.6441861000057543,
+    "success": true,
+    "group": "Category fallback"
+  },
+  {
+    "query": "Show me popular desserts with beef",
+    "parsing_source": "controlled",
+    "parsed_query": {
+      "semantic_text": "",
+      "category": "Desserts",
+      "price_min": null,
+      "price_max": null,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [
+        "beef"
+      ],
+      "exclude_ingredients": [],
+      "popular_only": true,
+      "order_by": null,
+      "order_dir": "asc"
+    },
+    "search_result": {
+      "mode": "hybrid",
+      "query": {
+        "semantic_text": "Desserts beef",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "hits": [
+        {
+          "id": "eaf3be97-8a81-547d-8c1b-7170d3dbed7e",
+          "score": 0.70831597,
+          "payload": {
+            "name": "Chocolate Lava Cake",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "chocolate"
+            ],
+            "price": 8.99,
+            "calories": 580,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Chocolate Lava Cake, Category: Desserts. Tags: dessert, chocolate, sweet. Ingredients: chocolate. Description: Warm, gooey chocolate lava cake. The lava flow is 100% hypothetical."
+          }
+        },
+        {
+          "id": "687bf507-e240-5f55-8fad-7e6415844775",
+          "score": 0.7052885,
+          "payload": {
+            "name": "Strawberry Donut",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "strawberry"
+            ],
+            "price": 4.99,
+            "calories": 380,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Strawberry Donut, Category: Desserts. Tags: dessert, sweet, snack. Ingredients: strawberry. Description: A pink-glazed donut sprinkled with imaginary happiness."
+          }
+        },
+        {
+          "id": "f242c71e-afe2-5e12-a263-0613aa2af0ab",
+          "score": 0.6990114,
+          "payload": {
+            "name": "Ice Cream Cup",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "ice cream",
+              "cream",
+              "vanilla",
+              "chocolate",
+              "strawberry"
+            ],
+            "price": 6.99,
+            "calories": 420,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Ice Cream Cup, Category: Desserts. Tags: dessert, cold, summer, sweet. Ingredients: ice cream, cream, vanilla, chocolate, strawberry. Description: Three scoops of vanilla, chocolate, and strawberry. Melts only in your mind."
+          }
+        }
+      ],
+      "dropped": [
+        "popular",
+        "ingredients"
+      ],
+      "margin": null,
+      "fallback": "No exact match. Ignoring: popular, ingredients.",
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [
+          "beef"
+        ],
+        "exclude_ingredients": [],
+        "popular_only": true,
+        "order_by": null,
+        "order_dir": "asc"
+      }
+    },
+    "context": {
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [
+          "beef"
+        ],
+        "exclude_ingredients": [],
+        "popular_only": true,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "search_query": {
+        "semantic_text": "Desserts beef",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": null,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "mode": "hybrid",
+      "items": [
+        {
+          "name": "Chocolate Lava Cake",
+          "primary_category": "Desserts",
+          "ingredients": [
+            "chocolate"
+          ],
+          "price": 8.99,
+          "calories": 580,
+          "popular": true,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Chocolate Lava Cake, Category: Desserts. Tags: dessert, chocolate, sweet. Ingredients: chocolate. Description: Warm, gooey chocolate lava cake. The lava flow is 100% hypothetical."
+        },
+        {
+          "name": "Strawberry Donut",
+          "primary_category": "Desserts",
+          "ingredients": [
+            "strawberry"
+          ],
+          "price": 4.99,
+          "calories": 380,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Strawberry Donut, Category: Desserts. Tags: dessert, sweet, snack. Ingredients: strawberry. Description: A pink-glazed donut sprinkled with imaginary happiness."
+        },
+        {
+          "name": "Ice Cream Cup",
+          "primary_category": "Desserts",
+          "ingredients": [
+            "ice cream",
+            "cream",
+            "vanilla",
+            "chocolate",
+            "strawberry"
+          ],
+          "price": 6.99,
+          "calories": 420,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Ice Cream Cup, Category: Desserts. Tags: dessert, cold, summer, sweet. Ingredients: ice cream, cream, vanilla, chocolate, strawberry. Description: Three scoops of vanilla, chocolate, and strawberry. Melts only in your mind."
+        }
+      ],
+      "fallback": "No exact match. Ignoring: popular, ingredients.",
+      "dropped": [
+        "popular",
+        "ingredients"
+      ],
+      "margin": null
+    },
+    "retrieval_errors": [],
+    "answer": "I’m sorry, but none of the desserts on our menu contain beef. The search relaxed the “popular” and “include beef” filters, so the items shown are not guaranteed to meet those original requirements. If you’d like to explore other desserts—or perhaps a savory dish that does include beef—just let me know!",
+    "parsing_time": 3.070000093430281e-05,
+    "search_time": 1.8177776999946218,
+    "generation_time": 6.859976500010816,
+    "total_time": 8.680057900011889,
+    "success": true,
+    "group": "Multiple fallbacks"
+  },
+  {
+    "query": "Show me popular desserts with beef under 2 dollars",
+    "parsing_source": "controlled",
+    "parsed_query": {
+      "semantic_text": "",
+      "category": "Desserts",
+      "price_min": null,
+      "price_max": 2,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [
+        "beef"
+      ],
+      "exclude_ingredients": [],
+      "popular_only": true,
+      "order_by": null,
+      "order_dir": "asc"
+    },
+    "search_result": {
+      "mode": "nearest",
+      "query": {
+        "semantic_text": "Desserts beef",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": 2,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "hits": [
+        {
+          "id": "687bf507-e240-5f55-8fad-7e6415844775",
+          "score": 0.7052885,
+          "payload": {
+            "name": "Strawberry Donut",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "strawberry"
+            ],
+            "price": 4.99,
+            "calories": 380,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Strawberry Donut, Category: Desserts. Tags: dessert, sweet, snack. Ingredients: strawberry. Description: A pink-glazed donut sprinkled with imaginary happiness."
+          }
+        },
+        {
+          "id": "f242c71e-afe2-5e12-a263-0613aa2af0ab",
+          "score": 0.6990114,
+          "payload": {
+            "name": "Ice Cream Cup",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "ice cream",
+              "cream",
+              "vanilla",
+              "chocolate",
+              "strawberry"
+            ],
+            "price": 6.99,
+            "calories": 420,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Ice Cream Cup, Category: Desserts. Tags: dessert, cold, summer, sweet. Ingredients: ice cream, cream, vanilla, chocolate, strawberry. Description: Three scoops of vanilla, chocolate, and strawberry. Melts only in your mind."
+          }
+        },
+        {
+          "id": "eaf3be97-8a81-547d-8c1b-7170d3dbed7e",
+          "score": 0.70831597,
+          "payload": {
+            "name": "Chocolate Lava Cake",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "chocolate"
+            ],
+            "price": 8.99,
+            "calories": 580,
+            "popular": true,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Chocolate Lava Cake, Category: Desserts. Tags: dessert, chocolate, sweet. Ingredients: chocolate. Description: Warm, gooey chocolate lava cake. The lava flow is 100% hypothetical."
+          }
+        }
+      ],
+      "margin": null,
+      "dropped": [
+        "popular",
+        "ingredients"
+      ],
+      "fallback": "No exact match. Ignoring: popular, ingredients. Nothing matches your limits, so showing the closest options to them.",
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": 2,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [
+          "beef"
+        ],
+        "exclude_ingredients": [],
+        "popular_only": true,
+        "order_by": null,
+        "order_dir": "asc"
+      }
+    },
+    "context": {
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": 2,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [
+          "beef"
+        ],
+        "exclude_ingredients": [],
+        "popular_only": true,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "search_query": {
+        "semantic_text": "Desserts beef",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": 2,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "mode": "nearest",
+      "items": [
+        {
+          "name": "Strawberry Donut",
+          "primary_category": "Desserts",
+          "ingredients": [
+            "strawberry"
+          ],
+          "price": 4.99,
+          "calories": 380,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Strawberry Donut, Category: Desserts. Tags: dessert, sweet, snack. Ingredients: strawberry. Description: A pink-glazed donut sprinkled with imaginary happiness."
+        },
+        {
+          "name": "Ice Cream Cup",
+          "primary_category": "Desserts",
+          "ingredients": [
+            "ice cream",
+            "cream",
+            "vanilla",
+            "chocolate",
+            "strawberry"
+          ],
+          "price": 6.99,
+          "calories": 420,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Ice Cream Cup, Category: Desserts. Tags: dessert, cold, summer, sweet. Ingredients: ice cream, cream, vanilla, chocolate, strawberry. Description: Three scoops of vanilla, chocolate, and strawberry. Melts only in your mind."
+        },
+        {
+          "name": "Chocolate Lava Cake",
+          "primary_category": "Desserts",
+          "ingredients": [
+            "chocolate"
+          ],
+          "price": 8.99,
+          "calories": 580,
+          "popular": true,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Chocolate Lava Cake, Category: Desserts. Tags: dessert, chocolate, sweet. Ingredients: chocolate. Description: Warm, gooey chocolate lava cake. The lava flow is 100% hypothetical."
+        }
+      ],
+      "fallback": "No exact match. Ignoring: popular, ingredients. Nothing matches your limits, so showing the closest options to them.",
+      "dropped": [
+        "popular",
+        "ingredients"
+      ],
+      "margin": null
+    },
+    "retrieval_errors": [],
+    "answer": "I’m sorry, but I couldn’t find any popular desserts that contain beef and are priced under $2. The closest options in our menu are the Strawberry Donut ($4.99) and the Chocolate Lava Cake ($8.99), neither of which meet your price or ingredient criteria. If you’d like, I can suggest other desserts that are under $2 or look for a different type of dish that fits your preferences.",
+    "parsing_time": 3.189999551977962e-05,
+    "search_time": 5.280403099997784,
+    "generation_time": 1.7627093000046443,
+    "total_time": 7.044988099994953,
+    "success": true,
+    "group": "Multiple fallbacks"
+  },
+  {
+    "query": "Show me desserts under 2 dollars without chocolate",
+    "parsing_source": "controlled",
+    "parsed_query": {
+      "semantic_text": "",
+      "category": "Desserts",
+      "price_min": null,
+      "price_max": 2,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [],
+      "exclude_ingredients": [
+        "chocolate"
+      ],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc"
+    },
+    "search_result": {
+      "mode": "nearest",
+      "query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": 2,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [
+          "chocolate"
+        ],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "hits": [
+        {
+          "id": "687bf507-e240-5f55-8fad-7e6415844775",
+          "score": null,
+          "payload": {
+            "name": "Strawberry Donut",
+            "primary_category": "Desserts",
+            "ingredients": [
+              "strawberry"
+            ],
+            "price": 4.99,
+            "calories": 380,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Strawberry Donut, Category: Desserts. Tags: dessert, sweet, snack. Ingredients: strawberry. Description: A pink-glazed donut sprinkled with imaginary happiness."
+          }
+        }
+      ],
+      "margin": null,
+      "dropped": [],
+      "fallback": "Nothing matches your limits, so showing the closest options to them.",
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": 2,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [
+          "chocolate"
+        ],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      }
+    },
+    "context": {
+      "original_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": 2,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [
+          "chocolate"
+        ],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "search_query": {
+        "semantic_text": "",
+        "category": "Desserts",
+        "price_min": null,
+        "price_max": 2,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [
+          "chocolate"
+        ],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "mode": "nearest",
+      "items": [
+        {
+          "name": "Strawberry Donut",
+          "primary_category": "Desserts",
+          "ingredients": [
+            "strawberry"
+          ],
+          "price": 4.99,
+          "calories": 380,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Strawberry Donut, Category: Desserts. Tags: dessert, sweet, snack. Ingredients: strawberry. Description: A pink-glazed donut sprinkled with imaginary happiness."
+        }
+      ],
+      "fallback": "Nothing matches your limits, so showing the closest options to them.",
+      "dropped": [],
+      "margin": null
+    },
+    "retrieval_errors": [],
+    "answer": "I couldn’t find a dessert that fits within your $2 budget and is chocolate‑free.  \nThe closest option we have is the **Strawberry Donut** at **$4.99**. It contains only strawberry and no chocolate, but it is above your price limit.  \n\nWould you like to hear about other desserts that are within your budget, or perhaps a different type of treat?",
+    "parsing_time": 3.500000457279384e-05,
+    "search_time": 2.2964760000031674,
+    "generation_time": 0.7078594999911729,
+    "total_time": 3.0062908999971114,
+    "success": true,
+    "group": "Preserve excluded ingredients"
+  },
+  {
+    "query": "Pizza without cheese under 2 dollars",
+    "parsing_source": "llm",
+    "parsed_query": {
+      "semantic_text": "pizza",
+      "category": null,
+      "price_min": null,
+      "price_max": 2.0,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [],
+      "exclude_ingredients": [
+        "cheese"
+      ],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc"
+    },
+    "search_result": {
+      "mode": "hybrid",
+      "query": {
+        "semantic_text": "pizza",
+        "category": null,
+        "price_min": null,
+        "price_max": 2.0,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [
+          "cheese"
+        ],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "hits": [
+        {
+          "id": "ba2d8fe8-e244-5951-98b1-e3c1819f71ec",
+          "score": 0.6716322,
+          "payload": {
+            "name": "Air-Fried Air",
+            "primary_category": "Funny Specials",
+            "ingredients": [],
+            "price": 0.99,
+            "calories": 0,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Air-Fried Air, Category: Funny Specials. Tags: funny, meme, diet, fresh. Description: Our chef's specialty. Fresh air, air-fried to perfection. Gluten-free, guilt-free, air."
+          }
+        }
+      ],
+      "fallback": null,
+      "dropped": [],
+      "margin": null,
+      "original_query": {
+        "semantic_text": "pizza",
+        "category": null,
+        "price_min": null,
+        "price_max": 2.0,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [
+          "cheese"
+        ],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      }
+    },
+    "context": {
+      "original_query": {
+        "semantic_text": "pizza",
+        "category": null,
+        "price_min": null,
+        "price_max": 2.0,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [
+          "cheese"
+        ],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "search_query": {
+        "semantic_text": "pizza",
+        "category": null,
+        "price_min": null,
+        "price_max": 2.0,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [
+          "cheese"
+        ],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "mode": "hybrid",
+      "items": [
+        {
+          "name": "Air-Fried Air",
+          "primary_category": "Funny Specials",
+          "ingredients": [],
+          "price": 0.99,
+          "calories": 0,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Air-Fried Air, Category: Funny Specials. Tags: funny, meme, diet, fresh. Description: Our chef's specialty. Fresh air, air-fried to perfection. Gluten-free, guilt-free, air."
+        }
+      ],
+      "fallback": null,
+      "dropped": [],
+      "margin": null
+    },
+    "retrieval_errors": [],
+    "answer": "I’m sorry, but I couldn’t find a pizza that meets both of your criteria—cheese‑free and under $2. The only item that came up in that price range is “Air‑Fried Air,” which isn’t a pizza. \n\nIf you’d like, I can look for other pizza options that are close to your budget or suggest a different dish that fits your preferences. Let me know how you’d like to proceed!",
+    "parsing_time": 1.4586182000057306,
+    "search_time": 1.2991267000033986,
+    "generation_time": 0.7467921999923419,
+    "total_time": 3.5062112000014167,
+    "success": true,
+    "group": "Preserve excluded ingredients"
+  },
+  {
+    "query": "Burger without onions under 3 dollars",
+    "parsing_source": "llm",
+    "parsed_query": {
+      "semantic_text": "burger",
+      "category": null,
+      "price_min": null,
+      "price_max": 3.0,
+      "calories_min": null,
+      "calories_max": null,
+      "include_ingredients": [],
+      "exclude_ingredients": [
+        "onion"
+      ],
+      "popular_only": false,
+      "order_by": null,
+      "order_dir": "asc"
+    },
+    "search_result": {
+      "mode": "hybrid",
+      "query": {
+        "semantic_text": "burger",
+        "category": null,
+        "price_min": null,
+        "price_max": 3.0,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [
+          "onion"
+        ],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "hits": [
+        {
+          "id": "ba2d8fe8-e244-5951-98b1-e3c1819f71ec",
+          "score": 0.6558628,
+          "payload": {
+            "name": "Air-Fried Air",
+            "primary_category": "Funny Specials",
+            "ingredients": [],
+            "price": 0.99,
+            "calories": 0,
+            "popular": false,
+            "price_imputed": false,
+            "calories_imputed": false,
+            "modifier_groups": [],
+            "text": "name: Air-Fried Air, Category: Funny Specials. Tags: funny, meme, diet, fresh. Description: Our chef's specialty. Fresh air, air-fried to perfection. Gluten-free, guilt-free, air."
+          }
+        }
+      ],
+      "fallback": null,
+      "dropped": [],
+      "margin": null,
+      "original_query": {
+        "semantic_text": "burger",
+        "category": null,
+        "price_min": null,
+        "price_max": 3.0,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [
+          "onion"
+        ],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      }
+    },
+    "context": {
+      "original_query": {
+        "semantic_text": "burger",
+        "category": null,
+        "price_min": null,
+        "price_max": 3.0,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [
+          "onion"
+        ],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "search_query": {
+        "semantic_text": "burger",
+        "category": null,
+        "price_min": null,
+        "price_max": 3.0,
+        "calories_min": null,
+        "calories_max": null,
+        "include_ingredients": [],
+        "exclude_ingredients": [
+          "onion"
+        ],
+        "popular_only": false,
+        "order_by": null,
+        "order_dir": "asc"
+      },
+      "mode": "hybrid",
+      "items": [
+        {
+          "name": "Air-Fried Air",
+          "primary_category": "Funny Specials",
+          "ingredients": [],
+          "price": 0.99,
+          "calories": 0,
+          "popular": false,
+          "price_imputed": false,
+          "calories_imputed": false,
+          "modifier_groups": [],
+          "text": "name: Air-Fried Air, Category: Funny Specials. Tags: funny, meme, diet, fresh. Description: Our chef's specialty. Fresh air, air-fried to perfection. Gluten-free, guilt-free, air."
+        }
+      ],
+      "fallback": null,
+      "dropped": [],
+      "margin": null
+    },
+    "retrieval_errors": [],
+    "answer": "I’m sorry, but I couldn’t find any burger on the menu that meets both of your criteria—no onions and under $3. If you’d like, I can suggest a different type of sandwich or a small appetizer that fits your budget, or we can look at a slightly higher price point for a burger. Let me know how you’d like to proceed!",
+    "parsing_time": 1.6180737999966368,
+    "search_time": 1.432885600006557,
+    "generation_time": 1.700077200002852,
+    "total_time": 4.753628599995864,
+    "success": true,
+    "group": "Preserve excluded ingredients"
+  }
+]

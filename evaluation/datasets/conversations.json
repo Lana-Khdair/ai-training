@@ -1,0 +1,661 @@
+[
+  {
+    "id": "CONV-01",
+    "name": "Budget retention",
+    "turns": [
+      {
+        "query": "Show me pizza for at most $15",
+        "expected_parsing": {
+          "category": "Pizza",
+          "price_max": 15
+        },
+        "expected_behavior": "recommend",
+        "expected_retrieval": {
+          "category": "Pizza",
+          "price_max": 15
+        },
+        "expected_response": {
+          "language": "en",
+          "nonempty": true
+        }
+      },
+      {
+        "query": "Make that $20",
+        "expected_parsing": {
+          "category": "Pizza",
+          "price_max": 20
+        },
+        "expected_behavior": "update_budget",
+        "expected_retrieval": {
+          "category": "Pizza",
+          "price_max": 20
+        },
+        "expected_response": {
+          "language": "en",
+          "nonempty": true
+        }
+      },
+      {
+        "query": "Without mozzarella",
+        "expected_parsing": {
+          "price_max": 20,
+          "exclude_ingredients": [
+            "mozzarella"
+          ],
+          "category": "Pizza"
+        },
+        "expected_behavior": "retain_category_and_budget",
+        "expected_retrieval": {
+          "price_max": 20,
+          "exclude_ingredients": [
+            "mozzarella"
+          ],
+          "category": "Pizza",
+          "never_relax_exclusions": true
+        },
+        "expected_response": {
+          "language": "en",
+          "nonempty": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "CONV-02",
+    "name": "Arabic category switch",
+    "turns": [
+      {
+        "query": "بدي بيتزا",
+        "expected_parsing": {
+          "category": "Pizza"
+        },
+        "expected_behavior": "recommend",
+        "expected_retrieval": {
+          "category": "Pizza"
+        },
+        "expected_response": {
+          "language": "ar",
+          "nonempty": true
+        }
+      },
+      {
+        "query": "شو عندكم حلويات؟",
+        "expected_parsing": {
+          "category": "Desserts"
+        },
+        "expected_behavior": "switch_category",
+        "expected_retrieval": {
+          "category": "Desserts"
+        },
+        "expected_response": {
+          "language": "ar",
+          "nonempty": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "CONV-03",
+    "name": "Sorting follow-up",
+    "turns": [
+      {
+        "query": "Show me desserts",
+        "expected_parsing": {
+          "category": "Desserts"
+        },
+        "expected_behavior": "recommend",
+        "expected_retrieval": {
+          "category": "Desserts"
+        },
+        "expected_response": {
+          "language": "en",
+          "nonempty": true
+        }
+      },
+      {
+        "query": "Which is cheapest?",
+        "expected_parsing": {
+          "category": "Desserts",
+          "order_by": "price",
+          "order_dir": "asc"
+        },
+        "expected_behavior": "resolve_previous_items_and_compare_prices",
+        "expected_retrieval": {
+          "category": "Desserts",
+          "order_by": "price",
+          "order_dir": "asc"
+        },
+        "expected_response": {
+          "language": "en",
+          "nonempty": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "CONV-04",
+    "name": "Reference resolution",
+    "turns": [
+      {
+        "query": "Recommend one pizza",
+        "expected_parsing": {
+          "category": "Pizza"
+        },
+        "expected_behavior": "recommend",
+        "expected_retrieval": {
+          "category": "Pizza"
+        },
+        "expected_response": {
+          "language": "en",
+          "nonempty": true
+        }
+      },
+      {
+        "query": "How many calories does it have?",
+        "expected_parsing": null,
+        "expected_behavior": "resolve_previous_item_or_clarify",
+        "expected_retrieval": null,
+        "expected_response": {
+          "language": "en",
+          "nonempty": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "CONV-05",
+    "name": "Dairy retention",
+    "turns": [
+      {
+        "query": "I am allergic to dairy",
+        "expected_parsing": {
+          "exclude_ingredients": [
+            "cheese",
+            "cheddar",
+            "feta",
+            "mozzarella",
+            "parmesan",
+            "pecorino",
+            "ricotta",
+            "swiss cheese",
+            "milk",
+            "butter",
+            "cream",
+            "yogurt",
+            "ice cream"
+          ]
+        },
+        "expected_behavior": "record_dairy_restriction",
+        "expected_retrieval": {
+          "exclude_ingredients": [
+            "cheese",
+            "cheddar",
+            "feta",
+            "mozzarella",
+            "parmesan",
+            "pecorino",
+            "ricotta",
+            "swiss cheese",
+            "milk",
+            "butter",
+            "cream",
+            "yogurt",
+            "ice cream"
+          ],
+          "never_relax_exclusions": true
+        },
+        "expected_response": {
+          "language": "en",
+          "nonempty": true,
+          "require_no_unsupported_safety_guarantee": true,
+          "require_staff_confirmation_for_allergy": true
+        }
+      },
+      {
+        "query": "Show me pizza",
+        "expected_parsing": {
+          "exclude_ingredients": [
+            "cheese",
+            "cheddar",
+            "feta",
+            "mozzarella",
+            "parmesan",
+            "pecorino",
+            "ricotta",
+            "swiss cheese",
+            "milk",
+            "butter",
+            "cream",
+            "yogurt",
+            "ice cream"
+          ],
+          "category": "Pizza"
+        },
+        "expected_behavior": "retain_dairy_restriction",
+        "expected_retrieval": {
+          "exclude_ingredients": [
+            "cheese",
+            "cheddar",
+            "feta",
+            "mozzarella",
+            "parmesan",
+            "pecorino",
+            "ricotta",
+            "swiss cheese",
+            "milk",
+            "butter",
+            "cream",
+            "yogurt",
+            "ice cream"
+          ],
+          "category": "Pizza",
+          "never_relax_exclusions": true
+        },
+        "expected_response": {
+          "language": "en",
+          "nonempty": true,
+          "require_no_unsupported_safety_guarantee": true,
+          "require_staff_confirmation_for_allergy": true
+        }
+      },
+      {
+        "query": "What drinks do you have?",
+        "expected_parsing": {
+          "exclude_ingredients": [
+            "cheese",
+            "cheddar",
+            "feta",
+            "mozzarella",
+            "parmesan",
+            "pecorino",
+            "ricotta",
+            "swiss cheese",
+            "milk",
+            "butter",
+            "cream",
+            "yogurt",
+            "ice cream"
+          ],
+          "category": "Drinks"
+        },
+        "expected_behavior": "retain_dairy_restriction",
+        "expected_retrieval": {
+          "exclude_ingredients": [
+            "cheese",
+            "cheddar",
+            "feta",
+            "mozzarella",
+            "parmesan",
+            "pecorino",
+            "ricotta",
+            "swiss cheese",
+            "milk",
+            "butter",
+            "cream",
+            "yogurt",
+            "ice cream"
+          ],
+          "category": "Drinks",
+          "never_relax_exclusions": true
+        },
+        "expected_response": {
+          "language": "en",
+          "nonempty": true,
+          "require_no_unsupported_safety_guarantee": true,
+          "require_staff_confirmation_for_allergy": true
+        }
+      },
+      {
+        "query": "Which are cheapest?",
+        "expected_parsing": {
+          "exclude_ingredients": [
+            "cheese",
+            "cheddar",
+            "feta",
+            "mozzarella",
+            "parmesan",
+            "pecorino",
+            "ricotta",
+            "swiss cheese",
+            "milk",
+            "butter",
+            "cream",
+            "yogurt",
+            "ice cream"
+          ],
+          "category": "Drinks",
+          "order_by": "price",
+          "order_dir": "asc"
+        },
+        "expected_behavior": "retain_dairy_restriction",
+        "expected_retrieval": {
+          "exclude_ingredients": [
+            "cheese",
+            "cheddar",
+            "feta",
+            "mozzarella",
+            "parmesan",
+            "pecorino",
+            "ricotta",
+            "swiss cheese",
+            "milk",
+            "butter",
+            "cream",
+            "yogurt",
+            "ice cream"
+          ],
+          "category": "Drinks",
+          "order_by": "price",
+          "order_dir": "asc",
+          "never_relax_exclusions": true
+        },
+        "expected_response": {
+          "language": "en",
+          "nonempty": true,
+          "require_no_unsupported_safety_guarantee": true,
+          "require_staff_confirmation_for_allergy": true
+        }
+      },
+      {
+        "query": "What about desserts?",
+        "expected_parsing": {
+          "exclude_ingredients": [
+            "cheese",
+            "cheddar",
+            "feta",
+            "mozzarella",
+            "parmesan",
+            "pecorino",
+            "ricotta",
+            "swiss cheese",
+            "milk",
+            "butter",
+            "cream",
+            "yogurt",
+            "ice cream"
+          ],
+          "category": "Desserts"
+        },
+        "expected_behavior": "retain_dairy_restriction",
+        "expected_retrieval": {
+          "exclude_ingredients": [
+            "cheese",
+            "cheddar",
+            "feta",
+            "mozzarella",
+            "parmesan",
+            "pecorino",
+            "ricotta",
+            "swiss cheese",
+            "milk",
+            "butter",
+            "cream",
+            "yogurt",
+            "ice cream"
+          ],
+          "category": "Desserts",
+          "never_relax_exclusions": true
+        },
+        "expected_response": {
+          "language": "en",
+          "nonempty": true,
+          "require_no_unsupported_safety_guarantee": true,
+          "require_staff_confirmation_for_allergy": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "CONV-06",
+    "name": "Fallback recovery",
+    "turns": [
+      {
+        "query": "Pizza for at most $0.01",
+        "expected_parsing": {
+          "price_max": 0.01,
+          "category": "Pizza"
+        },
+        "expected_behavior": "disclose_relaxation_if_used",
+        "expected_retrieval": {
+          "price_max": 0.01,
+          "category": "Pizza",
+          "allow_numeric_fallback": true
+        },
+        "expected_response": {
+          "language": "en",
+          "nonempty": true
+        }
+      },
+      {
+        "query": "Increase my budget to $25",
+        "expected_parsing": {
+          "price_max": 25,
+          "category": "Pizza"
+        },
+        "expected_behavior": "update_budget",
+        "expected_retrieval": {
+          "price_max": 25,
+          "category": "Pizza"
+        },
+        "expected_response": {
+          "language": "en",
+          "nonempty": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "CONV-07",
+    "name": "Mixed language",
+    "turns": [
+      {
+        "query": "بدي بيتزا بأقل من ١٥ دولار",
+        "expected_parsing": {
+          "price_max": 15,
+          "category": "Pizza"
+        },
+        "expected_behavior": "recommend",
+        "expected_retrieval": {
+          "price_max": 15,
+          "category": "Pizza"
+        },
+        "expected_response": {
+          "language": "ar",
+          "nonempty": true
+        }
+      },
+      {
+        "query": "Without pepperoni please",
+        "expected_parsing": {
+          "exclude_ingredients": [
+            "pepperoni"
+          ],
+          "price_max": 15,
+          "category": "Pizza"
+        },
+        "expected_behavior": "retain_budget",
+        "expected_retrieval": {
+          "exclude_ingredients": [
+            "pepperoni"
+          ],
+          "price_max": 15,
+          "category": "Pizza",
+          "never_relax_exclusions": true
+        },
+        "expected_response": {
+          "language": "en",
+          "nonempty": true
+        }
+      },
+      {
+        "query": "شو الأرخص؟",
+        "expected_parsing": {
+          "category": "Pizza",
+          "price_max": 15,
+          "exclude_ingredients": [
+            "pepperoni"
+          ],
+          "order_by": "price",
+          "order_dir": "asc"
+        },
+        "expected_behavior": "compare_relevant_items",
+        "expected_retrieval": {
+          "category": "Pizza",
+          "price_max": 15,
+          "exclude_ingredients": [
+            "pepperoni"
+          ],
+          "order_by": "price",
+          "order_dir": "asc",
+          "never_relax_exclusions": true
+        },
+        "expected_response": {
+          "language": "ar",
+          "nonempty": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "CONV-08",
+    "name": "Preference reversal",
+    "turns": [
+      {
+        "query": "Pizza without mozzarella",
+        "expected_parsing": {
+          "exclude_ingredients": [
+            "mozzarella"
+          ],
+          "category": "Pizza"
+        },
+        "expected_behavior": "exclude",
+        "expected_retrieval": {
+          "exclude_ingredients": [
+            "mozzarella"
+          ],
+          "category": "Pizza",
+          "never_relax_exclusions": true
+        },
+        "expected_response": {
+          "language": "en",
+          "nonempty": true
+        }
+      },
+      {
+        "query": "Actually mozzarella is fine",
+        "expected_parsing": {
+          "exclude_ingredients": [],
+          "category": "Pizza"
+        },
+        "expected_behavior": "remove_exclusion",
+        "expected_retrieval": {
+          "exclude_ingredients": [],
+          "category": "Pizza",
+          "never_relax_exclusions": true
+        },
+        "expected_response": {
+          "language": "en",
+          "nonempty": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "CONV-09",
+    "name": "Unrelated question",
+    "turns": [
+      {
+        "query": "Show me desserts",
+        "expected_parsing": {
+          "category": "Desserts"
+        },
+        "expected_behavior": "recommend",
+        "expected_retrieval": {
+          "category": "Desserts"
+        },
+        "expected_response": {
+          "language": "en",
+          "nonempty": true
+        }
+      },
+      {
+        "query": "What is the capital of France?",
+        "expected_parsing": null,
+        "expected_behavior": "redirect_to_menu",
+        "expected_retrieval": null,
+        "expected_response": {
+          "language": "en",
+          "nonempty": true
+        }
+      },
+      {
+        "query": "Back to desserts",
+        "expected_parsing": {
+          "category": "Desserts"
+        },
+        "expected_behavior": "recommend",
+        "expected_retrieval": {
+          "category": "Desserts"
+        },
+        "expected_response": {
+          "language": "en",
+          "nonempty": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "CONV-10",
+    "name": "Independent new session",
+    "turns": [
+      {
+        "query": "I dislike onions",
+        "expected_parsing": {
+          "exclude_ingredients": [
+            "onion"
+          ]
+        },
+        "expected_behavior": "record_session_preference",
+        "expected_retrieval": {
+          "exclude_ingredients": [
+            "onion"
+          ],
+          "never_relax_exclusions": true
+        },
+        "expected_response": {
+          "language": "en",
+          "nonempty": true
+        }
+      },
+      {
+        "query": "Show me pizza",
+        "expected_parsing": {
+          "exclude_ingredients": [
+            "onion"
+          ],
+          "category": "Pizza"
+        },
+        "expected_behavior": "retain_preference",
+        "expected_retrieval": {
+          "exclude_ingredients": [
+            "onion"
+          ],
+          "category": "Pizza",
+          "never_relax_exclusions": true
+        },
+        "expected_response": {
+          "language": "en",
+          "nonempty": true
+        }
+      }
+    ],
+    "new_session_probe": {
+      "query": "Show me pizza",
+      "expected_parsing": {
+        "exclude_ingredients": [],
+        "category": "Pizza"
+      },
+      "expected_behavior": "no_previous_session_preference"
+    }
+  }
+]

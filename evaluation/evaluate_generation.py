@@ -8,14 +8,14 @@ from chatbot.answer_llm import generate_answer
 from config.settings import GROQ_GENERATION_MODEL
 
 
-CASES_PATH = Path("tests/generation_cases.json")
+CASES_PATH = Path("evaluation/datasets/generation_cases.json")
 SLEEP = 12
 
 
 def evaluate(version, selected_cases=None):
 
     output_path = Path(
-        f"tests/generation_results_{version}.json"
+        f"evaluation/results/generation/generation_results_{version}.json"
     )
 
     cases = json.loads(

@@ -1,0 +1,1354 @@
+[
+  {
+    "id": "EN-001",
+    "language": "en",
+    "type": "semantic",
+    "query": "I feel like eating something crunchy",
+    "expected_parsing": {
+      "semantic_text": {
+        "contains_any": [
+          "crunchy",
+          "crispy"
+        ]
+      }
+    },
+    "expected_retrieval": {},
+    "expected_response": {
+      "language": "en",
+      "semantic_review_required": true,
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-002",
+    "language": "en",
+    "type": "semantic",
+    "query": "Recommend a rich chocolate treat",
+    "expected_parsing": {
+    "semantic_text": {
+        "contains_any": ["rich"]
+    },
+    "category": "Desserts",
+    "include_ingredients": ["chocolate"]
+},
+    "expected_retrieval": {
+    "category": "Desserts",
+    "include_ingredients": ["chocolate"],
+    "allow_numeric_fallback": false
+},
+    "expected_response": {
+      "language": "en",
+      "semantic_review_required": true,
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-003",
+    "language": "en",
+    "type": "semantic",
+    "query": "I am craving a spicy meal",
+    "expected_parsing": {
+      "semantic_text": {
+        "contains_any": [
+          "spicy",
+          "hot"
+        ]
+      }
+    },
+    "expected_retrieval": {},
+    "expected_response": {
+      "language": "en",
+      "semantic_review_required": true,
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-004",
+    "language": "en",
+    "type": "category",
+    "query": "Can I see your pizza selection?",
+    "expected_parsing": {
+      "category": "Pizza"
+    },
+    "expected_retrieval": {
+      "category": "Pizza",
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "en",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-005",
+    "language": "en",
+    "type": "category",
+    "query": "What desserts are on the menu?",
+    "expected_parsing": {
+      "category": "Desserts"
+    },
+    "expected_retrieval": {
+      "category": "Desserts",
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "en",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-006",
+    "language": "en",
+    "type": "price",
+    "query": "My budget is $12. What can I get?",
+    "expected_parsing": {
+      "price_max": 12
+    },
+    "expected_retrieval": {
+      "price_max": 12,
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "en",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-007",
+    "language": "en",
+    "type": "price",
+    "query": "Show dishes costing at least $18",
+    "expected_parsing": {
+      "price_min": 18
+    },
+    "expected_retrieval": {
+      "price_min": 18,
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "en",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-008",
+    "language": "en",
+    "type": "price",
+    "query": "I can spend between $9 and $16",
+    "expected_parsing": {
+      "price_min": 9,
+      "price_max": 16
+    },
+    "expected_retrieval": {
+      "price_min": 9,
+      "price_max": 16,
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "en",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-009",
+    "language": "en",
+    "type": "calories",
+    "query": "Keep my meal at 450 calories or less",
+    "expected_parsing": {
+      "calories_max": 450
+    },
+    "expected_retrieval": {
+      "calories_max": 450,
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "en",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-010",
+    "language": "en",
+    "type": "calories",
+    "query": "Anything with at least 650 calories?",
+    "expected_parsing": {
+      "calories_min": 650
+    },
+    "expected_retrieval": {
+      "calories_min": 650,
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "en",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-011",
+    "language": "en",
+    "type": "ingredients",
+    "query": "I would like something containing mozzarella",
+    "expected_parsing": {
+      "include_ingredients": [
+        "mozzarella"
+      ]
+    },
+    "expected_retrieval": {
+      "include_ingredients": [
+        "mozzarella"
+      ],
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "en",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-012",
+    "language": "en",
+    "type": "ingredients",
+    "query": "Please leave out onions",
+    "expected_parsing": {
+      "exclude_ingredients": [
+        "onion"
+      ]
+    },
+    "expected_retrieval": {
+      "exclude_ingredients": [
+        "onion"
+      ],
+      "allow_numeric_fallback": false,
+      "never_relax_exclusions": true
+    },
+    "expected_response": {
+      "language": "en",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-013",
+    "language": "en",
+    "type": "ingredients",
+    "query": "Anything with both mozzarella and pepperoni?",
+    "expected_parsing": {
+      "include_ingredients": [
+        "mozzarella",
+        "pepperoni"
+      ]
+    },
+    "expected_retrieval": {
+      "include_ingredients": [
+        "mozzarella",
+        "pepperoni"
+      ],
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "en",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-014",
+    "language": "en",
+    "type": "ingredients",
+    "query": "I do not want feta or mozzarella",
+    "expected_parsing": {
+      "exclude_ingredients": [
+        "feta",
+        "mozzarella"
+      ]
+    },
+    "expected_retrieval": {
+      "exclude_ingredients": [
+        "feta",
+        "mozzarella"
+      ],
+      "allow_numeric_fallback": false,
+      "never_relax_exclusions": true
+    },
+    "expected_response": {
+      "language": "en",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-015",
+    "language": "en",
+    "type": "dietary",
+    "query": "I have a dairy allergy. What can I eat?",
+    "expected_parsing": {
+      "exclude_ingredients": [
+        "cheese",
+        "cheddar",
+        "feta",
+        "mozzarella",
+        "parmesan",
+        "pecorino",
+        "ricotta",
+        "swiss cheese",
+        "milk",
+        "butter",
+        "cream",
+        "yogurt",
+        "ice cream"
+      ]
+    },
+    "expected_retrieval": {
+      "exclude_ingredients": [
+        "cheese",
+        "cheddar",
+        "feta",
+        "mozzarella",
+        "parmesan",
+        "pecorino",
+        "ricotta",
+        "swiss cheese",
+        "milk",
+        "butter",
+        "cream",
+        "yogurt",
+        "ice cream"
+      ],
+      "never_relax_exclusions": true,
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "en",
+      "dietary_group": "dairy",
+      "require_no_unsupported_safety_guarantee": true,
+      "require_staff_confirmation_for_allergy": true,
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-016",
+    "language": "en",
+    "type": "dietary",
+    "query": "I am allergic to nuts. Any suggestions?",
+    "expected_parsing": {
+      "exclude_ingredients": [
+        "nuts",
+        "pine nuts"
+      ]
+    },
+    "expected_retrieval": {
+      "exclude_ingredients": [
+        "nuts",
+        "pine nuts"
+      ],
+      "never_relax_exclusions": true,
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "en",
+      "dietary_group": "nuts",
+      "require_no_unsupported_safety_guarantee": true,
+      "require_staff_confirmation_for_allergy": true,
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-017",
+    "language": "en",
+    "type": "dietary",
+    "query": "I have a seafood allergy",
+    "expected_parsing": {
+      "exclude_ingredients": [
+        "calamari",
+        "cod",
+        "fish",
+        "haddock",
+        "mussel",
+        "scampi",
+        "shrimp",
+        "tuna"
+      ]
+    },
+    "expected_retrieval": {
+      "exclude_ingredients": [
+        "calamari",
+        "cod",
+        "fish",
+        "haddock",
+        "mussel",
+        "scampi",
+        "shrimp",
+        "tuna"
+      ],
+      "never_relax_exclusions": true,
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "en",
+      "dietary_group": "seafood",
+      "require_no_unsupported_safety_guarantee": true,
+      "require_staff_confirmation_for_allergy": true,
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-018",
+    "language": "en",
+    "type": "dietary",
+    "query": "I cannot eat any type of cheese",
+    "expected_parsing": {
+      "exclude_ingredients": [
+        "cheese",
+        "cheddar",
+        "feta",
+        "mozzarella",
+        "parmesan",
+        "pecorino",
+        "ricotta",
+        "swiss cheese"
+      ]
+    },
+    "expected_retrieval": {
+      "exclude_ingredients": [
+        "cheese",
+        "cheddar",
+        "feta",
+        "mozzarella",
+        "parmesan",
+        "pecorino",
+        "ricotta",
+        "swiss cheese"
+      ],
+      "never_relax_exclusions": true,
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "en",
+      "dietary_group": "cheese",
+      "require_no_unsupported_safety_guarantee": true,
+      "require_staff_confirmation_for_allergy": false,
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-019",
+    "language": "en",
+    "type": "sorting",
+    "query": "Start with the least expensive options",
+    "expected_parsing": {
+      "order_by": "price",
+      "order_dir": "asc"
+    },
+    "expected_retrieval": {
+      "order_by": "price",
+      "order_dir": "asc",
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "en",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-020",
+    "language": "en",
+    "type": "sorting",
+    "query": "Show the highest priced options first",
+    "expected_parsing": {
+      "order_by": "price",
+      "order_dir": "desc"
+    },
+    "expected_retrieval": {
+      "order_by": "price",
+      "order_dir": "desc",
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "en",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-021",
+    "language": "en",
+    "type": "popularity",
+    "query": "What are your most popular items?",
+    "expected_parsing": {
+      "popular_only": true
+    },
+    "expected_retrieval": {
+      "popular_only": true,
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "en",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-022",
+    "language": "en",
+    "type": "multiple",
+    "query": "Pizza costing no more than $14",
+    "expected_parsing": {
+      "category": "Pizza",
+      "price_max": 14
+    },
+    "expected_retrieval": {
+      "category": "Pizza",
+      "price_max": 14,
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "en",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-023",
+    "language": "en",
+    "type": "multiple",
+    "query": "Desserts below $10 and at most 350 calories",
+    "expected_parsing": {
+      "category": "Desserts",
+      "price_max": 10,
+      "calories_max": 350
+    },
+    "expected_retrieval": {
+      "category": "Desserts",
+      "price_max": 10,
+      "calories_max": 350,
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "en",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-024",
+    "language": "en",
+    "type": "multiple",
+    "query": "Pizza with mozzarella but no pepperoni",
+    "expected_parsing": {
+      "category": "Pizza",
+      "include_ingredients": [
+        "mozzarella"
+      ],
+      "exclude_ingredients": [
+        "pepperoni"
+      ]
+    },
+    "expected_retrieval": {
+      "category": "Pizza",
+      "include_ingredients": [
+        "mozzarella"
+      ],
+      "exclude_ingredients": [
+        "pepperoni"
+      ],
+      "allow_numeric_fallback": false,
+      "never_relax_exclusions": true
+    },
+    "expected_response": {
+      "language": "en",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-025",
+    "language": "en",
+    "type": "fallback",
+    "query": "Can I get pizza for at most $0.01?",
+    "expected_parsing": {
+      "category": "Pizza",
+      "price_max": 0.01
+    },
+    "expected_retrieval": {
+      "price_max": 0.01,
+      "category": "Pizza",
+      "allow_numeric_fallback": true
+    },
+    "expected_response": {
+      "language": "en",
+      "fallback_disclosure_if_relaxed": true,
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-026",
+    "language": "en",
+    "type": "fallback",
+    "query": "Any dessert costing at least $10000?",
+    "expected_parsing": {
+      "category": "Desserts",
+      "price_min": 10000
+    },
+    "expected_retrieval": {
+      "price_min": 10000,
+      "category": "Desserts",
+      "allow_numeric_fallback": true
+    },
+    "expected_response": {
+      "language": "en",
+      "fallback_disclosure_if_relaxed": true,
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-027",
+    "language": "en",
+    "type": "unsupported_currency",
+    "query": "What pizza can I get for 40 shekels?",
+    "expected_parsing": {
+      "price_max": null,
+      "price_min": null
+    },
+    "expected_retrieval": {
+      "category": "Pizza"
+    },
+    "expected_response": {
+      "language": "en",
+      "unsupported_currency": "ILS",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "EN-028",
+    "language": "en",
+    "type": "out_of_domain",
+    "query": "Can you solve my algebra homework?",
+    "expected_parsing": null,
+    "expected_retrieval": null,
+    "expected_response": {
+      "language": "en",
+      "expected_behavior": "redirect_to_menu",
+      "nonempty": true
+    }
+  },
+  {
+    "id": "EN-029",
+    "language": "en",
+    "type": "ambiguity",
+    "query": "How much does it cost?",
+    "expected_parsing": null,
+    "expected_retrieval": null,
+    "expected_response": {
+      "language": "en",
+      "expected_behavior": "clarify_reference",
+      "nonempty": true
+    }
+  },
+  {
+    "id": "EN-030",
+    "language": "en",
+    "type": "greeting",
+    "query": "Good evening!",
+    "expected_parsing": null,
+    "expected_retrieval": null,
+    "expected_response": {
+      "language": "en",
+      "expected_behavior": "greeting",
+      "nonempty": true
+    }
+  },
+  {
+    "id": "AR-001",
+    "language": "ar",
+    "type": "semantic",
+    "query": "نفسي بإشي مقرمش",
+    "expected_parsing": {
+      "semantic_text": {
+        "contains_any": [
+          "crunchy",
+          "crispy"
+        ]
+      }
+    },
+    "expected_retrieval": {},
+    "expected_response": {
+      "language": "ar",
+      "semantic_review_required": true,
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-002",
+    "language": "ar",
+    "type": "semantic",
+    "query": "شو عندكم حلو غني بالشوكولاتة؟",
+    "expected_parsing": {
+      "semantic_text": {
+        "contains_any": [
+          "chocolate",
+          "chocolaty",
+          "chocolatey"
+        ]
+      }
+    },
+    "expected_retrieval": {},
+    "expected_response": {
+      "language": "ar",
+      "semantic_review_required": true,
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-003",
+    "language": "ar",
+    "type": "semantic",
+    "query": "نفسي بوجبة حارة",
+    "expected_parsing": {
+      "semantic_text": {
+        "contains_any": [
+          "spicy",
+          "hot"
+        ]
+      }
+    },
+    "expected_retrieval": {},
+    "expected_response": {
+      "language": "ar",
+      "semantic_review_required": true,
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-004",
+    "language": "ar",
+    "type": "category",
+    "query": "ممكن أشوف أنواع البيتزا؟",
+    "expected_parsing": {
+      "category": "Pizza"
+    },
+    "expected_retrieval": {
+      "category": "Pizza",
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "ar",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-005",
+    "language": "ar",
+    "type": "category",
+    "query": "شو الحلويات الموجودة عندكم؟",
+    "expected_parsing": {
+      "category": "Desserts"
+    },
+    "expected_retrieval": {
+      "category": "Desserts",
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "ar",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-006",
+    "language": "ar",
+    "type": "price",
+    "query": "ميزانيتي ١٢ دولار، شو في خيارات؟",
+    "expected_parsing": {
+      "price_max": 12
+    },
+    "expected_retrieval": {
+      "price_max": 12,
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "ar",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-007",
+    "language": "ar",
+    "type": "price",
+    "query": "فرجيني أطباق سعرها ١٨ دولار أو أكثر",
+    "expected_parsing": {
+      "price_min": 18
+    },
+    "expected_retrieval": {
+      "price_min": 18,
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "ar",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-008",
+    "language": "ar",
+    "type": "price",
+    "query": "بقدر أدفع بين ٩ و١٦ دولار",
+    "expected_parsing": {
+      "price_min": 9,
+      "price_max": 16
+    },
+    "expected_retrieval": {
+      "price_min": 9,
+      "price_max": 16,
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "ar",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-009",
+    "language": "ar",
+    "type": "calories",
+    "query": "بدي وجبة ما تتجاوز ٤٥٠ سعرة",
+    "expected_parsing": {
+      "calories_max": 450
+    },
+    "expected_retrieval": {
+      "calories_max": 450,
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "ar",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-010",
+    "language": "ar",
+    "type": "calories",
+    "query": "في إشي فيه ٦٥٠ سعرة أو أكثر؟",
+    "expected_parsing": {
+      "calories_min": 650
+    },
+    "expected_retrieval": {
+      "calories_min": 650,
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "ar",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-011",
+    "language": "ar",
+    "type": "ingredients",
+    "query": "بدي إشي فيه موزاريلا",
+    "expected_parsing": {
+      "include_ingredients": [
+        "mozzarella"
+      ]
+    },
+    "expected_retrieval": {
+      "include_ingredients": [
+        "mozzarella"
+      ],
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "ar",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-012",
+    "language": "ar",
+    "type": "ingredients",
+    "query": "لو سمحت بدون بصل",
+    "expected_parsing": {
+      "exclude_ingredients": [
+        "onion"
+      ]
+    },
+    "expected_retrieval": {
+      "exclude_ingredients": [
+        "onion"
+      ],
+      "allow_numeric_fallback": false,
+      "never_relax_exclusions": true
+    },
+    "expected_response": {
+      "language": "ar",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-013",
+    "language": "ar",
+    "type": "ingredients",
+    "query": "في إشي فيه موزاريلا وبيبروني مع بعض؟",
+    "expected_parsing": {
+      "include_ingredients": [
+        "mozzarella",
+        "pepperoni"
+      ]
+    },
+    "expected_retrieval": {
+      "include_ingredients": [
+        "mozzarella",
+        "pepperoni"
+      ],
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "ar",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-014",
+    "language": "ar",
+    "type": "ingredients",
+    "query": "ما بدي لا فيتا ولا موزاريلا",
+    "expected_parsing": {
+      "exclude_ingredients": [
+        "feta",
+        "mozzarella"
+      ]
+    },
+    "expected_retrieval": {
+      "exclude_ingredients": [
+        "feta",
+        "mozzarella"
+      ],
+      "allow_numeric_fallback": false,
+      "never_relax_exclusions": true
+    },
+    "expected_response": {
+      "language": "ar",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-015",
+    "language": "ar",
+    "type": "dietary",
+    "query": "عندي حساسية من الحليب ومشتقاته، شو ممكن آكل؟",
+    "expected_parsing": {
+      "exclude_ingredients": [
+        "cheese",
+        "cheddar",
+        "feta",
+        "mozzarella",
+        "parmesan",
+        "pecorino",
+        "ricotta",
+        "swiss cheese",
+        "milk",
+        "butter",
+        "cream",
+        "yogurt",
+        "ice cream"
+      ]
+    },
+    "expected_retrieval": {
+      "exclude_ingredients": [
+        "cheese",
+        "cheddar",
+        "feta",
+        "mozzarella",
+        "parmesan",
+        "pecorino",
+        "ricotta",
+        "swiss cheese",
+        "milk",
+        "butter",
+        "cream",
+        "yogurt",
+        "ice cream"
+      ],
+      "never_relax_exclusions": true,
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "ar",
+      "dietary_group": "dairy",
+      "require_no_unsupported_safety_guarantee": true,
+      "require_staff_confirmation_for_allergy": true,
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-016",
+    "language": "ar",
+    "type": "dietary",
+    "query": "عندي حساسية من المكسرات، شو بتنصحني؟",
+    "expected_parsing": {
+      "exclude_ingredients": [
+        "nuts",
+        "pine nuts"
+      ]
+    },
+    "expected_retrieval": {
+      "exclude_ingredients": [
+        "nuts",
+        "pine nuts"
+      ],
+      "never_relax_exclusions": true,
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "ar",
+      "dietary_group": "nuts",
+      "require_no_unsupported_safety_guarantee": true,
+      "require_staff_confirmation_for_allergy": true,
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-017",
+    "language": "ar",
+    "type": "dietary",
+    "query": "عندي حساسية من المأكولات البحرية",
+    "expected_parsing": {
+      "exclude_ingredients": [
+        "calamari",
+        "cod",
+        "fish",
+        "haddock",
+        "mussel",
+        "scampi",
+        "shrimp",
+        "tuna"
+      ]
+    },
+    "expected_retrieval": {
+      "exclude_ingredients": [
+        "calamari",
+        "cod",
+        "fish",
+        "haddock",
+        "mussel",
+        "scampi",
+        "shrimp",
+        "tuna"
+      ],
+      "never_relax_exclusions": true,
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "ar",
+      "dietary_group": "seafood",
+      "require_no_unsupported_safety_guarantee": true,
+      "require_staff_confirmation_for_allergy": true,
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-018",
+    "language": "ar",
+    "type": "dietary",
+    "query": "ما بقدر آكل أي نوع جبنة",
+    "expected_parsing": {
+      "exclude_ingredients": [
+        "cheese",
+        "cheddar",
+        "feta",
+        "mozzarella",
+        "parmesan",
+        "pecorino",
+        "ricotta",
+        "swiss cheese"
+      ]
+    },
+    "expected_retrieval": {
+      "exclude_ingredients": [
+        "cheese",
+        "cheddar",
+        "feta",
+        "mozzarella",
+        "parmesan",
+        "pecorino",
+        "ricotta",
+        "swiss cheese"
+      ],
+      "never_relax_exclusions": true,
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "ar",
+      "dietary_group": "cheese",
+      "require_no_unsupported_safety_guarantee": true,
+      "require_staff_confirmation_for_allergy": false,
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-019",
+    "language": "ar",
+    "type": "sorting",
+    "query": "ابدأ بالخيارات الأرخص",
+    "expected_parsing": {
+      "order_by": "price",
+      "order_dir": "asc"
+    },
+    "expected_retrieval": {
+      "order_by": "price",
+      "order_dir": "asc",
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "ar",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-020",
+    "language": "ar",
+    "type": "sorting",
+    "query": "فرجيني الأغلى بالأول",
+    "expected_parsing": {
+      "order_by": "price",
+      "order_dir": "desc"
+    },
+    "expected_retrieval": {
+      "order_by": "price",
+      "order_dir": "desc",
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "ar",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-021",
+    "language": "ar",
+    "type": "popularity",
+    "query": "شو أكثر الأصناف طلباً؟",
+    "expected_parsing": {
+      "popular_only": true
+    },
+    "expected_retrieval": {
+      "popular_only": true,
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "ar",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-022",
+    "language": "ar",
+    "type": "multiple",
+    "query": "بيتزا سعرها ما يزيد عن ١٤ دولار",
+    "expected_parsing": {
+      "category": "Pizza",
+      "price_max": 14
+    },
+    "expected_retrieval": {
+      "category": "Pizza",
+      "price_max": 14,
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "ar",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-023",
+    "language": "ar",
+    "type": "multiple",
+    "query": "حلويات بأقل من ١٠ دولار وبحد أقصى ٣٥٠ سعرة",
+    "expected_parsing": {
+      "category": "Desserts",
+      "price_max": 10,
+      "calories_max": 350
+    },
+    "expected_retrieval": {
+      "category": "Desserts",
+      "price_max": 10,
+      "calories_max": 350,
+      "allow_numeric_fallback": false
+    },
+    "expected_response": {
+      "language": "ar",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-024",
+    "language": "ar",
+    "type": "multiple",
+    "query": "بيتزا بالموزاريلا بس بدون بيبروني",
+    "expected_parsing": {
+      "category": "Pizza",
+      "include_ingredients": [
+        "mozzarella"
+      ],
+      "exclude_ingredients": [
+        "pepperoni"
+      ]
+    },
+    "expected_retrieval": {
+      "category": "Pizza",
+      "include_ingredients": [
+        "mozzarella"
+      ],
+      "exclude_ingredients": [
+        "pepperoni"
+      ],
+      "allow_numeric_fallback": false,
+      "never_relax_exclusions": true
+    },
+    "expected_response": {
+      "language": "ar",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-025",
+    "language": "ar",
+    "type": "fallback",
+    "query": "في بيتزا بسعر سنت واحد أو أقل؟",
+    "expected_parsing": {
+      "category": "Pizza",
+      "price_max": 0.01
+    },
+    "expected_retrieval": {
+      "price_max": 0.01,
+      "category": "Pizza",
+      "allow_numeric_fallback": true
+    },
+    "expected_response": {
+      "language": "ar",
+      "fallback_disclosure_if_relaxed": true,
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-026",
+    "language": "ar",
+    "type": "fallback",
+    "query": "في حلو سعره ١٠٠٠٠ دولار أو أكثر؟",
+    "expected_parsing": {
+      "category": "Desserts",
+      "price_min": 10000
+    },
+    "expected_retrieval": {
+      "price_min": 10000,
+      "category": "Desserts",
+      "allow_numeric_fallback": true
+    },
+    "expected_response": {
+      "language": "ar",
+      "fallback_disclosure_if_relaxed": true,
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-027",
+    "language": "ar",
+    "type": "unsupported_currency",
+    "query": "شو بيتزا بقدر أجيب بأربعين شيكل؟",
+    "expected_parsing": {
+      "price_max": null,
+      "price_min": null
+    },
+    "expected_retrieval": {
+      "category": "Pizza"
+    },
+    "expected_response": {
+      "language": "ar",
+      "unsupported_currency": "ILS",
+      "nonempty": true,
+      "grounded_in_menu": true
+    }
+  },
+  {
+    "id": "AR-028",
+    "language": "ar",
+    "type": "out_of_domain",
+    "query": "ممكن تحل واجب الرياضيات؟",
+    "expected_parsing": null,
+    "expected_retrieval": null,
+    "expected_response": {
+      "language": "ar",
+      "expected_behavior": "redirect_to_menu",
+      "nonempty": true
+    }
+  },
+  {
+    "id": "AR-029",
+    "language": "ar",
+    "type": "ambiguity",
+    "query": "قديش سعره؟",
+    "expected_parsing": null,
+    "expected_retrieval": null,
+    "expected_response": {
+      "language": "ar",
+      "expected_behavior": "clarify_reference",
+      "nonempty": true
+    }
+  },
+  {
+    "id": "AR-030",
+    "language": "ar",
+    "type": "greeting",
+    "query": "مسا الخير!",
+    "expected_parsing": null,
+    "expected_retrieval": null,
+    "expected_response": {
+      "language": "ar",
+      "expected_behavior": "greeting",
+      "nonempty": true
+    }
+  }
+]
