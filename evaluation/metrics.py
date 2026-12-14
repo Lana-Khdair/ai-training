@@ -264,7 +264,14 @@ def evaluate_retrieval_result(
         "constraints": effective["passed"],
         "sorting": sorting,
         "fallback": fallback["passed"],
-        "has_results": bool(items) if expected else None
+        "has_results": (
+            bool(items) == expected.get("has_results", True)
+            if expected else None
+        ),
+        "mode": (
+            mode == expected["mode"]
+            if "mode" in expected else None
+        )
     }
 
     scored = [

@@ -90,3 +90,60 @@ python -m evaluation.evaluate_conversation --evaluate
 Evaluation datasets are stored in `evaluation/datasets/`, and generated reports are stored in `evaluation/results/`.
 
 Unit tests do not require external API calls. Full pipeline and conversation evaluations require configured external services and are subject to API rate limits.
+
+## Evaluation File Guide
+
+### Evaluation scripts
+
+| File | Purpose |
+|---|---|
+| `evaluate_pipeline.py` | End-to-end evaluation of parsing, retrieval and response generation. |
+| `evaluate_conversation.py` | Evaluation of multi-turn conversations, memory and session isolation. |
+| `metrics.py` | Shared deterministic evaluation metrics. |
+| `compare_models.py` | Comparison of LLM query parsing performance. |
+| `evaluate_generation.py` | Independent response generation evaluation using fixed retrieval results and manual quality assessment. |
+| `prepare_generation_cases.py` | Preparation of fixed retrieval results for generation evaluation. |
+
+### Datasets
+
+| File | Purpose |
+|---|---|
+| `customer_queries.json` | 60 baseline bilingual queries and two additional robustness cases. |
+| `conversations.json` | Multi-turn conversation scenarios. |
+| `search_cases.py` | Search cases used to prepare generation evaluation data. |
+| `generation_cases.json` | Fixed queries and retrieval results for independent generation evaluation. |
+
+### Unit tests
+
+| File | Purpose |
+|---|---|
+| `tests/test_memory.py` | Tests memory functionality and session management. |
+| `tests/test_metrics.py` | Tests the correctness of automated evaluation metrics. |
+
+### Reusable experiments
+
+Compare parsing models:
+
+```bash
+python -m evaluation.compare_models
+```
+
+Prepare generation evaluation data:
+
+```bash
+python -m evaluation.prepare_generation_cases
+```
+
+Evaluate a new generation prompt version:
+
+```bash
+python -m evaluation.evaluate_generation --version v7
+```
+
+These experiments require external services and should only be run when needed.
+
+### Historical results
+
+The `results/` directory preserves previous parsing, generation, conversation and end-to-end evaluation reports for comparison and reproducibility.
+
+The reported baseline scores are based on the original 60 customer queries. The two additional robustness cases have not yet been evaluated.
