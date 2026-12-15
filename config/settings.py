@@ -62,3 +62,19 @@ APP_BASE_URL = os.getenv(
     "APP_BASE_URL",
     "http://127.0.0.1:8000"
 )
+
+# Authentication settings
+
+JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY")
+
+JWT_ALGORITHM = os.getenv(
+    "JWT_ALGORITHM", "HS256"
+)
+
+CUSTOMER_TOKEN_EXPIRE_MINUTES = int(
+    os.getenv("CUSTOMER_TOKEN_EXPIRE_MINUTES", "180")
+)
+
+ADMIN_TOKEN_EXPIRE_MINUTES = int(
+    os.getenv("ADMIN_TOKEN_EXPIRE_MINUTES", "480")
+)

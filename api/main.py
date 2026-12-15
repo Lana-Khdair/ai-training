@@ -1,6 +1,33 @@
 from contextlib import asynccontextmanager
+from fastapi import FastAPI, HTTPException, Depends
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from restaurant.auth import (
+    init_auth_db,
+    authenticate_admin,
+    create_access_token,
+    decode_access_token
+)
+import logging
 
-from fastapi import FastAPI, HTTPException
+from chatbot.pipeline import ask_waiter_with_memory
+from restaurant.menu import (
+    get_menu_items,
+    get_menu_categories,
+    get_menu_item_details, get_menu_item_by_name
+)
+from typing import Literal
+from pydantic import Field
+
+from restaurant.orders import (
+    create_order,
+    get_visit_orders,
+    get_customer_order_history,
+    get_all_orders,
+    update_order_status
+)
+
+from restaurant.visits import get_visit
+from restaurant.orders import init_orders_db
 from pydantic import BaseModel
 
 from chatbot.memory import init_db
@@ -10,25 +37,139 @@ from restaurant.visits import (
     get_table_by_token,
     create_visit
 )
+from chatbot.pipeline import ask_waiter_with_memory
 
+import logging
+logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     init_db()
     init_restaurant_db()
+    init_orders_db()
+    init_auth_db()
     yield
-
 
 app = FastAPI(
     title="AI Waiter API",
     lifespan=lifespan
 )
 
+class ChatRequest(BaseModel):
+    message: str = Field(
+        min_length=1,
+        max_length=2000
+    )
+
+    session_id: str | None = None
+
 
 class VisitRequest(BaseModel):
     phone_number: str
     qr_token: str
 
+class AdminLoginRequest(BaseModel):
+    username: str
+    password: str
+
+security = HTTPBearer(auto_error=False)
+
+class OrderItemRequest(BaseModel):
+    menu_item_id: str
+
+    quantity: int = Field(
+        default=1,
+        ge=1,
+        le=50
+    )
+
+    modifiers: dict[str, list[str]] = Field(
+        default_factory=dict
+    )
+
+    notes: str = Field(
+        default="",
+        max_length=500
+    )
+
+
+class OrderRequest(BaseModel):
+    items: list[OrderItemRequest] = Field(
+        min_length=1,
+        max_length=50
+    )
+
+    source: Literal[
+        "manual", "chatbot", "mixed"
+    ] = "manual"
+
+
+class OrderStatusRequest(BaseModel):
+    status: Literal[
+        "pending",
+        "preparing",
+        "served",
+        "cancelled"
+    ]
+
+def get_current_user(
+    credentials: HTTPAuthorizationCredentials | None = Depends(security)
+):
+    if credentials is None:
+        raise HTTPException(
+            status_code=401,
+            detail="Authentication required"
+        )
+
+    try:
+        return decode_access_token(credentials.credentials)
+
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=401,
+            detail=str(exc)
+        )
+
+
+def require_admin(user: dict = Depends(get_current_user)):
+    if user["role"] != "admin":
+        raise HTTPException(
+            status_code=403,
+            detail="Admin access required"
+        )
+
+    return user
+
+
+def require_customer(user: dict = Depends(get_current_user)):
+    if user["role"] != "customer":
+        raise HTTPException(
+            status_code=403,
+            detail="Customer access required"
+        )
+
+    try:
+        visit = get_visit(user["visit_id"])
+
+    except ValueError:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid visit"
+        )
+
+    if str(visit["customer_id"]) != user["sub"]:
+        raise HTTPException(
+            status_code=403,
+            detail="Visit ownership mismatch"
+        )
+
+    if visit["status"] != "active":
+        raise HTTPException(
+            status_code=403,
+            detail="Visit has ended"
+        )
+
+    return user
 
 @app.get("/health")
 def health():
@@ -84,4 +225,215 @@ def start_visit(request: VisitRequest):
         "customer_id": customer_id,
         "table_number": table["table_number"],
         "status": "active"
+    }
+
+@app.post("/api/admin/login")
+def admin_login(request: AdminLoginRequest):
+
+    try:
+        admin = authenticate_admin(
+            request.username,
+            request.password
+        )
+
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=401,
+            detail=str(exc)
+        )
+
+    token = create_access_token(
+        user_id=admin["admin_id"],
+        role="admin"
+    )
+
+    return {
+        "access_token": token,
+        "token_type": "bearer",
+        "role": "admin",
+        "admin": admin
+    }
+
+@app.get("/api/admin/me")
+def get_admin_info(
+    user: dict = Depends(require_admin)
+):
+    return {
+        "admin_id": int(user["sub"]),
+        "role": user["role"]
+    }
+
+
+@app.get("/api/customer/me")
+def get_customer_info(
+    user: dict = Depends(require_customer)
+):
+    visit = get_visit(user["visit_id"])
+
+    return {
+        "customer_id": int(user["sub"]),
+        "role": user["role"],
+        "visit": visit
+    }
+
+@app.get("/api/admin/orders")
+def admin_orders(
+    user: dict = Depends(require_admin)
+):
+    return get_all_orders()
+
+
+@app.patch("/api/admin/orders/{order_id}/status")
+def admin_update_order(
+    order_id: int,
+    request: OrderStatusRequest,
+    user: dict = Depends(require_admin)
+):
+    try:
+        return update_order_status(
+            order_id,
+            request.status
+        )
+
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=400,
+            detail=str(exc)
+        )
+
+@app.get("/api/menu")
+def list_menu(
+    category: str | None = None,
+    search: str | None = None,
+    popular_only: bool = False,
+    user: dict = Depends(require_customer)
+):
+    return get_menu_items(
+        category=category,
+        search=search,
+        popular_only=popular_only
+    )
+
+
+@app.get("/api/menu/categories")
+def list_categories(
+    user: dict = Depends(require_customer)
+):
+    return get_menu_categories()
+
+
+@app.get("/api/menu/{item_id}")
+def menu_item_details(
+    item_id: str,
+    user: dict = Depends(require_customer)
+):
+    try:
+        return get_menu_item_details(item_id)
+
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=404,
+            detail=str(exc)
+
+       )
+
+@app.post("/api/orders", status_code=201)
+def place_order(
+    request: OrderRequest,
+    user: dict = Depends(require_customer)
+):
+    try:
+        return create_order(
+            visit_id=user["visit_id"],
+            items=[
+                item.model_dump()
+                for item in request.items
+            ],
+            source=request.source
+        )
+
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=400,
+            detail=str(exc)
+        )
+
+
+@app.get("/api/orders/current")
+def current_orders(
+    user: dict = Depends(require_customer)
+):
+    return get_visit_orders(
+        user["visit_id"]
+    )
+
+
+@app.get("/api/orders/history")
+def past_orders(
+    user: dict = Depends(require_customer)
+):
+    return get_customer_order_history(
+        int(user["sub"])
+    )
+
+@app.post("/api/chat")
+def chat(
+    request: ChatRequest,
+    user: dict = Depends(require_customer)
+):
+    message = request.message.strip()
+
+    if not message:
+        raise HTTPException(
+            status_code=400,
+            detail="Message cannot be empty"
+        )
+
+    try:
+        result = ask_waiter_with_memory(
+            user_query=message,
+            session_id=request.session_id,
+            customer_id=int(user["sub"]),
+            debug=False
+        )
+
+    except ValueError as exc:
+        if str(exc) == "Session does not belong to this customer":
+            raise HTTPException(
+                status_code=403,
+                detail="Invalid conversation session"
+            )
+
+        logger.exception("Chatbot processing failed")
+
+        raise HTTPException(
+            status_code=502,
+            detail="AI Waiter could not process your message"
+        )
+
+    except Exception:
+        logger.exception("Chatbot request failed")
+
+        raise HTTPException(
+            status_code=503,
+            detail="AI Waiter is temporarily unavailable"
+        )
+    recommended_items = []
+
+    for item in result["retrieved_items"]:
+        name = item.get("name", "")
+
+        if name and name.casefold() in result["answer"].casefold():
+            menu_item = get_menu_item_by_name(name)
+
+            if menu_item:
+                recommended_items.append(menu_item)
+
+    return {
+        "session_id": result["session_id"],
+        "answer": result["answer"],
+        "recommended_items": recommended_items,
+        "retrieved_items": result["retrieved_items"],
+        "fallback": result["fallback"],
+        "mode": result["mode"]
     }

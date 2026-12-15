@@ -123,7 +123,13 @@ def ask_waiter_with_memory(
     # 7. Prepare response
     response = {
         "session_id": session_id,
-        "answer": answer
+        "answer": answer,
+        "retrieved_items": [
+            hit["payload"]
+            for hit in search_result["hits"]
+        ],
+        "fallback": search_result["fallback"],
+        "mode": search_result["mode"]
     }
 
     # Include diagnostics only when requested

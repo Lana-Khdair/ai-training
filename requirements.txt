@@ -10,3 +10,5 @@ transformers==5.20.2
 phonenumbers
 fastapi
 uvicorn
+PyJWT
+pwdlib[argon2]
