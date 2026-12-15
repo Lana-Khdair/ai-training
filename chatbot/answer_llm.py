@@ -119,7 +119,6 @@ def generate_answer(
 
     # Conversation memory behavior
     result = json.loads(content)
-    print("RAW GENERATION OUTPUT:", result)
 
     if not isinstance(result, dict):
         raise ValueError("Expected a JSON object")

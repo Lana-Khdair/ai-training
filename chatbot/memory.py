@@ -37,8 +37,7 @@ def connect():
     finally:
         conn.close()
 def init_db():
-    from chatbot.customer import init_customer_db
-
+    from restaurant.customer import init_customer_db
     init_customer_db()
 
     with connect() as conn:

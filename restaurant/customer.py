@@ -1,7 +1,7 @@
 
 import json
 import time
-
+import phonenumbers
 from chatbot.memory import connect
 
 
@@ -28,6 +28,34 @@ def init_customer_db():
             );
         """)
 
+def normalize_phone_number(phone_number, region="PS"):
+    if not isinstance(phone_number, str):
+        raise ValueError("Phone number is required")
+
+    try:
+        number = phonenumbers.parse(
+            phone_number.strip(),
+            region
+        )
+
+    except phonenumbers.NumberParseException:
+        raise ValueError("Invalid phone number")
+
+    if not phonenumbers.is_valid_number(number):
+        raise ValueError("Invalid phone number")
+
+    return phonenumbers.format_number(
+        number,
+        phonenumbers.PhoneNumberFormat.E164
+    )
+
+
+def identify_customer(phone_number):
+    normalized_phone = normalize_phone_number(
+        phone_number
+    )
+
+    return get_or_create_customer(normalized_phone)
 
 def get_or_create_customer(phone_number):
     phone_number = phone_number.strip()

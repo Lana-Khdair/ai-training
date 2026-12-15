@@ -7,3 +7,6 @@ qdrant-client==1.20.0
 sentence-transformers==6.2.0
 torchvision==0.29.1
 transformers==5.20.2
+phonenumbers
+fastapi
+uvicorn

@@ -9,7 +9,7 @@ from chatbot.memory import (
     load_memory,
     save_turn
 )
-from chatbot.customer import (
+from restaurant.customer import (
     load_customer_profile,
     merge_profile_updates
 )
