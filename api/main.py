@@ -7,6 +7,12 @@ from restaurant.auth import (
     create_access_token,
     decode_access_token
 )
+from restaurant.service_requests import (
+    init_service_requests_db,
+    create_service_request,
+    get_pending_requests,
+    complete_service_request
+)
 from retrieval.personalization import (
     get_personalized_recommendations
 )
@@ -52,6 +58,7 @@ async def lifespan(app: FastAPI):
     init_restaurant_db()
     init_orders_db()
     init_auth_db()
+    init_service_requests_db()
     yield
 
 app = FastAPI(
@@ -462,3 +469,40 @@ def chat(
         "fallback": result["fallback"],
         "mode": result["mode"]
     }
+
+@app.post("/api/service-requests")
+def call_waiter(
+    user: dict = Depends(require_customer)
+):
+    try:
+        return create_service_request(user["visit_id"])
+
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=400,
+            detail=str(exc)
+        )
+
+
+@app.get("/api/admin/service-requests")
+def admin_service_requests(
+    user: dict = Depends(require_admin)
+):
+    return get_pending_requests()
+
+
+@app.patch("/api/admin/service-requests/{request_id}/complete")
+def admin_complete_request(
+    request_id: int,
+    user: dict = Depends(require_admin)
+):
+    try:
+        complete_service_request(request_id)
+
+        return {"message": "Request completed"}
+
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=404,
+            detail=str(exc)
+        )

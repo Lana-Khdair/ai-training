@@ -3,6 +3,7 @@ import Badge from "@mui/material/Badge";
 import { useCart } from "../context/CartContext";
 import { useState } from "react";
 import Chatbot from "../components/Chatbot";
+import api from "../services/api";
 import {
   AppBar,
   Toolbar,
@@ -14,6 +15,9 @@ import {
   Paper,
   Fab,
   Container,
+    Snackbar,
+Alert,
+Tooltip,
 } from "@mui/material";
 
 import RestaurantMenuIcon from "@mui/icons-material/RestaurantMenu";
@@ -28,6 +32,30 @@ function CustomerLayout() {
   const location = useLocation();
   const { cartCount } = useCart();
   const [chatOpen, setChatOpen] = useState(false);
+  const [callingWaiter, setCallingWaiter] = useState(false);
+const [notification, setNotification] = useState(null);
+
+const handleCallWaiter = async () => {
+  if (callingWaiter) return;
+
+  setCallingWaiter(true);
+
+  try {
+    await api.post("/service-requests");
+
+    setNotification({
+      severity: "success",
+      message: "Your waiter request has been sent!",
+    });
+  } catch (error) {
+    setNotification({
+      severity: "error",
+      message: "Unable to call a waiter. Please try again.",
+    });
+  } finally {
+    setCallingWaiter(false);
+  }
+};
   const customer = JSON.parse(
     sessionStorage.getItem("customer") || "null"
   );
@@ -57,12 +85,18 @@ function CustomerLayout() {
 
           <Box sx={{ flexGrow: 1 }} />
 
-          <IconButton
-            aria-label="Call a waiter"
-            disabled
-          >
-            <NotificationsNoneIcon />
-          </IconButton>
+          <Tooltip title="Call a waiter">
+  <span>
+    <IconButton
+      aria-label="Call a waiter"
+      color="primary"
+      onClick={handleCallWaiter}
+      disabled={callingWaiter}
+    >
+      <NotificationsNoneIcon />
+    </IconButton>
+  </span>
+</Tooltip>
 
           <IconButton
   aria-label="Open cart"
@@ -128,6 +162,23 @@ function CustomerLayout() {
   open={chatOpen}
   onClose={() => setChatOpen(false)}
 />
+        <Snackbar
+  open={Boolean(notification)}
+  autoHideDuration={4000}
+  onClose={() => setNotification(null)}
+  anchorOrigin={{
+    vertical: "top",
+    horizontal: "center",
+  }}
+>
+  <Alert
+    severity={notification?.severity || "success"}
+    onClose={() => setNotification(null)}
+    variant="filled"
+  >
+    {notification?.message}
+  </Alert>
+</Snackbar>
 
       <Paper
         elevation={4}
