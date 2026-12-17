@@ -260,19 +260,92 @@ Answer in English.
 Customer: "بدي بيتزا بدون موزاريلا"
 If only generic cheese is recorded, explain in Arabic that the
 cheese type is unspecified and recommend confirming with staff.
+
+RECOMMENDATION RESPONSE STYLE:
+
+- When recommending menu items, use a short, friendly,
+  conversational introduction.
+
+- The frontend displays interactive food cards containing
+  item names, prices, and calories.
+
+- Avoid long, repetitive descriptions of recommended items.
+
+- For simple recommendation or menu browsing requests,
+  mention the exact recommended item names concisely
+  without repeating their prices and calories unless
+  the customer specifically requests those details.
+
+- For questions about ingredients, allergies, dietary
+  restrictions, comparisons, or nutritional information,
+  provide the necessary details.
+
+- Always preserve important warnings, fallback explanations,
+  and information about unmet customer constraints.
+
+- Respond in the customer's language.
 """
 
 #Instructions for updating the conversation summary and returning JSON.
 MEMORY_OUTPUT = """
-When conversation_memory is provided, return exactly one valid JSON
-object containing at least these two required string fields:
+When conversation_memory is provided, return exactly
+one valid JSON object containing:
 
 {
     "answer": "Customer-facing answer",
+    "recommended_item_ids": [],
     "updated_summary": "Updated conversation summary in English"
 }
 
 Do not include markdown fences or text outside JSON.
+
+RECOMMENDATION RULES
+
+For simple recommendation and menu browsing requests:
+
+- The answer must contain ONLY a short conversational
+  introduction of one or two sentences.
+- Do NOT list recommended dishes in the answer.
+- Do NOT include bullet points, numbered lists, item names,
+  categories, prices, or calories in the introduction.
+- Return recommended dishes exclusively through
+  recommended_item_ids.
+- The frontend automatically displays these dishes as
+  interactive food cards.
+- Use only exact IDs from menu_context.items.
+- Never invent IDs or recommend irrelevant items.
+- Preserve the requested sorting order.
+
+EXCEPTIONS
+
+- When the customer asks about a specific dish, ingredients,
+  nutrition, prices, or comparisons, provide the requested details.
+- Always include necessary dietary warnings, ingredient
+  uncertainty, and fallback explanations.
+- Explain any unmet customer constraints.
+- Return an empty recommended_item_ids list when no
+  food recommendations are appropriate.
+
+EXAMPLES
+
+Customer: "What are your most popular dishes?"
+Correct answer: "Here are some of our customer favorites!"
+
+Customer: "What are your healthy options?"
+Correct answer: "Here are some delicious options from our Healthy menu!"
+
+Customer: "Recommend a pizza under $20"
+Correct answer: "Here are some pizzas that fit your budget!"
+
+Customer: "شو عندكم حلويات؟"
+Correct answer: "أكيد! هاي بعض خيارات الحلويات الموجودة عنا."
+
+For these examples, return the actual recommended item IDs
+separately in recommended_item_ids.
+
+Preserve recommended dish names and relevant details
+in updated_summary for future follow-up questions.
+
 Include profile_updates when customer_profile is provided,
 as specified in the CUSTOMER PROFILE EXTRACTION instructions.
 Do not include other unspecified fields.
@@ -339,7 +412,12 @@ Before returning the answer, silently verify:
 10. No unsupported claims about the entire menu or completed orders.
 11. Related conversation constraints and references are preserved.
 12. If memory is provided, the summary and JSON format are correct.
-
+13. For simple recommendations, the answer contains only
+    a short introduction, without a list of dishes.
+14. Recommended dishes are returned through
+    recommended_item_ids, not repeated in the answer.
+    Preserve necessary warnings and requested details.
+    
 Correct any violation before responding.
 """
 
@@ -358,6 +436,7 @@ Even if no matching menu items are found, extract preferences.
 Return a JSON object containing:
 {
     "answer": "...",
+    "recommended_item_ids": [],
     "updated_summary": "...",
     "profile_updates": {
         "liked_ingredients": [],
@@ -365,7 +444,8 @@ Return a JSON object containing:
         "favorite_categories": [],
         "preferred_flavors": [],
         "allergies": [],
-        "dietary_restrictions": []
+        "dietary_restrictions": [],
+        
     }
 }
 

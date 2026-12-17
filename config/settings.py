@@ -78,3 +78,6 @@ CUSTOMER_TOKEN_EXPIRE_MINUTES = int(
 ADMIN_TOKEN_EXPIRE_MINUTES = int(
     os.getenv("ADMIN_TOKEN_EXPIRE_MINUTES", "480")
 )
+DEMO_PHONE_LOGIN = (
+    os.getenv("DEMO_PHONE_LOGIN", "false").lower() == "true"
+)

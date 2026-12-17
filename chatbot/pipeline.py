@@ -124,6 +124,9 @@ def ask_waiter_with_memory(
     response = {
         "session_id": session_id,
         "answer": answer,
+        "recommended_item_ids": result.get(
+            "recommended_item_ids", []
+        ),
         "retrieved_items": [
             hit["payload"]
             for hit in search_result["hits"]

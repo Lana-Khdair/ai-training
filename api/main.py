@@ -7,13 +7,14 @@ from restaurant.auth import (
     create_access_token,
     decode_access_token
 )
+from config.settings import DEMO_PHONE_LOGIN
 import logging
 
 from chatbot.pipeline import ask_waiter_with_memory
 from restaurant.menu import (
     get_menu_items,
     get_menu_categories,
-    get_menu_item_details, get_menu_item_by_name
+    get_menu_item_details
 )
 from typing import Literal
 from pydantic import Field
@@ -192,9 +193,15 @@ def identify_table(qr_token: str):
         "table_number": table["table_number"]
     }
 
-
 @app.post("/api/visits", status_code=201)
 def start_visit(request: VisitRequest):
+
+    if not DEMO_PHONE_LOGIN:
+        raise HTTPException(
+            status_code=403,
+            detail="Demo phone login is disabled"
+        )
+
     try:
         table = get_table_by_token(request.qr_token)
 
@@ -220,7 +227,16 @@ def start_visit(request: VisitRequest):
         table_id=table["table_id"]
     )
 
+    token = create_access_token(
+        user_id=customer_id,
+        role="customer",
+        visit_id=visit_id
+    )
+
     return {
+        "access_token": token,
+        "token_type": "bearer",
+        "role": "customer",
         "visit_id": visit_id,
         "customer_id": customer_id,
         "table_number": table["table_number"],
@@ -420,15 +436,13 @@ def chat(
         )
     recommended_items = []
 
-    for item in result["retrieved_items"]:
-        name = item.get("name", "")
+    for item_id in result.get("recommended_item_ids", []):
+        try:
+            menu_item = get_menu_item_details(item_id)
+            recommended_items.append(menu_item)
 
-        if name and name.casefold() in result["answer"].casefold():
-            menu_item = get_menu_item_by_name(name)
-
-            if menu_item:
-                recommended_items.append(menu_item)
-
+        except ValueError:
+            continue
     return {
         "session_id": result["session_id"],
         "answer": result["answer"],

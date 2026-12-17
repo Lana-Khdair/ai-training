@@ -14,18 +14,26 @@ from prompts.generation_prompt import (
     FINAL_VALIDATION,
     PROFILE_OUTPUT,
 )
-
+from restaurant.menu import get_menu_item_by_name
 logger = logging.getLogger(__name__)
 
 client = Groq(api_key=GROQ_API_KEY)
 
 #This function prepares the retrieved information for the generation LLM.
 def build_context(search_result: dict) -> dict:
+    items = []
 
-    items = [
-        hit["payload"]
-        for hit in search_result["hits"]
-    ]
+    for hit in search_result["hits"]:
+        item = dict(hit["payload"])
+
+        menu_item = get_menu_item_by_name(
+            item.get("name", "")
+        )
+
+        if menu_item:
+            item["id"] = menu_item["id"]
+
+        items.append(item)
 
     return {
         "original_query": search_result["original_query"],
@@ -135,9 +143,30 @@ def generate_answer(
             f"LLM returned: {content!r}"
         )
 
+    valid_ids = {
+        item["id"]
+        for item in context["items"]
+        if isinstance(item.get("id"), str)
+    }
+
+    recommended_ids = result.get(
+        "recommended_item_ids", []
+    )
+
+    if not isinstance(recommended_ids, list):
+        recommended_ids = []
+
+    recommended_ids = list(dict.fromkeys(
+        item_id
+        for item_id in recommended_ids
+        if isinstance(item_id, str)
+        and item_id in valid_ids
+    ))
+
     output = {
         "answer": answer.strip(),
-        "updated_summary": summary.strip()
+        "updated_summary": summary.strip(),
+        "recommended_item_ids": recommended_ids
     }
 
     if customer_profile is not None:
