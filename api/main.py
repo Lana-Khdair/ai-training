@@ -36,7 +36,11 @@ from restaurant.orders import (
     update_order_status
 )
 
-from restaurant.visits import get_visit
+from restaurant.visits import (
+    get_visit,
+    get_all_tables,
+    complete_visit
+)
 from restaurant.orders import init_orders_db
 from pydantic import BaseModel
 
@@ -504,5 +508,62 @@ def admin_complete_request(
     except ValueError as exc:
         raise HTTPException(
             status_code=404,
+            detail=str(exc)
+        )
+
+@app.get("/api/admin/tables")
+def admin_tables(
+    user: dict = Depends(require_admin)
+):
+    return get_all_tables()
+
+@app.get("/api/admin/visits/{visit_id}")
+def admin_visit_details(
+    visit_id: str,
+    user: dict = Depends(require_admin)
+):
+    try:
+        visit = get_visit(visit_id)
+
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=404,
+            detail=str(exc)
+        )
+
+    orders = get_visit_orders(visit_id)
+
+    pending_requests = [
+        request
+        for request in get_pending_requests()
+        if request["visit_id"] == visit_id
+    ]
+
+    return {
+        **visit,
+        "orders": orders,
+        "pending_requests": pending_requests,
+        "total_amount": round(sum(
+            order["total_amount"]
+            for order in orders
+            if order["status"] != "cancelled"
+        ), 2)
+    }
+
+@app.patch("/api/admin/visits/{visit_id}/complete")
+def admin_complete_visit(
+    visit_id: str,
+    user: dict = Depends(require_admin)
+):
+    try:
+        complete_visit(visit_id)
+
+        return {
+            "message": "Visit completed"
+        }
+
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=400,
             detail=str(exc)
         )

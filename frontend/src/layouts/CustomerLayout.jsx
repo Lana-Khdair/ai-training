@@ -1,7 +1,7 @@
 import { useLocation, useNavigate, Outlet, Navigate } from "react-router-dom";
 import Badge from "@mui/material/Badge";
 import { useCart } from "../context/CartContext";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Chatbot from "../components/Chatbot";
 import api from "../services/api";
 import {
@@ -59,6 +59,59 @@ const handleCallWaiter = async () => {
   const customer = JSON.parse(
     sessionStorage.getItem("customer") || "null"
   );
+  useEffect(() => {
+  let active = true;
+  let checking = false;
+
+  const token = sessionStorage.getItem("customer_token");
+
+  if (!token) return;
+
+  const validateVisit = async () => {
+    if (checking) return;
+
+    checking = true;
+
+    try {
+      await api.get("/customer/me");
+
+    } catch (err) {
+      const status = err.response?.status;
+      const detail = err.response?.data?.detail;
+
+      if (
+        active &&
+        sessionStorage.getItem("customer_token") === token &&
+        (
+          status === 401 ||
+          (status === 403 && detail === "Visit has ended")
+        )
+      ) {
+        sessionStorage.removeItem("customer_token");
+        sessionStorage.removeItem("customer");
+
+        window.alert(
+          status === 403
+            ? "Your visit has ended. Thank you for visiting!"
+            : "Your session has expired. Please scan the QR code again."
+        );
+
+        window.location.replace("/");
+      }
+    } finally {
+      checking = false;
+    }
+  };
+
+  validateVisit();
+
+  const interval = setInterval(validateVisit, 10000);
+
+  return () => {
+    active = false;
+    clearInterval(interval);
+  };
+}, []);
 
   if (!customer || !sessionStorage.getItem("customer_token")) {
     return <Navigate to="/" replace />;

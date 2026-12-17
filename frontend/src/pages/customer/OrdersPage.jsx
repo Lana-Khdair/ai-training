@@ -311,7 +311,7 @@ function OrdersPage() {
     // Automatically refresh current orders
     const interval =
       tab === "current"
-        ? setInterval(fetchOrders, 10000)
+        ? setInterval(fetchOrders, 5000)
         : null;
 
     return () => {

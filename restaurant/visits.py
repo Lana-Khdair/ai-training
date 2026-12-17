@@ -114,10 +114,77 @@ def get_visit(visit_id):
 
 def complete_visit(visit_id):
     with connect() as conn:
+        conn.execute("BEGIN IMMEDIATE")
+
+        visit = conn.execute("""
+            SELECT status
+            FROM visits
+            WHERE visit_id = ?
+        """, (visit_id,)).fetchone()
+
+        if visit is None:
+            raise ValueError("Visit not found")
+
+        if visit["status"] == "completed":
+            return
+
+        unfinished_order = conn.execute("""
+            SELECT order_id
+            FROM orders
+            WHERE visit_id = ?
+              AND status IN ('pending', 'preparing')
+            LIMIT 1
+        """, (visit_id,)).fetchone()
+
+        if unfinished_order:
+            raise ValueError(
+                "Complete or cancel unfinished orders first"
+            )
+
         conn.execute("""
             UPDATE visits
             SET status = 'completed',
                 ended_at = ?
             WHERE visit_id = ?
-              AND status = 'active'
         """, (time.time(), visit_id))
+
+        conn.execute("""
+            UPDATE service_requests
+            SET status = 'completed'
+            WHERE visit_id = ?
+              AND status = 'pending'
+        """, (visit_id,))
+
+def get_all_tables():
+    with connect() as conn:
+        tables = conn.execute("""
+            SELECT table_id, table_number
+            FROM restaurant_tables
+            ORDER BY table_number
+        """).fetchall()
+
+        visits = conn.execute("""
+            SELECT visit_id, customer_id,
+                   table_id, started_at
+            FROM visits
+            WHERE status = 'active'
+            ORDER BY started_at
+        """).fetchall()
+
+    result = []
+
+    for table in tables:
+        active_visits = [
+            dict(visit)
+            for visit in visits
+            if visit["table_id"] == table["table_id"]
+        ]
+
+        result.append({
+            "table_id": table["table_id"],
+            "table_number": table["table_number"],
+            "status": "active" if active_visits else "available",
+            "active_visits": active_visits
+        })
+
+    return result
