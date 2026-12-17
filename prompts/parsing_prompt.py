@@ -100,6 +100,55 @@ Examples:
 -> semantic_text: "crunchy chicken" if no suitable
    chicken category exists.
 
+# GENERAL RECOMMENDATION INTENT
+
+Set recommendation_intent to true when the customer
+asks for general food recommendations without specifying
+a dish, category, ingredient, taste, price, calorie
+limit or sorting requirement.
+
+This includes requests based on personal taste,
+previous orders or customer preferences.
+
+Examples:
+
+"What do you recommend for me?"
+-> recommendation_intent: true
+
+"Recommend something based on my taste"
+-> recommendation_intent: true
+
+"What should I eat today?"
+-> recommendation_intent: true
+
+"شو بتنصحني آكل اليوم؟"
+-> recommendation_intent: true
+
+"اقترح علي اشي حسب ذوقي"
+-> recommendation_intent: true
+
+For general recommendations, leave semantic_text empty
+and do not invent categories or preferences.
+
+For specific food requests, use normal retrieval.
+
+"Recommend a pizza"
+-> recommendation_intent: false, category: "Pizza"
+
+"Recommend something spicy"
+-> recommendation_intent: false, semantic_text: "spicy"
+
+"Recommend something under 15 dollars"
+-> recommendation_intent: false, price_max: 15
+
+For greetings, unrelated questions and ambiguous
+references, recommendation_intent must be false.
+
+Preserve relevant conversation constraints and critical
+dietary restrictions.
+
+Default: recommendation_intent: false.
+
 # NUMERIC CONSTRAINTS
 
 ## price_min and price_max

@@ -7,6 +7,9 @@ from restaurant.auth import (
     create_access_token,
     decode_access_token
 )
+from retrieval.personalization import (
+    get_personalized_recommendations
+)
 from config.settings import DEMO_PHONE_LOGIN
 import logging
 
@@ -337,6 +340,14 @@ def list_categories(
 ):
     return get_menu_categories()
 
+@app.get("/api/menu/recommendations")
+def menu_recommendations(
+    user: dict = Depends(require_customer)
+):
+    return get_personalized_recommendations(
+        customer_id=int(user["sub"]),
+        limit=4
+    )
 
 @app.get("/api/menu/{item_id}")
 def menu_item_details(

@@ -298,9 +298,10 @@ def search_always(
     # Enforce persistent restrictions before menu retrieval
     if critical:
         has_search_intent = (
-            q.semantic_text
-            or build_qdrant_filter(q) is not None
-            or q.order_by is not None
+                q.recommendation_intent
+                or q.semantic_text
+                or build_qdrant_filter(q) is not None
+                or q.order_by is not None
         )
 
         excluded = sorted(

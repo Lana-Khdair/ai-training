@@ -35,6 +35,7 @@ class ParsedQuery:
     popular_only: bool = False
     order_by: str | None = None
     order_dir: str = "asc"
+    recommendation_intent: bool = False
     critical_constraints: list[str] = field(default_factory=list)
 
 
@@ -95,6 +96,7 @@ def build_schema() -> dict:
                     "enum": list(INGREDIENT_FAMILIES.keys())
                 }
             },
+            "recommendation_intent": {"type": "boolean"},
             "critical_constraints": {
                 "type": "array",
                 "items": {
@@ -202,7 +204,7 @@ def build_query(raw: dict) -> ParsedQuery:
 
         calories_min=int(cmin) if cmin is not None else None,
         calories_max=int(cmax) if cmax is not None else None,
-
+        recommendation_intent=raw.get("recommendation_intent") is True,
         include_ingredients=include,
         exclude_ingredients=exclude,
         critical_constraints=critical,
@@ -240,6 +242,7 @@ def _system_prompt() -> str:
           "include_ingredients (list), exclude_ingredients (list), "
 "exclude_families (list), critical_constraints (list), "
 "popular_only (true/false), "
+"recommendation_intent (true/false), "
           'order_by ("price", "calories" or null), order_dir ("asc" or "desc").'
     )
 

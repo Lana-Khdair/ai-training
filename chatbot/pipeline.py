@@ -2,7 +2,10 @@
 from retrieval.search import search_always
 from chatbot.answer_llm import generate_answer
 import time
-from retrieval.personalization import rerank_results
+from retrieval.personalization import (
+    rerank_results,
+    get_personalized_recommendations
+)
 from chatbot.memory import (
     init_db,
     get_or_create_session,
@@ -65,11 +68,65 @@ def ask_waiter_with_memory(
     )
 
     # Existing personalization
-    search_result = rerank_results(
-        search_result,
-        customer_profile,
-        limit=10
+    parsed_query = search_result["original_query"]
+
+    # Check whether the request is a general recommendation
+    general_recommendation = (
+            parsed_query.get("recommendation_intent")
+            and not parsed_query.get("semantic_text")
+            and not parsed_query.get("category")
+            and not parsed_query.get("include_ingredients")
+            and not parsed_query.get("popular_only")
+            and not parsed_query.get("order_by")
+            and all(
+        parsed_query.get(field) is None
+        for field in (
+            "price_min",
+            "price_max",
+            "calories_min",
+            "calories_max"
+        )
     )
+    )
+
+    if general_recommendation and customer_id is not None:
+
+        recommendations = get_personalized_recommendations(
+            customer_id=customer_id,
+            limit=4,
+            extra_exclusions=parsed_query.get(
+                "exclude_ingredients", []
+            )
+        )
+
+        items = recommendations["items"]
+
+        search_result = {
+            **search_result,
+            "mode": "filters",
+            "query": parsed_query,
+            "hits": [
+                {
+                    "id": item["id"],
+                    "score": None,
+                    "payload": item
+                }
+                for item in items
+            ],
+            "fallback": None if items else "No results found.",
+            "dropped": [],
+            "margin": None
+        }
+
+    else:
+
+        # Normal search personalization
+        search_result = rerank_results(
+            search_result,
+            customer_profile,
+            limit=10,
+            customer_id=customer_id
+        )
 
     search_time = time.perf_counter() - search_start
 

@@ -18,7 +18,10 @@ import api from "../../services/api";
 function MenuPage() {
   const [items, setItems] = useState([]);
   const [categories, setCategories] = useState([]);
-
+  const [recommendations, setRecommendations] = useState({
+  personalized: false,
+  items: [],
+});
   const [category, setCategory] = useState("All");
   const [search, setSearch] = useState("");
 
@@ -28,22 +31,32 @@ function MenuPage() {
   const [selectedItem, setSelectedItem] = useState(null);
 
   useEffect(() => {
-    Promise.all([
-      api.get("/menu"),
-      api.get("/menu/categories"),
-    ])
-      .then(([menuResponse, categoriesResponse]) => {
-        setItems(menuResponse.data);
-        setCategories(categoriesResponse.data);
-      })
-      .catch(() => {
-        setError("Unable to load the menu. Please try again.");
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  }, []);
+  Promise.all([
+    api.get("/menu"),
+    api.get("/menu/categories"),
+  ])
+    .then(([menuResponse, categoriesResponse]) => {
+      setItems(menuResponse.data);
+      setCategories(categoriesResponse.data);
+    })
+    .catch(() => {
+      setError("Unable to load the menu. Please try again.");
+    })
+    .finally(() => {
+      setLoading(false);
+    });
 
+  api.get("/menu/recommendations")
+    .then((response) => {
+      setRecommendations(response.data);
+    })
+    .catch((err) => {
+      console.error(
+        "Unable to load recommendations",
+        err
+      );
+    });
+}, []);
   const filteredItems = items.filter((item) => {
     const matchesCategory =
       category === "All" ||
@@ -61,14 +74,10 @@ function MenuPage() {
     return matchesCategory && matchesSearch;
   });
 
-  const popularItems = items
-    .filter((item) => item.popular)
-    .slice(0, 4);
-
-  const showPopular =
-    category === "All" &&
-    !search.trim() &&
-    popularItems.length > 0;
+  const showRecommendations =
+  category === "All" &&
+  !search.trim() &&
+  recommendations.items.length > 0;
 
   const renderFoodGrid = (foodItems) => (
     <Box
@@ -185,15 +194,27 @@ function MenuPage() {
 
       {!loading && !error && (
         <>
-          {showPopular && (
-            <Box sx={{ mb: 4 }}>
-              <Typography variant="h5" sx={{ mb: 2 }}>
-                Popular dishes
-              </Typography>
+          {showRecommendations && (
+  <Box sx={{ mb: 4 }}>
+    <Typography variant="h5" sx={{ mb: 0.5 }}>
+      {recommendations.personalized
+        ? "Recommended for you"
+        : "Popular dishes"}
+    </Typography>
 
-              {renderFoodGrid(popularItems)}
-            </Box>
-          )}
+    <Typography
+      variant="body2"
+      color="text.secondary"
+      sx={{ mb: 2 }}
+    >
+      {recommendations.personalized
+        ? "Selected based on your tastes and previous orders."
+        : "Discover some of our customer favorites."}
+    </Typography>
+
+    {renderFoodGrid(recommendations.items)}
+  </Box>
+)}
 
           <Typography variant="h5" sx={{ mb: 2 }}>
             {category === "All"

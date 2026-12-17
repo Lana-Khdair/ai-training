@@ -419,6 +419,26 @@ Before returning the answer, silently verify:
     Preserve necessary warnings and requested details.
     
 Correct any violation before responding.
+
+# RESPONSE LANGUAGE
+
+Always answer in the language of the latest customer message.
+
+- Arabic message -> Arabic response.
+- English message -> English response.
+- For mixed-language messages, use the dominant language
+  of the current message.
+
+The current message takes priority over:
+- Previous conversation language.
+- Conversation summaries.
+- Customer preferences.
+- Menu data language.
+
+Menu item names may remain in their original English form.
+
+Never copy the language of a previous assistant response
+when the customer has switched languages.
 """
 
 
