@@ -37,6 +37,7 @@ class ParsedQuery:
     order_dir: str = "asc"
     recommendation_intent: bool = False
     critical_constraints: list[str] = field(default_factory=list)
+    profile_updates: dict = field(default_factory=dict)
 
 
 # read from your DB
@@ -94,6 +95,23 @@ def build_schema() -> dict:
                 "items": {
                     "type": "string",
                     "enum": list(INGREDIENT_FAMILIES.keys())
+                }
+            },
+            "profile_updates": {
+                "type": "object",
+                "properties": {
+                    key: {
+                        "type": "array",
+                        "items": {"type": "string"}
+                    }
+                    for key in (
+                        "liked_ingredients",
+                        "disliked_ingredients",
+                        "favorite_categories",
+                        "preferred_flavors",
+                        "allergies",
+                        "dietary_restrictions"
+                    )
                 }
             },
             "recommendation_intent": {"type": "boolean"},
@@ -187,7 +205,27 @@ def build_query(raw: dict) -> ParsedQuery:
 
     cmin = _num(raw.get("calories_min"))
     cmax = _num(raw.get("calories_max"))
+    profile_updates = raw.get("profile_updates", {})
 
+    if not isinstance(profile_updates, dict):
+        profile_updates = {}
+
+    profile_updates = {
+        key: [
+            value.strip().lower()
+            for value in profile_updates.get(key, [])
+            if isinstance(value, str) and value.strip()
+        ]
+        for key in (
+            "liked_ingredients",
+            "disliked_ingredients",
+            "favorite_categories",
+            "preferred_flavors",
+            "allergies",
+            "dietary_restrictions"
+        )
+        if isinstance(profile_updates.get(key), list)
+    }
     q = ParsedQuery(
         semantic_text=(
             raw.get("semantic_text") or ""
@@ -201,7 +239,7 @@ def build_query(raw: dict) -> ParsedQuery:
 
         price_min=_num(raw.get("price_min")),
         price_max=_num(raw.get("price_max")),
-
+        profile_updates=profile_updates,
         calories_min=int(cmin) if cmin is not None else None,
         calories_max=int(cmax) if cmax is not None else None,
         recommendation_intent=raw.get("recommendation_intent") is True,
@@ -243,6 +281,7 @@ def _system_prompt() -> str:
 "exclude_families (list), critical_constraints (list), "
 "popular_only (true/false), "
 "recommendation_intent (true/false), "
+          "profile_updates (object), "
           'order_by ("price", "calories" or null), order_dir ("asc" or "desc").'
     )
 

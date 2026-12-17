@@ -224,7 +224,22 @@ def merge_profile_updates(customer_id, updates):
             if value.lower() not in new_dislikes
         ]
 
+    # Merge explicitly declared allergies
+    allergies = merge_values(
+        profile["allergies"],
+        updates.get("allergies", [])
+    )
+
+    # Merge persistent dietary restrictions
+    dietary_restrictions = merge_values(
+        profile["dietary_restrictions"],
+        updates.get("dietary_restrictions", [])
+    )
+
+    # Save the updated customer profile
     update_customer_profile(
         customer_id,
+        allergies=allergies,
+        dietary_restrictions=dietary_restrictions,
         preferences=preferences
     )

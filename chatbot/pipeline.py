@@ -1,4 +1,4 @@
-
+import re
 from retrieval.search import search_always
 from chatbot.answer_llm import generate_answer
 import time
@@ -154,8 +154,45 @@ def ask_waiter_with_memory(
     generation_time = time.perf_counter() - generation_start
 
     answer = result["answer"]
-    updated_summary = result["updated_summary"].strip()
 
+    # Detect saved and newly declared allergies
+    saved_allergies = (
+        (customer_profile or {}).get("allergies", [])
+    )
+
+    new_allergies = parsed_query.get(
+        "profile_updates", {}
+    ).get("allergies", [])
+
+    has_allergies = bool(saved_allergies or new_allergies)
+
+    # Always provide a safety notice with allergy-related recommendations
+    if has_allergies and (
+            search_result["hits"] or new_allergies
+    ):
+        arabic_count = len(re.findall(
+            r"[\u0621-\u063A\u0641-\u064A]", user_query
+        ))
+        english_count = len(re.findall(
+            r"[a-zA-Z]", user_query
+        ))
+
+        if arabic_count > 0 and arabic_count >= english_count:
+            warning = (
+                "تنبيه: يرجى التأكد من المكونات الكاملة "
+                "واحتمالية التلامس مع مسببات الحساسية "
+                "مع موظفي المطعم قبل الطلب."
+            )
+        else:
+            warning = (
+                "Allergy notice: Please confirm the full "
+                "ingredients and possible cross-contact "
+                "with restaurant staff before ordering."
+            )
+
+        answer += "\n\n" + warning
+
+    updated_summary = result["updated_summary"].strip()
     # Preserve previous memory if summary is empty
     if not updated_summary:
         updated_summary = memory["summary"]
@@ -168,15 +205,14 @@ def ask_waiter_with_memory(
         updated_summary=updated_summary,
         critical_constraints=critical_constraints
     )
-    # Update long-term customer preferences
-    profile_updates = result.get("profile_updates", {})
+    # Save long-term preferences extracted by the parser
+    profile_updates = parsed_query.get("profile_updates", {})
 
-    if customer_id is not None and profile_updates:
+    if customer_id is not None and any(profile_updates.values()):
         merge_profile_updates(
             customer_id,
             profile_updates
         )
-
     # 7. Prepare response
     response = {
         "session_id": session_id,

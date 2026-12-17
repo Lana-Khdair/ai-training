@@ -432,6 +432,68 @@ When a reference is ambiguous, do not guess a dish.
 Return default search fields so the waiter can ask
 for clarification.
 
+LONG-TERM CUSTOMER PREFERENCE EXTRACTION
+
+In addition to parsing search requirements, extract
+explicit long-term preferences from the current message.
+
+Always return a profile_updates object containing:
+
+{
+    "liked_ingredients": [],
+    "disliked_ingredients": [],
+    "favorite_categories": [],
+    "preferred_flavors": [],
+    "allergies": [],
+    "dietary_restrictions": []
+}
+
+Rules:
+- Extract only from the current customer message.
+- Do not copy preferences from conversation history.
+- Recognize both English and Arabic expressions.
+- Normalize extracted values to English.
+- Use singular ingredient names where appropriate.
+- Do not confuse dislikes with allergies.
+- Do not save temporary meal requirements.
+- Preference extraction is independent of search filters.
+- Do not restrict profile values to the menu vocabulary.
+- Return empty lists when no explicit preference exists.
+- Continue parsing search requirements normally.
+
+Examples:
+
+"I love spicy food"
+-> preferred_flavors: ["spicy"]
+
+"I do not like mushrooms"
+-> disliked_ingredients: ["mushroom"]
+
+"أنا بحب الدجاج"
+-> liked_ingredients: ["chicken"]
+
+"ما بحب البصل"
+-> disliked_ingredients: ["onion"]
+
+"I usually prefer pizza"
+-> favorite_categories: ["Pizza"]
+
+"I never eat cheese"
+-> dietary_restrictions: ["cheese"]
+
+"I am allergic to peanuts"
+-> allergies: ["peanut"]
+
+"Recommend a pizza without mushrooms"
+-> All profile_updates fields remain empty.
+  This is a temporary meal requirement.
+
+"بدي برغر حار اليوم"
+-> All profile_updates fields remain empty.
+
+"Hello"
+-> All profile_updates fields remain empty.
+
 # FINAL VALIDATION
 
 Before returning the result, verify that:

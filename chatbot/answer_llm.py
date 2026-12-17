@@ -12,8 +12,8 @@ from prompts.generation_prompt import (
     SYSTEM,
     MEMORY_OUTPUT,
     FINAL_VALIDATION,
-    PROFILE_OUTPUT,
 )
+import re
 from restaurant.menu import get_menu_item_by_name
 logger = logging.getLogger(__name__)
 
@@ -45,6 +45,21 @@ def build_context(search_result: dict) -> dict:
         "margin": search_result["margin"],
     }
 
+def detect_response_language(text: str) -> str:
+
+    arabic_count = len(
+        re.findall(r"[\u0621-\u063A\u0641-\u064A]", text)
+    )
+
+    english_count = len(
+        re.findall(r"[a-zA-Z]", text)
+    )
+
+    if arabic_count > 0 and arabic_count >= english_count:
+        return "Arabic"
+
+    return "English"
+
 def generate_answer(
             user_query: str,
             search_result: dict,
@@ -55,6 +70,7 @@ def generate_answer(
 
     request_data = {
         "customer_message": user_query,
+        "response_language": detect_response_language(user_query),
         "menu_context": context
     }
 
@@ -87,10 +103,7 @@ def generate_answer(
     if memory is not None:
         system_prompt += "\n\n" + MEMORY_OUTPUT
 
-        if customer_profile is not None:
-            system_prompt += "\n\n" + PROFILE_OUTPUT
     system_prompt += "\n\n" + FINAL_VALIDATION
-
     response = client.chat.completions.create(
         model=GROQ_GENERATION_MODEL,
         messages=[
@@ -168,12 +181,5 @@ def generate_answer(
         "updated_summary": summary.strip(),
         "recommended_item_ids": recommended_ids
     }
-
-    if customer_profile is not None:
-        updates = result.get("profile_updates", {})
-
-        output["profile_updates"] = (
-            updates if isinstance(updates, dict) else {}
-        )
 
     return output
