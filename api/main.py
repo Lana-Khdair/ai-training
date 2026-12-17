@@ -66,7 +66,7 @@ async def lifespan(app: FastAPI):
     yield
 
 app = FastAPI(
-    title="AI Waiter API",
+    title="Servio API",
     lifespan=lifespan
 )
 
@@ -446,7 +446,7 @@ def chat(
 
         raise HTTPException(
             status_code=502,
-            detail="AI Waiter could not process your message"
+            detail="Servio could not process your message"
         )
 
     except Exception:
@@ -454,7 +454,7 @@ def chat(
 
         raise HTTPException(
             status_code=503,
-            detail="AI Waiter is temporarily unavailable"
+            detail="Servio is temporarily unavailable"
         )
     recommended_items = []
 

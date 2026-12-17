@@ -4,6 +4,8 @@ import { useCart } from "../context/CartContext";
 import { useEffect, useState } from "react";
 import Chatbot from "../components/Chatbot";
 import api from "../services/api";
+import servioLogo from "../assets/servio-logo.png";
+import servioIcon from "../assets/servio-icon.png";
 import {
   AppBar,
   Toolbar,
@@ -24,7 +26,6 @@ import RestaurantMenuIcon from "@mui/icons-material/RestaurantMenu";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import ReceiptLongOutlinedIcon from "@mui/icons-material/ReceiptLongOutlined";
 import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
-import SmartToyOutlinedIcon from "@mui/icons-material/SmartToyOutlined";
 import TableRestaurantIcon from "@mui/icons-material/TableRestaurant";
 
 function CustomerLayout() {
@@ -130,11 +131,16 @@ const handleCallWaiter = async () => {
         }}
       >
         <Toolbar sx={{ gap: 1 }}>
-          <RestaurantMenuIcon color="primary" />
-
-          <Typography variant="h6" fontWeight={700}>
-            AI Waiter
-          </Typography>
+          <Box
+  component="img"
+  src={servioLogo}
+  alt="Servio"
+  sx={{
+    height: 42,
+    width: "auto",
+    objectFit: "contain",
+  }}
+/>
 
           <Box sx={{ flexGrow: 1 }} />
 
@@ -189,8 +195,7 @@ const handleCallWaiter = async () => {
 
      {!chatOpen && (
   <Fab
-    color="primary"
-    aria-label="Open AI chatbot"
+    aria-label="Open Servio chatbot"
     onClick={() => setChatOpen(true)}
     sx={{
       position: "fixed",
@@ -199,15 +204,27 @@ const handleCallWaiter = async () => {
       zIndex: 1000,
       width: 60,
       height: 60,
+      bgcolor: "#FFFFFF",
+      border: "2px solid #FF781F",
       boxShadow: "0 6px 20px rgba(255,120,31,0.35)",
       transition: "transform 0.2s",
 
       "&:hover": {
+        bgcolor: "#FFF5EB",
         transform: "scale(1.08)",
       },
     }}
   >
-    <SmartToyOutlinedIcon sx={{ fontSize: 30 }} />
+    <Box
+      component="img"
+      src={servioIcon}
+      alt="Servio"
+      sx={{
+        width: 36,
+        height: 36,
+        objectFit: "contain",
+      }}
+    />
   </Fab>
 )}
 

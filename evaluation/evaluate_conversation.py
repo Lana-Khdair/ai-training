@@ -40,7 +40,7 @@ def interactive_mode():
 
     session_id = None
 
-    print("AI Waiter - Conversation Test")
+    print("Servio- Conversation Test")
     print("Commands: exit, new, memory")
 
     while True:

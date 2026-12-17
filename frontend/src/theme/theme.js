@@ -14,9 +14,9 @@ const theme = createTheme({
       paper: "#FFFFFF",
     },
     text: {
-      primary: "#202020",
-      secondary: "#666666",
-    },
+  primary: "#352016",
+  secondary: "#75665D",
+},
   },
 
   typography: {

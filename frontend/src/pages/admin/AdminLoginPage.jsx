@@ -80,7 +80,7 @@ function AdminLoginPage() {
           />
 
           <Typography variant="h4" fontWeight={700}>
-            AI Waiter
+           Servio
           </Typography>
 
           <Typography color="text.secondary">

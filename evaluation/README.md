@@ -2,7 +2,7 @@
 
 ### Evaluation methodology
 
-The AI Waiter pipeline was evaluated using bilingual customer queries and multi-turn conversations covering:
+The Servio pipeline was evaluated using bilingual customer queries and multi-turn conversations covering:
 
 - Semantic search and menu recommendations.
 - Category, price, calorie and ingredient filtering.

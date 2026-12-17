@@ -150,7 +150,7 @@ function AdminLayout() {
           <RestaurantMenuIcon color="primary" />
 
           <Typography variant="h6" fontWeight={700}>
-            AI Waiter
+            Servio
           </Typography>
         </Box>
 

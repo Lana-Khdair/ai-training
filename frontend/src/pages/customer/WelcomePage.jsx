@@ -104,7 +104,7 @@ function WelcomePage() {
         />
 
         <Typography variant="h4" gutterBottom>
-          Welcome to AI Waiter
+          Welcome to Servio
         </Typography>
 
         <Typography color="text.secondary" sx={{ mb: 3 }}>

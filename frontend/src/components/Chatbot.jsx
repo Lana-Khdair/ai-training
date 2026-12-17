@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-
+import servioIcon from "../assets/servio-icon.png";
 import {
   Box,
   Typography,
@@ -31,7 +31,7 @@ const suggestions = [
 const welcomeMessage = {
   role: "assistant",
   content:
-    "Hi there! 👋 I'm your AI waiter. What are you craving today?",
+   "Hi! I'm Servio, your personal dining assistant. What are you craving today?",
   items: [],
 };
 
@@ -128,7 +128,7 @@ function Chatbot({ open, onClose }) {
     <>
       <Paper
         role="dialog"
-        aria-label="AI Waiter chatbot"
+        aria-label="Servio chatbot"
         elevation={12}
         sx={{
   position: "fixed",
@@ -163,20 +163,20 @@ function Chatbot({ open, onClose }) {
             color: "primary.contrastText",
           }}
         >
-          <Avatar
-            sx={{
-              bgcolor: "#FFFFFF",
-              color: "#C95000",
-              width: 44,
-              height: 44,
-            }}
-          >
-            <SmartToyOutlinedIcon />
-          </Avatar>
+         <Avatar
+  src={servioIcon}
+  alt="Servio"
+  sx={{
+    bgcolor: "#FFFFFF",
+    width: 36,
+    height: 36,
+    p: 0.5,
+  }}
+/>
 
           <Box sx={{ flex: 1, textAlign: "left" }}>
   <Typography fontWeight={700}>
-    AI Waiter
+   Servio
   </Typography>
 
   <Typography variant="caption">
@@ -221,18 +221,17 @@ function Chatbot({ open, onClose }) {
                 }}
               >
                 {!isUser && (
-                  <Avatar
-                    sx={{
-                      width: 30,
-                      height: 30,
-                      bgcolor: "secondary.main",
-                      color: "#C95000",
-                    }}
-                  >
-                    <SmartToyOutlinedIcon
-                      sx={{ fontSize: 18 }}
-                    />
-                  </Avatar>
+                 <Avatar
+  src={servioIcon}
+  alt="Servio"
+  sx={{
+    bgcolor: "#FFFFFF",
+    width: 36,
+    height: 36,
+    p: 0.5,
+  }}
+/>
+
                 )}
 
                 <Box
@@ -387,18 +386,16 @@ flex: isUser ? "0 1 auto" : 1,
                 gap: 1,
               }}
             >
-              <Avatar
-                sx={{
-                  width: 30,
-                  height: 30,
-                  bgcolor: "secondary.main",
-                  color: "#C95000",
-                }}
-              >
-                <SmartToyOutlinedIcon
-                  sx={{ fontSize: 18 }}
-                />
-              </Avatar>
+             <Avatar
+  src={servioIcon}
+  alt="Servio"
+  sx={{
+    bgcolor: "#FFFFFF",
+    width: 36,
+    height: 36,
+    p: 0.5,
+  }}
+/>
 
               <Box
                 sx={{
@@ -447,7 +444,7 @@ flex: isUser ? "0 1 auto" : 1,
           <TextField
             fullWidth
             size="small"
-            placeholder="Ask me about the menu..."
+            placeholder="Ask Servio anything..."
             value={input}
             disabled={loading}
             onChange={(event) =>
