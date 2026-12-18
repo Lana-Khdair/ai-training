@@ -36,7 +36,7 @@ function App() {
         element={
           <Box sx={{ p: 4, textAlign: "center" }}>
             <Typography variant="h4">
-              ServioServio
+              Servio
             </Typography>
 
             <Typography sx={{ mt: 2 }}>

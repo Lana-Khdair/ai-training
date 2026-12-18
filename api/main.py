@@ -7,6 +7,9 @@ from restaurant.auth import (
     create_access_token,
     decode_access_token
 )
+from pathlib import Path
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from restaurant.service_requests import (
     init_service_requests_db,
     create_service_request,
@@ -567,3 +570,41 @@ def admin_complete_visit(
             status_code=400,
             detail=str(exc)
         )
+
+# Serve the production React frontend
+FRONTEND_DIR = (
+    Path(__file__).resolve().parent.parent
+    / "frontend"
+    / "dist"
+)
+
+if (FRONTEND_DIR / "index.html").is_file():
+
+    app.mount(
+        "/assets",
+        StaticFiles(directory=FRONTEND_DIR / "assets"),
+        name="frontend-assets"
+    )
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def serve_frontend(path: str):
+
+        # Preserve API errors
+        if path == "api" or path.startswith("api/"):
+            raise HTTPException(
+                status_code=404,
+                detail="Endpoint not found"
+            )
+
+        file_path = (FRONTEND_DIR / path).resolve()
+
+        # Prevent access outside the frontend directory
+        if not file_path.is_relative_to(FRONTEND_DIR.resolve()):
+            raise HTTPException(status_code=404)
+
+        # Serve existing static files
+        if file_path.is_file():
+            return FileResponse(file_path)
+
+        # Support React Router navigation
+        return FileResponse(FRONTEND_DIR / "index.html")
