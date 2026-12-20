@@ -108,6 +108,10 @@ The current automated score does not comprehensively measure factual correctness
 | Context Retention Accuracy | 82.35% (14/17 fields) |
 | Session Consistency | 100% (27/27) |
 | Average Response Time | 8.56 seconds |
+| P50 Latency | 4.06 seconds |
+| P95 Latency | 23.54 seconds |
+| Minimum Response Time | 2.03 seconds |
+| Maximum Response Time | 23.78 seconds |
 
 Context retention accuracy measures whether expected unchanged category, numerical, and ingredient constraints are correctly preserved across consecutive conversation turns.
 
