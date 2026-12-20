@@ -421,3 +421,34 @@ def evaluate_context_retention(previous, current, actual):
     }
 
     return evaluate_parsing(retained, actual)
+
+def evaluate_retrieval_prf(expected, retrieved, menu):
+    def item_key(item):
+        return (
+            item["name"].strip().casefold(),
+            item["primary_category"]
+        )
+
+    relevant = {
+        item_key(item)
+        for item in menu
+        if evaluate_item_constraints(
+            expected, item
+        )["passed"] is True
+    }
+
+    retrieved_keys = {
+        item_key(item)
+        for item in retrieved
+    }
+
+    tp = len(retrieved_keys & relevant)
+    fp = len(retrieved_keys - relevant)
+    fn = len(relevant - retrieved_keys)
+
+    return {
+        "tp": tp,
+        "fp": fp,
+        "fn": fn,
+        **calculate_prf(tp, fp, fn)
+    }

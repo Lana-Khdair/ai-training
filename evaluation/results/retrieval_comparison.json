@@ -1,0 +1,22 @@
+{
+    "limited_retrieval": {
+        "limit": 10,
+        "evaluated_queries": 30,
+        "tp": 198,
+        "fp": 5,
+        "fn": 742,
+        "precision_pct": 97.54,
+        "recall_pct": 21.06,
+        "f1_pct": 34.65
+    },
+    "full_retrieval": {
+        "limit": 112,
+        "evaluated_queries": 30,
+        "tp": 940,
+        "fp": 5,
+        "fn": 0,
+        "precision_pct": 99.47,
+        "recall_pct": 100.0,
+        "f1_pct": 99.73
+    }
+}

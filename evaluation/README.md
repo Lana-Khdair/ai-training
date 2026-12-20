@@ -1,60 +1,103 @@
-# Servio — Evaluation Framework
+# Servio — Chatbot Evaluation Framework
 
-## 1. Evaluation Methodology
+## 1. Overview
 
-The Servio chatbot is evaluated using bilingual customer queries and multi-turn conversations covering:
+The Servio evaluation framework measures the effectiveness, reliability, and performance of the restaurant chatbot across its main components:
 
-- Semantic search and menu recommendations.
-- Category, price, calorie, and ingredient filtering.
-- Dietary restrictions and ingredient exclusions.
-- Sorting and fallback behavior.
-- Conversation context and constraint retention.
-- Multilingual interactions.
-- Session isolation.
+- Query parsing.
+- Menu retrieval.
+- Response generation.
+- Multi-turn conversation management.
+- Conversation memory and constraint retention.
+- System performance.
 
-The framework uses deterministic, rule-based evaluation without LLM-as-a-Judge. Each pipeline stage is evaluated independently to identify errors and measure system reliability.
+The framework uses deterministic, rule-based evaluation and predefined expected outputs without LLM-as-a-Judge.
 
-## 2. Single-Turn Pipeline Evaluation
+It also supports offline evaluation and independent retrieval experiments without additional Groq API calls.
 
-The baseline evaluation covers 60 customer queries: 30 English and 30 Arabic.
+## 2. Evaluation Datasets
 
-### Evaluation Results
+| Dataset | Description |
+|---|---|
+| Single-turn customer queries | 60 baseline queries: 30 English and 30 Arabic. |
+| Robustness cases | Two additional cases covering typo handling and prompt injection. |
+| Multi-turn conversations | 10 conversation scenarios and 27 evaluated turns, including a new-session probe. |
+| Full-menu retrieval evaluation | 30 constraint-based customer queries evaluated against 112 indexed menu items. |
+| Generation evaluation cases | Fixed queries and retrieved menu items for independent response generation assessment. |
 
-| Stage | Metric | Result |
-|---|---|---:|
-| Execution | Execution Success | 100% (60/60) |
-| Parsing | Query Accuracy | 98.15% (53/54) |
-| Parsing | Ingredient Extraction Precision | 100.00% |
-| Parsing | Ingredient Extraction Recall | 98.73% |
-| Parsing | Ingredient Extraction F1-score | 99.36% |
-| Retrieval | Rule-Based Retrieval Accuracy | 89.80% (44/49) |
-| Response Generation | Basic Response Validation | 95.00% (57/60) |
-| Performance | Average Response Time | 12.66 seconds |
-| Performance | P50 Latency | 11.45 seconds |
-| Performance | P95 Latency | 24.83 seconds |
-| Performance | Minimum Response Time | 1.08 seconds |
-| Performance | Maximum Response Time | 25.05 seconds |
+The evaluation covers semantic queries, category filtering, numerical constraints, ingredient inclusion and exclusion, dietary restrictions, sorting, popularity, fallback behavior, multilingual interactions, and conversation memory.
 
-### Ingredient Extraction Evaluation
+The two additional robustness cases are not included in the saved baseline results.
 
-Precision, recall, and F1-score are calculated using the explicitly specified expected and actual values of the `include_ingredients` and `exclude_ingredients` fields.
+## 3. Final Evaluation Results
 
-| Metric | Value |
+### 3.1 Query Parsing
+
+| Metric | Result |
 |---|---:|
-| Evaluated Ingredient Fields | 21 |
+| Query Accuracy | 98.15% (53/54) |
+| Ingredient Extraction Precision | 100.00% |
+| Ingredient Extraction Recall | 98.73% |
+| Ingredient Extraction F1-score | 99.36% |
+
+Query accuracy measures the percentage of evaluated queries satisfying all predefined parsing expectations.
+
+Ingredient extraction metrics evaluate the `include_ingredients` and `exclude_ingredients` fields.
+
+| Ingredient Extraction Statistics | Value |
+|---|---:|
+| Evaluated Fields | 21 |
 | True Positives | 78 |
 | False Positives | 0 |
 | False Negatives | 1 |
 
-The reported precision, recall, and F1-score are micro-averaged across evaluated ingredient fields. They measure ingredient extraction performance rather than overall query parsing performance.
+Precision, recall, and F1-score are micro-averaged across explicitly evaluated ingredient fields.
 
-Fields without explicit expected ingredient values are excluded.
+### 3.2 Retrieval
 
-## 3. Multi-Turn Conversation Evaluation
+The retrieval evaluation measures both rule-based pipeline behavior and full-menu constraint-based retrieval coverage.
 
-The conversation dataset contains 10 conversation scenarios and 27 evaluated conversation turns, including a new-session probe.
+| Metric | Result |
+|---|---:|
+| Baseline Rule-Based Retrieval Accuracy | 89.80% (44/49) |
+| Full-menu Retrieval Precision | 99.47% |
+| Full-menu Retrieval Recall | 100.00% |
+| Full-menu Retrieval F1-score | 99.73% |
 
-### Evaluation Results
+The full-menu retrieval experiment uses previously saved parsed queries and a retrieval limit sufficient to cover all 112 indexed menu items.
+
+| Full-menu Retrieval Statistics | Value |
+|---|---:|
+| Evaluated Queries | 30 |
+| Indexed Menu Items | 112 |
+| True Positives | 940 |
+| False Positives | 5 |
+| False Negatives | 0 |
+
+The expected relevant items are generated by evaluating predefined category, price, calorie, ingredient, popularity, and combined constraints against the menu database.
+
+Queries requiring subjective semantic relevance judgments, dietary safety assessments, or fallback-specific expectations are excluded from this experiment.
+
+All expected constraint-matching items were retrieved across the evaluated queries.
+
+The counts are aggregated across queries and do not represent unique menu items.
+
+The full-menu evaluation is performed independently from response generation. The production chatbot retains its original limited retrieval configuration to control context size, token consumption, and response latency.
+
+### 3.3 Response Generation
+
+| Metric | Result |
+|---|---:|
+| Basic Response Validation Accuracy | 95.00% (57/60) |
+
+Automated response validation checks:
+
+- Whether the generated response is nonempty.
+- Whether the response uses the expected language.
+
+The current automated score does not comprehensively measure factual correctness, response faithfulness, naturalness, or semantic relevance.
+
+### 3.4 Multi-Turn Conversation Evaluation
 
 | Metric | Result |
 |---|---:|
@@ -66,70 +109,99 @@ The conversation dataset contains 10 conversation scenarios and 27 evaluated con
 | Session Consistency | 100% (27/27) |
 | Average Response Time | 8.56 seconds |
 
-Context retention accuracy measures whether expected unchanged constraints are correctly preserved across consecutive conversation turns.
+Context retention accuracy measures whether expected unchanged category, numerical, and ingredient constraints are correctly preserved across consecutive conversation turns.
 
-It evaluates category, price, calorie, and ingredient constraints when applicable. It does not measure every aspect of conversational understanding.
+Session consistency measures whether the chatbot correctly maintains or resets conversation sessions according to the expected behavior.
 
-Cases without applicable checks are excluded from the corresponding accuracy calculations.
+### 3.5 Performance Evaluation
+
+| Metric | Result |
+|---|---:|
+| Single-turn Execution Success | 100% (60/60) |
+| Average Response Time | 12.66 seconds |
+| P50 Latency | 11.45 seconds |
+| P95 Latency | 24.83 seconds |
+| Minimum Response Time | 1.08 seconds |
+| Maximum Response Time | 25.05 seconds |
+
+These response times were measured during the original end-to-end chatbot evaluation. They do not represent the latency of generating responses from full-menu retrieval results.
+
+P50 represents the median response time, while P95 describes the response time at the 95th percentile.
 
 ## 4. Evaluation Metrics
 
 | Metric | Description |
 |---|---|
-| Parsing Accuracy | Percentage of evaluated queries that satisfy all expected parsing checks. |
-| Precision | Proportion of extracted ingredients that are correct within the evaluated fields. |
-| Recall | Proportion of expected ingredients that are correctly extracted. |
+| Accuracy | Proportion of evaluated test cases satisfying all applicable validation checks. |
+| Precision | Proportion of predicted or retrieved items that match the expected values or constraints. |
+| Recall | Proportion of expected items successfully extracted or retrieved. |
 | F1-score | Harmonic mean of precision and recall. |
-| Retrieval Accuracy | Percentage of retrieval cases that satisfy applicable constraint, sorting, fallback, result availability, and search mode checks. |
-| Basic Response Validation | Percentage of responses satisfying automated language and nonempty response checks. |
-| Context Retention Accuracy | Percentage of expected unchanged constraints correctly retained across consecutive conversation turns. |
-| Session Consistency | Percentage of turns satisfying the expected session continuity or new-session behavior. |
-| Average Latency | Mean end-to-end response time. |
-| P50 Latency | Median end-to-end response time. |
+| Context Retention Accuracy | Proportion of expected unchanged constraints correctly preserved across conversation turns. |
+| Session Consistency | Proportion of conversation turns satisfying expected session behavior. |
+| Average Latency | Mean response time across evaluated queries. |
+| P50 Latency | Median response time. |
 | P95 Latency | Response time at the 95th percentile. |
+
+Cases without applicable expectations are excluded from the corresponding accuracy calculations.
 
 ## 5. Offline Evaluation
 
-The framework supports offline evaluation using previously saved pipeline and conversation results.
+The framework supports offline analysis of previously saved pipeline and conversation results.
 
-Additional metrics can be calculated without executing the chatbot again or making external LLM API calls.
+The offline evaluator consolidates:
 
-The offline evaluation includes:
-
-- Parsing accuracy.
+- Query parsing accuracy.
 - Ingredient extraction precision, recall, and F1-score.
-- Retrieval accuracy.
+- Baseline retrieval accuracy.
+- Full-menu retrieval precision, recall, and F1-score.
 - Basic response validation.
+- Conversation evaluation metrics.
 - Context retention accuracy.
-- Average, minimum, and maximum response times.
-- P50 and P95 latency.
+- Session consistency.
+- Latency statistics.
 
-Run the offline evaluation:
+The full-menu retrieval experiment must be completed before generating the consolidated summary.
+
+Run the full-menu retrieval evaluation:
+
+```bash
+python -m evaluation.evaluate_full_retrieval
+```
+
+Generate the consolidated evaluation summary:
 
 ```bash
 python -m evaluation.evaluate_saved_results
 ```
 
-The aggregated results are saved to:
+The final aggregated results are saved to:
 
 `evaluation/results/evaluation_summary.json`
 
+The independent retrieval experiment is saved to:
+
+`evaluation/results/retrieval_comparison.json`
+
+Neither experiment requires additional Groq API calls. The retrieval experiment requires access to Qdrant and the menu database, and may use the local embedding model.
+
 ## 6. Unit Testing
 
-All 53 unit tests passed, covering:
+The framework includes unit tests covering:
 
-- Query parsing evaluation.
-- Ingredient extraction evaluation.
-- Precision, recall, and F1-score calculations.
+- Parsing accuracy.
+- Ingredient extraction.
+- Precision, recall, and F1-score.
 - Retrieval constraints.
 - Sorting and fallback behavior.
 - Response validation.
-- Context retention evaluation.
+- Context retention.
 - Latency calculations.
 - Conversation memory.
-- Session management and isolation.
+- Session creation, isolation, and expiration.
 
-Run the unit tests:
+The latest confirmed test run passed 53 unit tests successfully.
+
+Run the tests:
 
 ```bash
 python -m unittest tests.test_memory tests.test_metrics -v
@@ -139,33 +211,44 @@ Unit tests do not require external API calls.
 
 ## 7. Identified Weaknesses
 
-- Occasional ingredient exclusion parsing failures.
-- Numeric fallback may return items outside the customer's original limits when constraints are relaxed.
-- Context and constraint retention may degrade when switching between Arabic and English.
+- Occasional ingredient exclusion parsing errors.
+- Numeric fallback may return items outside the original requested limits when relaxation is permitted.
+- Context retention may degrade during complex multi-turn interactions and language switching.
 - Incomplete ingredient information limits reliable dietary recommendations.
-- Basic language validation may misclassify Arabic responses containing English menu item names.
+- Basic language validation may misclassify multilingual responses.
 - End-to-end response latency varies across customer queries.
+- A small number of constraint-violating items remain in the full-menu retrieval results.
 
 ## 8. Evaluation Limitations
 
-The current evaluation framework measures system behavior against predefined expected outputs and deterministic validation rules.
+The current framework evaluates chatbot behavior using predefined expected outputs and deterministic validation criteria.
 
-The following limitations remain:
+Its limitations include:
 
-- Ingredient extraction precision and recall are limited to explicitly evaluated ingredient fields.
-- Retrieval evaluation primarily measures constraint satisfaction and expected retrieval behavior rather than complete semantic relevance.
-- Retrieval Precision@K and Recall@K are not currently calculated because complete relevance annotations are not available.
-- Automated response validation measures basic properties such as language and nonempty responses.
-- Response faithfulness, factual correctness, naturalness, and answer relevance are not comprehensively evaluated by the automated metrics.
-- Context retention accuracy measures explicitly expected unchanged constraints rather than all conversational capabilities.
-- Token consumption and API cost are not included in the current end-to-end evaluation summary.
-- Evaluation dataset size and API rate limits restrict the extent of testing.
+- Ingredient extraction metrics only cover explicitly annotated ingredient fields.
+- Full-menu retrieval metrics measure metadata-based constraint satisfaction and retrieval coverage, not complete semantic relevance.
+- The full-menu retrieval experiment assumes that SQLite and Qdrant contain consistent menu data matching the evaluation dataset.
+- The baseline rule-based retrieval accuracy and full-menu retrieval metrics represent different evaluation configurations.
+- The production chatbot uses limited retrieval; therefore, full-menu recall does not represent production retrieval coverage.
+- Automated response validation does not comprehensively measure response quality or factual grounding.
+- Context retention evaluation does not cover all aspects of conversational understanding.
+- Token consumption and API cost are not included in the consolidated evaluation.
+- The evaluation dataset is relatively small.
+- The single-turn response score was recorded before improving the Arabic language validation heuristic.
 
-The single-turn response score was recorded before improving the Arabic language validation heuristic.
+## 9. Future Improvements
 
-These results establish a baseline for future evaluation, pipeline improvements, and customer personalization.
+- Semantic retrieval relevance evaluation.
+- Ranking-based metrics such as Precision@K, Recall@K, and nDCG.
+- Response faithfulness and factual correctness evaluation.
+- Answer relevance and naturalness evaluation.
+- Token consumption and API cost analysis.
+- Larger and more diverse evaluation datasets.
+- Additional robustness and dietary safety testing.
+- Improved conversation context retention.
+- Response latency optimization.
 
-## 9. Running the Evaluation
+## 10. Running the Evaluation
 
 ### Single-Turn Pipeline Evaluation
 
@@ -173,7 +256,7 @@ These results establish a baseline for future evaluation, pipeline improvements,
 python -m evaluation.evaluate_pipeline
 ```
 
-Evaluate a limited number of queries:
+Run a limited number of queries:
 
 ```bash
 python -m evaluation.evaluate_pipeline --limit 5
@@ -209,7 +292,13 @@ Available commands:
 - `new`: Start a new conversation.
 - `memory`: Display the current conversation memory.
 
-### Offline Evaluation
+### Full-Menu Retrieval Evaluation
+
+```bash
+python -m evaluation.evaluate_full_retrieval
+```
+
+### Consolidated Offline Evaluation
 
 ```bash
 python -m evaluation.evaluate_saved_results
@@ -221,63 +310,67 @@ python -m evaluation.evaluate_saved_results
 python -m unittest tests.test_memory tests.test_metrics -v
 ```
 
-Full pipeline and conversation evaluations require configured external services and are subject to API rate limits. Offline evaluation and unit tests do not require LLM API calls.
+Full pipeline and conversation evaluations require configured external services and are subject to API rate limits.
 
-## 10. Evaluation File Guide
+Offline evaluation does not require external API calls. Full-menu retrieval evaluation requires access to the retrieval infrastructure but does not call the Groq LLM API.
+
+## 11. Evaluation File Guide
 
 ### Evaluation Scripts
 
 | File | Purpose |
 |---|---|
-| `evaluate_pipeline.py` | End-to-end evaluation of query parsing, retrieval, response generation, and response time. |
-| `evaluate_conversation.py` | Evaluation of multi-turn conversations, memory, and session consistency. |
-| `evaluate_saved_results.py` | Offline calculation and aggregation of metrics using previously saved evaluation results. |
-| `metrics.py` | Shared deterministic evaluation metrics and statistical calculations. |
+| `evaluate_pipeline.py` | End-to-end evaluation of query parsing, retrieval, response generation, and latency. |
+| `evaluate_conversation.py` | Multi-turn conversation, memory, and session evaluation. |
+| `evaluate_full_retrieval.py` | Independent retrieval evaluation using previously saved parsed queries and expanded retrieval limits. |
+| `evaluate_saved_results.py` | Aggregates saved results into one consolidated evaluation summary. |
+| `metrics.py` | Shared evaluation metrics and statistical calculations. |
 | `compare_models.py` | Comparison of LLM query parsing performance. |
-| `evaluate_generation.py` | Independent response generation evaluation using fixed retrieval results and manual assessment fields. |
-| `prepare_generation_cases.py` | Preparation of fixed retrieval results for independent generation evaluation. |
+| `evaluate_generation.py` | Independent evaluation of response generation using fixed retrieval results and manual assessment fields. |
+| `prepare_generation_cases.py` | Preparation of fixed retrieval results for generation evaluation. |
 
 ### Datasets
 
 | File | Purpose |
 |---|---|
-| `datasets/customer_queries.json` | 60 baseline bilingual customer queries and two additional robustness cases. |
+| `datasets/customer_queries.json` | Bilingual customer queries with expected parsing, retrieval, and response behavior. |
 | `datasets/conversations.json` | Multi-turn conversation scenarios and expected behavior. |
 | `datasets/search_cases.py` | Search cases used to prepare generation evaluation data. |
-| `datasets/generation_cases.json` | Fixed queries and retrieval results for independent response generation evaluation. |
+| `datasets/generation_cases.json` | Fixed queries and retrieved items for independent generation evaluation. |
 
-### Evaluation Results
+### Results
 
 | File or Directory | Purpose |
 |---|---|
-| `results/pipeline/pipeline_results.json` | Saved end-to-end single-turn evaluation results. |
+| `results/evaluation_summary.json` | Main consolidated evaluation report. |
+| `results/retrieval_comparison.json` | Independent retrieval experiment results. |
+| `results/pipeline/pipeline_results.json` | Saved baseline single-turn evaluation results. |
 | `results/conversation/conversation_results.json` | Saved multi-turn conversation evaluation results. |
-| `results/parsing/` | Historical query parsing and model comparison results. |
+| `results/parsing/` | Historical parsing and model comparison results. |
 | `results/generation/` | Historical response generation experiments. |
-| `results/evaluation_summary.json` | Aggregated automated metrics calculated through offline evaluation. |
 
 ### Unit Tests
 
 | File | Purpose |
 |---|---|
-| `tests/test_memory.py` | Tests conversation memory functionality and session management. |
-| `tests/test_metrics.py` | Tests the correctness of deterministic evaluation metrics. |
+| `tests/test_memory.py` | Tests conversation memory and session management. |
+| `tests/test_metrics.py` | Tests the calculation and behavior of evaluation metrics. |
 
-## 11. Reusable Experiments
+## 12. Reusable Experiments
 
-### Compare Parsing Models
+### Parsing Model Comparison
 
 ```bash
 python -m evaluation.compare_models
 ```
 
-### Prepare Generation Evaluation Data
+### Prepare Generation Evaluation Cases
 
 ```bash
 python -m evaluation.prepare_generation_cases
 ```
 
-### Evaluate a New Generation Prompt Version
+### Evaluate a Generation Prompt Version
 
 ```bash
 python -m evaluation.evaluate_generation --version v7
@@ -285,10 +378,10 @@ python -m evaluation.evaluate_generation --version v7
 
 These experiments require external services and should only be executed when needed.
 
-## 12. Historical Results and Reproducibility
+## 13. Conclusion
 
-The `results/` directory preserves previous parsing, generation, conversation, and end-to-end evaluation reports for comparison and reproducibility.
+The evaluation results demonstrate strong query parsing and ingredient extraction performance, high constraint-based retrieval precision, and complete expected item coverage under the full-menu retrieval configuration.
 
-The reported baseline scores are based on the original 60 customer queries. The two additional robustness cases covering typo handling and prompt injection have not yet been included in the saved baseline results.
+The framework also identifies opportunities to improve conversational context retention, response latency, semantic relevance evaluation, and response faithfulness.
 
-The additional metrics were calculated offline using existing results without rerunning the chatbot.
+The consolidated evaluation summary establishes a reproducible baseline for future improvements to the Servio chatbot.

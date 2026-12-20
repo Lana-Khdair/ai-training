@@ -13,15 +13,37 @@
         }
     },
     "retrieval": {
-        "accuracy_pct": 89.8
+        "baseline_rule_based_accuracy_pct": 89.8,
+        "full_menu_evaluation": {
+            "indexed_items": 112,
+            "evaluated_queries": 30,
+            "precision_pct": 99.47,
+            "recall_pct": 100.0,
+            "f1_pct": 99.73,
+            "tp": 940,
+            "fp": 5,
+            "fn": 0
+        }
     },
     "response_generation": {
         "basic_accuracy_pct": 95.0
     },
     "conversation": {
+        "evaluated_turns": 27,
+        "parsing_accuracy_pct": 88.0,
+        "retrieval_accuracy_pct": 87.5,
+        "basic_response_accuracy_pct": 96.15,
         "context_retention_accuracy_pct": 82.35,
         "correct_retained_fields": 14,
-        "total_retained_fields": 17
+        "total_retained_fields": 17,
+        "session_consistency_pct": 100.0,
+        "performance_seconds": {
+            "average": 8.56,
+            "p50": 4.06,
+            "p95": 23.54,
+            "min": 2.03,
+            "max": 23.78
+        }
     },
     "performance_seconds": {
         "average": 12.66,
