@@ -1,0 +1,33 @@
+{
+    "evaluated_queries": 60,
+    "parsing": {
+        "accuracy_pct": 98.15,
+        "ingredient_extraction": {
+            "precision_pct": 100.0,
+            "recall_pct": 98.73,
+            "f1_pct": 99.36,
+            "tp": 78,
+            "fp": 0,
+            "fn": 1,
+            "evaluated_fields": 21
+        }
+    },
+    "retrieval": {
+        "accuracy_pct": 89.8
+    },
+    "response_generation": {
+        "basic_accuracy_pct": 95.0
+    },
+    "conversation": {
+        "context_retention_accuracy_pct": 82.35,
+        "correct_retained_fields": 14,
+        "total_retained_fields": 17
+    },
+    "performance_seconds": {
+        "average": 12.66,
+        "p50": 11.45,
+        "p95": 24.83,
+        "min": 1.08,
+        "max": 25.05
+    }
+}

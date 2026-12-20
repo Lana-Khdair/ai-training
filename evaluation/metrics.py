@@ -1,4 +1,5 @@
 import re
+import math
 def evaluate_parsing(expected, actual):
     if not expected:
         return {
@@ -322,3 +323,101 @@ def evaluate_response(expected, answer):
         ),
         "unchecked": unchecked
     }
+
+def calculate_prf(tp, fp, fn):
+    precision = tp / (tp + fp) if tp + fp else None
+    recall = tp / (tp + fn) if tp + fn else None
+
+    f1 = (
+        2 * tp / (2 * tp + fp + fn)
+        if 2 * tp + fp + fn
+        else None
+    )
+
+    return {
+        "precision": precision,
+        "recall": recall,
+        "f1": f1
+    }
+
+def evaluate_ingredient_extraction(expected, actual):
+    tp = fp = fn = 0
+    evaluated_fields = 0
+
+    fields = [
+        "include_ingredients",
+        "exclude_ingredients"
+    ]
+
+    for field in fields:
+        if field not in expected:
+            continue
+
+        expected_values = expected[field]
+
+        if not isinstance(expected_values, list):
+            continue
+
+        expected_set = set(expected_values)
+        actual_set = set(actual.get(field) or [])
+
+        tp += len(expected_set & actual_set)
+        fp += len(actual_set - expected_set)
+        fn += len(expected_set - actual_set)
+
+        evaluated_fields += 1
+
+    return {
+        "tp": tp,
+        "fp": fp,
+        "fn": fn,
+        "evaluated_fields": evaluated_fields,
+        **calculate_prf(tp, fp, fn)
+    }
+
+def evaluate_latency(times):
+    if not times:
+        return {}
+
+    times = sorted(times)
+
+    def percentile(p):
+        index = (len(times) - 1) * p
+        lower = math.floor(index)
+        upper = math.ceil(index)
+
+        return (
+            times[lower]
+            + (times[upper] - times[lower])
+            * (index - lower)
+        )
+
+    return {
+        "average": round(sum(times) / len(times), 2),
+        "p50": round(percentile(0.50), 2),
+        "p95": round(percentile(0.95), 2),
+        "min": round(min(times), 2),
+        "max": round(max(times), 2)
+    }
+
+def evaluate_context_retention(previous, current, actual):
+    fields = [
+        "category",
+        "price_min",
+        "price_max",
+        "calories_min",
+        "calories_max",
+        "include_ingredients",
+        "exclude_ingredients"
+    ]
+
+    retained = {
+        field: current[field]
+        for field in fields
+        if field in previous
+        and field in current
+        and previous[field] == current[field]
+        and current[field] not in (None, [])
+    }
+
+    return evaluate_parsing(retained, actual)

@@ -8,6 +8,12 @@ from evaluation.metrics import (
     evaluate_retrieval_result,
     evaluate_response
 )
+from evaluation.metrics import (
+    calculate_prf,
+    evaluate_ingredient_extraction,
+    evaluate_context_retention,
+    evaluate_latency
+)
 class TestParsingMetrics(unittest.TestCase):
 
     def test_correct_parsing(self):
@@ -418,5 +424,52 @@ class TestResponseMetrics(unittest.TestCase):
 
         self.assertIsNone(result["passed"])
         self.assertIsNone(result["accuracy"])
+
+
+class TestAdditionalMetrics(unittest.TestCase):
+
+    def test_precision_recall_f1(self):
+        result = calculate_prf(1, 1, 1)
+
+        self.assertEqual(result["precision"], 0.5)
+        self.assertEqual(result["recall"], 0.5)
+        self.assertEqual(result["f1"], 0.5)
+
+    def test_ingredient_extraction(self):
+        result = evaluate_ingredient_extraction(
+            {"include_ingredients": ["chicken", "cheese"]},
+            {"include_ingredients": ["chicken", "onion"]}
+        )
+
+        self.assertEqual(result["tp"], 1)
+        self.assertEqual(result["fp"], 1)
+        self.assertEqual(result["fn"], 1)
+
+    def test_context_retention(self):
+        result = evaluate_context_retention(
+            {"category": "Pizza", "price_max": 15},
+            {"category": "Pizza", "price_max": 15},
+            {"category": "Pizza", "price_max": 20}
+        )
+
+        self.assertFalse(result["passed"])
+        self.assertEqual(result["accuracy"], 0.5)
+
+    def test_latency(self):
+        result = evaluate_latency([2, 4, 6, 8, 10])
+
+        self.assertEqual(result["average"], 6.0)
+        self.assertEqual(result["p50"], 6.0)
+        self.assertEqual(result["p95"], 9.6)
+
+    def test_undefined_prf(self):
+        result = calculate_prf(0, 0, 0)
+
+        self.assertIsNone(result["precision"])
+        self.assertIsNone(result["recall"])
+        self.assertIsNone(result["f1"])
+
+
+
 if __name__ == "__main__":
     unittest.main()
